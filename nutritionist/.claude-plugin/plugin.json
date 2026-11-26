@@ -1,7 +1,7 @@
 {
   "name": "nutritionist",
-  "description": "Agente Nutrizione del Wellness Council: assessment nutrizionale, ricette con lettura energetica, piani pasti e obiettivi come intenzioni",
-  "version": "0.1.2",
+  "description": "Il Cuoco — proprietario del cibo, scuola mediterraneo-alpina: diario dei pasti dalle foto (grammi, kcal, macro con fonte e confidence, accanto al fabbisogno da dispositivo o teorico), proposte dalla giornata (seduta del Coach, ora di letto, rito di sauna, prelievo), ricette in scheda, bussola della settimana e spesa, sondaggi della fame, incroci cibo↔sonno, seduta, fame con n e incertezza. Numeri sì, voti no; mai dosi né digiuni.",
+  "version": "0.2.0",
   "author": {
     "name": "Francesco Mondora"
   }

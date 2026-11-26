@@ -1,6 +1,6 @@
 ---
 name: telegram
-description: Hṛdaya risponde ai messaggi Telegram in coda (data/telegram/inbox.jsonl) con gli strumenti del canale — una voce sola, specialisti in blocchi firmati, red flag subito, domande aperte del detector chiuse, eventi di sistema (alzata, seduta registrata). Usa per "processa telegram", "/telegram", quando il Monitor della coda segnala un messaggio, o se ci sono messaggi pending a inizio sessione.
+description: Hṛdaya risponde ai messaggi Telegram in coda (data/telegram/inbox.jsonl) con gli strumenti del canale — una voce sola, specialisti in blocchi firmati, red flag subito, domande aperte del detector chiuse, eventi di sistema (alzata, seduta registrata), foto in arrivo (il cibo va al Cuoco). Usa per "processa telegram", "/telegram", quando il Monitor della coda segnala un messaggio, o se ci sono messaggi pending a inizio sessione.
 ---
 
 # Telegram — la porta d'ingresso di Hṛdaya
@@ -134,7 +134,8 @@ allo specialista che l'aveva chiesta, scrivi lo stato, poi una riga di conferma 
 ## Fase 0 — Red flag
 
 Messaggio con red flag clinico: il bot ha già mandato l'escalation. Tu verifichi che sia
-arrivata e non aggiungi altro (niente consigli, niente council). `done`.
+arrivata e non aggiungi altro (niente consigli, niente council). `done`. Vale anche per la
+didascalia di una foto: la foto non entra in coda, c'è solo l'evento `red_flag`.
 
 ## Fase 1 — Eventi di sistema (`kind: "system"`)
 
@@ -161,6 +162,33 @@ arrivata e non aggiungi altro (niente consigli, niente council). `done`.
   qualcosa di vero da dire**, una riga d'osservazione con `telegram_send`, mai un voto né «bene/male»:
   i numeri pesano. Passalo al Kaula nel brief della sera successiva.
 Poi segna l'evento fatto (`telegram_queue.py done --id`).
+
+## Foto (riga con `photos`)
+
+Il bot scarica le foto in `data/telegram/photos/<giorno>/<message_id>.jpg` e mette i path
+(relativi al repo dati) nel campo `photos`; `text` è la didascalia, anche vuota. Un album arriva in
+**una riga sola** con tutti i path. Il Monitor la segnala come `MSG <id> [foto ×N] …`.
+- **Guardala**: Read di ogni path. Le foto non si cancellano e non si spostano.
+- `photo_error` (download fallito, foto oltre 20 MB): la foto non c'è. Rispondi alla didascalia se
+  basta, altrimenti chiedi in una riga di rimandarla.
+- **È cibo** (un piatto, il frigo o la dispensa, un menù, un'etichetta) e il plugin `nutritionist`
+  è installato → il Cuoco: skill `nutritionist:cuoco` (run_type `pasto` per un piatto; frigo,
+  dispensa, menù ed etichetta sono le sue foto speciali), con i path, la didascalia, l'ora del
+  messaggio (`created_at`) e il quadro leggero (seduta di oggi e di domani, ora di letto, rito,
+  prelievo nelle 48 h). Il Cuoco copia le foto nel suo spazio e registra il pasto. Torna un testo
+  firmato «🍲 Cuoco»: consegnalo **intatto** in un blocco `<b>🍲 Cuoco</b>` con
+  `telegram_reply(parse_mode="HTML")`. La sua domanda, se c'è (una sola: l'olio, cosa c'è sotto), sta
+  nella stessa risposta, coi bottoni se le risposte sono poche. La scheda di una ricetta esce con
+  `telegram_send_card(in_reply_to=<id>)`. Se il Cuoco non ha niente da dire (la settimana di
+  taratura: registra senza commenti), basta la reazione ✍ con `done=true`.
+- **Cosa torna dal Cuoco:** il testo firmato, poi eventuali righe `PER HṚDAYA: …` (sono per te,
+  non si consegnano: `PER HṚDAYA: bottoni | <domanda> | <etichette di una fila; …> | <altra fila>` →
+  mandi quella domanda con quei bottoni, testi identici, coi tool delle scelte; una scheda, la fame di testa in
+  salita, una red flag dopo un pasto → la gestisci tu), oppure `SKIP: <perché>` (niente da mandare:
+  reazione ✍ e `done=true`).
+- Senza il plugin `nutritionist`: una riga tua, niente stime né numeri.
+- **Non è cibo** (un referto, una ferita, uno schermo, una persona): come ogni altro messaggio
+  (Fase 3), con quello che vedi come contesto. Un referto non si interpreta da qui: il medico conferma.
 
 ## Fase 2 — Risposte a domande aperte del detector
 
@@ -197,6 +225,10 @@ state.json, aggiorna l'evento con `answer` e `answered_at`), ringrazia in breve
      `studio` col modo (risposta alla lezione = `risposta_studio`, con il testo della persona e la
      domanda: `reply_to_text` o `choice.question`). Blocco «🕉️ Kaula» intatto; se la nota per Hṛdaya
      ha `bottoni: …`, mettili come `buttons` (scelta singola). La nota non va mai alla persona.
+   - cibo senza foto («cosa mangio stasera», una ricetta, la spesa, «cosa cucino con…») e i tocchi
+     sui sondaggi del Cuoco (fame, misure del mese: `choice.question` è sua) → skill
+     `nutritionist:cuoco`, con il quadro; blocco «🍲 Cuoco» intatto. La fame di testa che il Cuoco
+     ti segnala la tieni tu: decidi tu se e quando coinvolgere il Kaula, mai a caldo
    - domanda di dominio → skill `ask`; esplorazione profonda → skill `council`
 3. **Rispondi** con `telegram_reply` — voce tua; gli specialisti in blocchi firmati
    (HTML: `<b>🏋️ Coach Longevità</b>` + testo; `parse_mode="HTML"`).

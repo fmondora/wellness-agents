@@ -486,7 +486,7 @@ def _song_job(args: dict) -> dict:
 
 def _installed_plugins() -> set[str]:
     from _plugins import plugin_scripts
-    return {p for p in ("coach-longevita", "dream-agent") if plugin_scripts(p)}
+    return {p for p in ("coach-longevita", "dream-agent", "nutritionist") if plugin_scripts(p)}
 
 
 def _log_plan(args: dict) -> Any:

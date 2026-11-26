@@ -107,7 +107,7 @@ Per hridaya, ogni versione nuova ha la sua sezione in `hridaya/NOVITA.md`, scrit
 | `dream-agent` | coaching | DreamAgent: il sonno — ora di letto a fine ciclo, piano settimanale, review settimanale e mensile |
 | `maestro-sauna` | coaching | Maestro di sauna: il rito del calore con il rigore di una Spa — partitura (soglia, calore, aria, acqua, riposo) dentro i tetti della persona, rito guidato sul telefono con clessidra e suoni (Mini App `apps/rito`), debrief |
 | `health` | dominio | Corpo fisico: sintomi, HRV, red flag con escalation — mai diagnosi; /sonno; pipeline dati del corpo (sync wearable, insights, trends, FC al minuto, webhook) |
-| `nutritionist` | dominio | Pattern alimentari, ricette, obiettivi mai punitivi |
+| `nutritionist` | coaching | Il Cuoco: il cibo — diario dei pasti dalle foto (numeri accanto al fabbisogno, mai voti), proposte dalla giornata del Coach, del DreamAgent e del Maestro, ricette in scheda, bussola e spesa, sondaggi della fame, incroci cibo↔sonno e seduta con n e incertezza |
 | `longevity` | dominio | Hallmarks dell'aging, forza e VO2max come predittori; swarm Attia · Patrick · Longo |
 | `genomics` | dominio | SNP e pathway dai dati DNA del repo dati — mai determinismo |
 | `george` | dominio | Framework reverse aging di @Bluefidel47 — claim etichettati |
@@ -150,13 +150,13 @@ flowchart TB
         COACH["🏋️ coach-longevita<br/><b>movimento + recovery termico</b><br/>daily/week plan · lift book · goal book"]
         OLI["🌙 dream-agent<br/><b>sonno</b><br/>ora di letto · piano settimanale · review"]
         HEALTH["🩺 health<br/><b>escalation clinica + pipeline dati</b><br/>red flag a 3 livelli"]
+        NUT["🍲 nutritionist — il Cuoco<br/><b>cibo</b><br/>diario dalle foto · proposte · bussola · incroci"]
     end
 
     subgraph ADVISORS["SUGGERITORI — propongono, mai prescrivono"]
         LONG["🔬 longevity — strategist<br/>hallmarks · biomarker · orizzonte decenni"]
         GEO["🥩 george<br/>protocolli come spunti, claim etichettati"]
         DNA["🧬 genomics<br/>informazione, mai determinismo"]
-        NUT["🥗 nutritionist<br/>pattern e ricette come proposte"]
     end
 
     subgraph COUNCIL["TRADIZIONI — voci del council"]
@@ -171,6 +171,10 @@ flowchart TB
     LONG ==>|"advisory + dissenso<br/>obbligatorio, col dato"| COACH
     COACH ==>|"risposta punto per punto:<br/>accolgo / adatto / respingo"| LONG
     COACH <-->|"week_plan → / ← àncore serali<br/>conflitto: vince il più conservativo"| OLI
+    COACH -->|"week_plan, sedute"| NUT
+    OLI -->|"ora di letto → ora e peso della cena"| NUT
+    NUT -->|"pasti prima e dopo la seduta"| COACH
+    NUT -->|"incroci cena↔sonno"| OLI
     GEN ==>|"convoca + vincoli del giorno;<br/>consegna i blocchi firmati"| OWNERS
     ADVISORS -->|"suggerimenti"| OWNERS
     COUNCIL -->|"letture nel council"| U
@@ -228,7 +232,7 @@ che ne definisce mandato, contratti e conformità; l'AGENT.md la implementa e
 questa tabella la rispecchia. La struttura obbligatoria è in
 [`specs/TEMPLATE.md`](specs/TEMPLATE.md); spec presenti:
 [`hridaya`](specs/hridaya.md), [`dream-agent`](specs/dream-agent.md),
-[`longevity`](specs/longevity.md) (twin strategist + coach).
+[`longevity`](specs/longevity.md) (twin strategist + coach), [`nutritionist`](specs/nutritionist.md) (il Cuoco).
 
 ## Principi non negoziabili
 

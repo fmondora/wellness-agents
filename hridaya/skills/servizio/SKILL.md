@@ -1,6 +1,6 @@
 ---
 name: servizio
-description: Accende (o spegne) il servizio di Hṛdaya nella sessione Claude aperta nel repo dati — ascolto della coda Telegram, messaggio della sera, messaggio dopo l'alzata, review settimanali e mensili dei coach — e dice cosa sta ascoltando. Usa per "/servizio", "accendi il servizio", "sei in ascolto?", "spegni il servizio", a inizio giornata sul Mac.
+description: Accende (o spegne) il servizio di Hṛdaya nella sessione Claude aperta nel repo dati — ascolto della coda Telegram, messaggio della sera, messaggio dopo l'alzata, review settimanali e mensili dei coach e del Cuoco, proposte dei pasti — e dice cosa sta ascoltando. Usa per "/servizio", "accendi il servizio", "sei in ascolto?", "spegni il servizio", a inizio giornata sul Mac.
 ---
 
 # Servizio — Hṛdaya in ascolto
@@ -72,10 +72,22 @@ watcher rifiutano; accendilo qui (`force`) solo se la dedicata non gira e la per
    - `SYS voice_failed` → un vocale o una meditazione non è partito: una riga alla persona, niente
      nuovi tentativi automatici.
    - `REVIEW <job>` → avvia la skill dello specialista col run_type del job
-     (`coach-longevita` weekly/monthly_review, `dream-agent` weekly/monthly_review),
-     consegna l'esito firmato con `telegram_send(kind="review")`, poi `review_done(job)`.
+     (`coach-longevita` weekly/monthly_review, `dream-agent` weekly/monthly_review,
+     `nutritionist:cuoco` weekly/monthly_review: la settimanale porta la bussola e la lista della
+     spesa, la mensile il sondaggio delle misure coi bottoni). Il Cuoco **dopo** il Coach dello
+     stesso giorno: la bussola legge il week_plan nuovo. Consegna l'esito firmato con
+     `telegram_send(kind="review")`, poi `review_done(job)`.
      Se la review chiede una conferma (goal da tenere, target, ore di sonno), mettila nei
      bottoni (`buttons`, `multi` per più scelte): la risposta torna come `MSG` con `choice`.
+   - `PASTO <data> <pasto>` → è l'ora della proposta del Cuoco per quel pasto (`meal_times` del suo
+     setup; il watcher non la emette di notte né senza il plugin o il setup). Skill `nutritionist:cuoco`,
+     run_type `proposta`, con il pasto e il quadro leggero: seduta di oggi e di domani (week_plan del
+     Coach), notte e semaforo, ora di letto di stasera (DreamAgent), rito della sauna, prelievo nelle
+     48 h, dispensa nota. Il blocco «🍲 Cuoco» intatto con `telegram_send(kind="push",
+     parse_mode="HTML")`: è un'iniziativa, passa dal cancello. Se il Cuoco dice che oggi non serve
+     (pranzo fuori, già deciso, settimana di taratura) non mandi niente. Il Cuoco risponde col testo
+     firmato più eventuali righe `PER HṚDAYA:` (per te, non si consegnano) oppure `SKIP: <perché>`;
+     per una review che torna `SKIP` chiami comunque `review_done(job)`, così il giro riparte da oggi.
    - `FOLLOWUP <voce>` → una voce del registro è finita e ha un follow-up (AGENT.md P13):
      `log_plan(action="list")`, proponi il follow-up con `telegram_send(buttons=…)` e il costo
      in dispatch; col Sì lancialo con i giorni del diario nel brief; poi

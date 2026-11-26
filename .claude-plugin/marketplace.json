@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Wellness Council — agenti medici osservazionali, coaching e tradizioni, installabili singolarmente. Ogni persona compone il proprio consiglio (config/council.json nel proprio repo dati).",
-    "version": "0.26.0"
+    "version": "0.27.0"
   },
   "plugins": [
     {
@@ -47,8 +47,8 @@
     {
       "name": "nutritionist",
       "source": "./nutritionist",
-      "description": "Nutrizione — cibo come nutrimento e informazione: pattern alimentari, ricette, filosofia degli obiettivi mai punitiva.",
-      "category": "domain"
+      "description": "Il Cuoco — proprietario del cibo: diario dei pasti dalle foto con i numeri accanto al fabbisogno, proposte dalla giornata (seduta, ora di letto, sauna, prelievo), ricette in scheda, bussola e spesa, sondaggi della fame, incroci cibo↔sonno e seduta con n e incertezza. Numeri sì, voti no; mai dosi né digiuni.",
+      "category": "coaching"
     },
     {
       "name": "longevity",

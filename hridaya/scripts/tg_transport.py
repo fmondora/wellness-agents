@@ -19,8 +19,10 @@ from pathlib import Path
 from typing import Any, Callable
 
 API = "https://api.telegram.org/bot{token}/{method}"
+FILE_API = "https://api.telegram.org/file/bot{token}/{path}"
 MAX_TEXT = 4096
 MAX_CAPTION = 1024
+MAX_DOWNLOAD = 20 * 1024 * 1024     # getFile non serve file più grandi
 
 
 class TelegramError(RuntimeError):
@@ -99,6 +101,33 @@ def multipart(token: str, method: str, fields: dict[str, Any],
 
 Call = Callable[..., dict]
 Multipart = Callable[..., dict]
+Fetch = Callable[..., bytes]
+
+
+def fetch(url: str, timeout: int = 60) -> bytes:
+    """GET di un file di Telegram (errori di rete e HTTP → TelegramError)."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as e:
+        raise TelegramError("download", e.code, str(e.reason))
+    except (urllib.error.URLError, OSError) as e:
+        raise TelegramError("download", None, str(e))
+
+
+def download_file(token: str, file_id: str, dest: Path, call: Call = call, fetch: Fetch = fetch) -> Path:
+    """getFile, poi il file in `dest` (scrittura atomica). Oltre 20 MB o download fallito → TelegramError."""
+    info = call(token, "getFile", file_id=file_id).get("result") or {}
+    if (info.get("file_size") or 0) > MAX_DOWNLOAD:
+        raise TelegramError("getFile", None, "file oltre 20 MB")
+    if not info.get("file_path"):
+        raise TelegramError("getFile", None, "nessun file_path nella risposta")
+    raw = fetch(FILE_API.format(token=token, path=info["file_path"]))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    tmp.write_bytes(raw)
+    tmp.replace(dest)
+    return dest
 
 
 def chunks(text: str, size: int = MAX_TEXT) -> list[str]:

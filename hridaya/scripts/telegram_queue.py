@@ -90,7 +90,14 @@ def append_jsonl(path: Path, row: dict[str, Any]) -> None:
 
 def enqueue(chat_id: int, text: str, username: str = "",
             reply_to_text: str | None = None, choice: dict | None = None,
-            tg_message_id: int | None = None) -> str:
+            tg_message_id: int | None = None, photos: list[str] | None = None,
+            photo_error: str | None = None) -> str:
+    if tg_message_id and not choice:
+        # Telegram riconsegna l'ultimo giro dopo un riavvio: lo stesso messaggio non entra due volte
+        # (con le foto vorrebbe dire un pasto registrato due volte)
+        for r in read_jsonl(inbox_path()):
+            if r.get("tg_message_id") == tg_message_id and r.get("chat_id") == chat_id and not r.get("choice"):
+                return r["id"]
     msg_id = str(uuid.uuid4())
     row = {"id": msg_id, "chat_id": chat_id, "username": username, "text": text,
            "status": "pending", "created_at": _now()}
@@ -99,6 +106,11 @@ def enqueue(chat_id: int, text: str, username: str = "",
     if choice:
         # risposta con un bottone: {"id", "question", "selected": [...], "multi"}
         row["choice"] = choice
+    if photos is not None or photo_error:
+        # foto in arrivo: path relativi al repo dati (data/telegram/photos/…); il testo è la didascalia
+        row["photos"] = list(photos or [])
+        if photo_error:
+            row["photo_error"] = photo_error[:300]
     if reply_to_text:
         # testo del messaggio a cui si risponde: matching con le domande aperte del detector
         row["reply_to_text"] = reply_to_text[:300]

@@ -3,15 +3,17 @@
 
 `data/hridaya/calendar.json` (creato coi default al primo uso):
     {"jobs": {"<id>": {"plugin", "skill", "run_type", "every_days", "weekday"?, "after",
-                       "last_run"?: "YYYY-MM-DD"}}}
+                       "requires"?: "<path nel repo dati>", "last_run"?: "YYYY-MM-DD"}}}
 
-Default: weekly_review di Coach Longevità e di DreamAgent la domenica dalle 18:00;
-monthly_review di entrambi ogni 28 giorni. Un job è dovuto se è passata l'ora `after`,
-se oggi è il `weekday` (quando c'è) e se dall'ultimo giro sono passati `every_days`
-giorni (o non ha mai girato). Hṛdaya lo fa partire con la skill dello specialista,
+Default: weekly_review di Coach Longevità, di DreamAgent e del Cuoco (nutritionist, con la
+bussola della settimana) la domenica dalle 18:00; monthly_review di tutti e tre ogni 28 giorni.
+Un job è dovuto se è passata l'ora `after`, se oggi è il `weekday` (quando c'è), se esiste il
+file `requires` (il Cuoco: solo dopo il suo setup; con `wait_first` il primo giro dovuto fa
+solo partire il conto, così la prima review non cade in taratura) e se dall'ultimo giro sono passati
+`every_days` giorni (o non ha mai girato). Hṛdaya lo fa partire con la skill dello specialista,
 consegna l'esito firmato (dal cancello) e lo segna fatto.
 
-    hridaya_calendar.py due [--plugins coach-longevita,dream-agent]
+    hridaya_calendar.py due [--plugins coach-longevita,dream-agent,nutritionist]
     hridaya_calendar.py done <job-id> [--date YYYY-MM-DD]
     hridaya_calendar.py list
 """
@@ -37,11 +39,21 @@ DEFAULT_JOBS = {
                                        "run_type": "monthly_review", "every_days": 28, "after": "18:00"},
     "dream-agent:monthly_review": {"plugin": "dream-agent", "skill": "dream-agent",
                                    "run_type": "monthly_review", "every_days": 28, "after": "18:00"},
+    "nutritionist:weekly_review": {"plugin": "nutritionist", "skill": "cuoco", "run_type": "weekly_review",
+                                   "every_days": 7, "weekday": "sun", "after": "18:00",
+                                   "requires": "data/nutritionist/setup.json", "wait_first": True},
+    "nutritionist:monthly_review": {"plugin": "nutritionist", "skill": "cuoco", "run_type": "monthly_review",
+                                    "every_days": 28, "after": "18:00",
+                                    "requires": "data/nutritionist/setup.json", "wait_first": True},
 }
 
 
+def root() -> Path:
+    return Path(os.environ.get("WELLNESS_DATA") or Path.cwd())
+
+
 def path() -> Path:
-    return Path(os.environ.get("WELLNESS_DATA") or Path.cwd()) / "data" / "hridaya" / "calendar.json"
+    return root() / "data" / "hridaya" / "calendar.json"
 
 
 def load() -> dict:
@@ -71,7 +83,14 @@ def due(now: datetime, cal: dict | None = None, plugins: set[str] | None = None)
             continue
         if j.get("weekday") and WEEKDAYS[now.weekday()] != j["weekday"]:
             continue
+        if j.get("requires") and not (root() / j["requires"]).exists():
+            continue
         last = j.get("last_run")
+        if not last and j.get("wait_first"):
+            # la prima volta che sarebbe dovuta (subito dopo il setup, in taratura) fa solo partire il
+            # conto: la prima review vera esce un giro intero dopo
+            mark_done(jid, now.date().isoformat())
+            continue
         if last:
             gap = (now.date() - date.fromisoformat(last)).days
             # settimanale col giorno fisso: basta non averla fatta negli ultimi 6 giorni

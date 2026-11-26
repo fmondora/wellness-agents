@@ -358,3 +358,150 @@ def test_nessun_nome_proprio_nei_plugin():
         if "Francesco" in f.read_text(encoding="utf-8", errors="ignore"):
             bad.append(str(f.relative_to(root)))
     assert not bad, bad
+
+
+# --- foto in ingresso ------------------------------------------------------------------
+
+def photo_upd(mid=7, caption=None, group=None, uid=1, big=None):
+    sizes = [{"file_id": f"s{mid}", "width": 90, "height": 90, "file_size": 1200},
+             {"file_id": f"b{mid}", "width": 1280, "height": 960, "file_size": big or 180000}]
+    msg = {"chat": {"id": 42, "type": "private"}, "from": {"username": "fra"}, "message_id": mid, "photo": sizes}
+    if caption is not None:
+        msg["caption"] = caption
+    if group:
+        msg["media_group_id"] = group
+    return {"update_id": uid, "message": msg}
+
+
+def make_photo(fake_call, active=True):
+    return tb.Bot("123:T", call=fake_call, session_active=lambda: active, fetch=fake_call.fetch)
+
+
+def test_foto_scaricata_e_in_coda_con_didascalia(data, fake_call):
+    assert make_photo(fake_call).process_update(photo_upd(caption="cena di stasera"), {42}) == "coda"
+    assert ("getFile", {"file_id": "b7"}) in fake_call.calls          # la dimensione più grande
+    assert fake_call.fetched == ["https://api.telegram.org/file/bot123:T/photos/b7.jpg"]
+    [row] = tq.list_pending(include_system=False)
+    assert row["text"] == "cena di stasera" and row["tg_message_id"] == 7
+    rel = f"data/telegram/photos/{tb.today_str()}/7.jpg"
+    assert row["photos"] == [rel] and "photo_error" not in row
+    assert (data / rel).read_bytes() == b"\xff\xd8jpeg"
+
+
+def test_foto_senza_didascalia_entra_lo_stesso(data, fake_call):
+    assert make_photo(fake_call, active=False).process_update(photo_upd(), {42}) == "coda-inattivo"
+    [row] = tq.list_pending(include_system=False)
+    assert row["text"] == "" and len(row["photos"]) == 1
+    assert fake_call.texts() == [tb.INACTIVE_REPLY]
+
+
+def test_album_una_riga_sola(data, fake_call):
+    import time
+    b = make_photo(fake_call)
+    assert b.process_update(photo_upd(10, caption="il frigo", group="g1", uid=1), {42}) == "album"
+    assert b.process_update(photo_upd(11, group="g1", uid=2), {42}) == "album"
+    assert b.process_update(photo_upd(12, group="g1", uid=3), {42}) == "album"
+    assert tq.list_pending(include_system=False) == []                # aspetta le altre foto
+    assert b.album_tick(now=time.monotonic()) == []                    # entro 3 s: ancora aperto
+    assert b.album_tick(now=time.monotonic() + tb.ALBUM_WAIT_S + 0.1) == ["coda"]
+    [row] = tq.list_pending(include_system=False)
+    assert row["text"] == "il frigo" and row["tg_message_id"] == 10
+    assert [Path(p).name for p in row["photos"]] == ["10.jpg", "11.jpg", "12.jpg"]
+    assert b.album_tick(now=time.monotonic() + 60) == []
+
+
+def test_download_fallito_riga_con_photo_error(data, fake_call):
+    fake_call.fail["fetch"] = tt.TelegramError("download", 502, "Bad Gateway")
+    b = make_photo(fake_call)
+    assert b.process_update(photo_upd(caption="pranzo"), {42}) == "coda"
+    # oltre 20 MB: niente getFile, la riga entra lo stesso
+    assert b.process_update(photo_upd(8, big=25 * 1024 * 1024, uid=2), {42}) == "coda"
+    rows = tq.list_pending(include_system=False)
+    assert [r["photos"] for r in rows] == [[], []]
+    assert "502" in rows[0]["photo_error"] and "20 MB" in rows[1]["photo_error"]
+    assert ("getFile", {"file_id": "b8"}) not in fake_call.calls
+    assert not list((data / "data" / "telegram").glob("photos/*/*.jpg"))
+    # getFile che fallisce
+    fake_call.fail.pop("fetch")
+    fake_call.fail["getFile"] = tt.TelegramError("getFile", 400, "Bad Request: file is too big")
+    assert b.process_update(photo_upd(9, uid=3), {42}) == "coda"
+    assert "file is too big" in tq.list_pending(include_system=False)[-1]["photo_error"]
+
+
+def test_red_flag_nella_didascalia(data, fake_call):
+    b = make_photo(fake_call)
+    assert b.process_update(photo_upd(caption="dopo cena: gola che si chiude, non riesco a respirare",
+                                      group="g2"), {42}) == "red_flag"
+    assert fake_call.texts() == [tb.RED_FLAG_REPLY]
+    assert "red_flag" in [r.get("event") for r in tq.list_pending()]
+    # le altre foto dello stesso album non aprono una riga a parte
+    assert b.process_update(photo_upd(13, group="g2", uid=2), {42}) == "red_flag"
+    assert b.album_tick(now=__import__("time").monotonic() + 60) == []
+    assert tq.list_pending(include_system=False) == []
+
+
+def test_red_flag_della_reazione_dopo_un_pasto():
+    assert tb.check_red_flags("dopo pranzo mi sento la gola che si chiude")
+    assert tb.check_red_flags("ho il viso gonfio")
+    assert not tb.check_red_flags("WOD duro, fiato corto alla fine")       # da solo non basta
+
+
+def test_foto_segnalata_al_servizio(data):
+    import service_watch as sw
+    mid = tq.enqueue(42, "", photos=["data/telegram/photos/2026-11-26/7.jpg"])
+    eid = tq.enqueue(42, "pranzo", photos=[], photo_error="download: 502")
+    assert sw.queue_events(set()) == [f"MSG {mid} [foto ×1]", f"MSG {eid} [foto ×0, errore nel download] pranzo"]
+
+
+# --- dalla revisione avversariale del Cuoco ---------------------------------------------------
+
+def test_album_download_lento_non_si_spezza(data, fake_call, monkeypatch):
+    import time
+    b = make_photo(fake_call)
+    real = b._download_photo
+    clock = [1000.0]
+    monkeypatch.setattr(tb.time, "monotonic", lambda: clock[0])
+
+    def slow(msg):
+        clock[0] += 5                          # ogni download ci mette 5 s
+        return real(msg)
+    monkeypatch.setattr(b, "_download_photo", slow)
+    b.process_update(photo_upd(20, group="g2", uid=1), {42})
+    b.process_update(photo_upd(21, group="g2", uid=2), {42})
+    assert b.album_tick() == []                # l'ultima foto è appena arrivata: l'album resta aperto
+    clock[0] += tb.ALBUM_WAIT_S + 0.1
+    assert b.album_tick() == ["coda"]
+    [row] = tq.list_pending(include_system=False)
+    assert len(row["photos"]) == 2
+
+
+def test_testo_dopo_album_diventa_didascalia(data, fake_call):
+    b = make_photo(fake_call)
+    b.process_update(photo_upd(30, group="g3", uid=1), {42})
+    b.process_update(photo_upd(31, group="g3", uid=2), {42})
+    assert b.process_update(upd("questa è la cena, olio a crudo", uid=3), {42}) == "didascalia"
+    [row] = tq.list_pending(include_system=False)
+    assert row["text"] == "questa è la cena, olio a crudo" and len(row["photos"]) == 2
+
+
+def test_stesso_messaggio_riconsegnato_entra_una_volta(data, fake_call):
+    b = make_photo(fake_call)
+    b.process_update(photo_upd(40, caption="pranzo", uid=1), {42})
+    b.process_update(photo_upd(40, caption="pranzo", uid=1), {42})   # riavvio: Telegram la rimanda
+    assert len(tq.list_pending(include_system=False)) == 1
+
+
+def test_foto_come_file_e_video(data, fake_call):
+    b = make_photo(fake_call)
+    doc = {"chat": {"id": 42, "type": "private"}, "from": {"username": "fra"}, "message_id": 50,
+           "document": {"file_id": "d50", "mime_type": "image/jpeg", "file_size": 90000}}
+    assert b.process_update({"update_id": 1, "message": doc}, {42}) == "coda"
+    assert tq.list_pending(include_system=False)[0]["photos"]
+    vid = {"chat": {"id": 42, "type": "private"}, "from": {"username": "fra"}, "message_id": 51,
+           "video": {"file_id": "v51"}}
+    assert b.process_update({"update_id": 2, "message": vid}, {42}) == "non-foto"
+
+
+def test_red_flag_mi_si_chiude_la_gola(data, fake_call):
+    assert tb.check_red_flags("dopo cena mi si chiude la gola")
+    assert tb.check_red_flags("mi è venuta l'orticaria")

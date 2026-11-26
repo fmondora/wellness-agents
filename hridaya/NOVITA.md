@@ -2,8 +2,13 @@
 
 Scritte per chi usa il canale: il bot le manda una volta, quando arriva la versione nuova.
 Una riga per novità, in prosa semplice, al massimo cinque per versione. Una riga che comincia con
-«[canzoni]», «[vocali]» o «[sauna]» esce solo a chi ha quella funzione accesa. Le versioni X.Y.0 hanno sempre
+«[canzoni]», «[vocali]», «[sauna]» o «[cuoco]» esce solo a chi ha quella funzione accesa. Le versioni X.Y.0 hanno sempre
 le loro note (un test lo controlla); le patch solo se cambia qualcosa che la persona vede.
+
+## 0.15.0
+- Puoi mandarmi foto: le guardo e ti rispondo. Più foto insieme arrivano come un messaggio solo.
+- [cuoco] In cucina c'è il Cuoco: manda la foto del piatto e la registra lui, con le quantità stimate. Una foto del frigo, di un menù o di un'etichetta: ti dice cosa cucinare, cosa scegliere, cosa c'è dentro.
+- [cuoco] Prima di pranzo e di cena, agli orari che gli hai dato, ti propone cosa cucinare; la domenica sera arriva la sua bussola della settimana.
 
 ## 0.14.0
 - [sauna] La sauna ha il suo Maestro: chiedimi «facciamo la sauna?» e ti arriva il rito di oggi con il bottone «♨️ Apri il rito». Il telefono resta fuori dalla cabina, acceso e non in silenzioso: clessidra, suoni sotto ogni momento, gong ai passaggi. Alla fine i tempi veri vanno nel diario e il Maestro ti dice due righe.

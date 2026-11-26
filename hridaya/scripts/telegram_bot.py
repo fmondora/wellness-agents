@@ -6,6 +6,8 @@ Fa solo trasporto e cose deterministiche:
   2. comandi locali: /diario (/journal, /log) /nota /sonno /allenamento /sauna /chiudi /help
   3. red flag clinici → escalation immediata, sempre
   4. messaggi della persona → coda data/telegram/inbox.jsonl (li legge la sessione accesa)
+     foto → data/telegram/photos/<giorno>/<message_id>.jpg e path nella riga (campo `photos`);
+     la didascalia vale come testo; un album (stesso media_group_id) diventa una riga sola
      sessione spenta → una riga sola «Hṛdaya non è attivo adesso…» (una volta per assenza)
   5. bottoni di risposta (callback_query, choices.py) → la scelta va in coda come un suo messaggio;
      bottoni del registro (log_plan.py) e del diario (journal.py) → li gestisce il bot da solo
@@ -46,6 +48,9 @@ RED_FLAGS = (
     "dolore toracico", "dolore al petto", "difficoltà respiratorie", "difficolta respiratorie",
     "non riesco a respirare", "perdita di coscienza", "svenuto", "sangue nelle urine",
     "sangue nelle feci", "febbre alta",
+    # reazione dopo un pasto (spec del Cuoco): «fiato corto» da solo no, lo dice anche dopo un WOD
+    "gola che si chiude", "gola chiusa", "si chiude la gola", "gonfiore alla gola", "gola gonfia",
+    "lingua gonfia", "labbra gonfie", "viso gonfio", "orticaria", "anafilassi", "shock anafilattico",
 )
 
 RED_FLAG_REPLY = (
@@ -185,7 +190,7 @@ Comandi:
 /studio — lo studio tantrico col Kaula (anche: /studio coppia, /studio inquiry, /studio revisione)
 /help — questo messaggio
 
-Scrivimi liberamente: come stai, il corpo, il sonno, una domanda. Rispondo quando la sessione è accesa sul Mac; se non lo è, te lo dico e ti rispondo appena torna.
+Scrivimi liberamente: come stai, il corpo, il sonno, una domanda, anche una foto. Rispondo quando la sessione è accesa sul Mac; se non lo è, te lo dico e ti rispondo appena torna.
 Di notte, dall'ora di letto all'alzata, non ti scrivo io."""
 
 
@@ -201,13 +206,17 @@ SCREEN_BLOCKED = ("Do you want", "Esc to cancel", "esc to interrupt", "Yes, and 
 NUDGE_ENTER_DELAY_S = 1.0
 TYPING_EVERY_S = 4      # Telegram tiene «sta scrivendo…» per ~5 s: si rinnova prima che sparisca
 TYPING_MAX_S = 180      # oltre, un messaggio rimasto in coda non è più «in lavorazione»
+ALBUM_WAIT_S = 3.0      # le foto di un album arrivano come messaggi separati: si aspetta l'ultima
 
 
 class Bot:
     def __init__(self, token: str, call: Callable[..., dict] = tt.call,
-                 session_active: Callable[[], bool] | None = None):
+                 session_active: Callable[[], bool] | None = None, fetch: Callable[..., bytes] = tt.fetch):
         self.token = token
         self.call = call
+        self.fetch = fetch
+        self._albums: dict[str, dict] = {}       # media_group_id → foto in attesa delle altre
+        self._flagged: dict[str, float] = {}     # album con red flag nella didascalia: il resto si scarta
         self.cfg = cc.rhythm()
         self._session_active = session_active or (
             lambda: session_state.is_active(max_age_s=self.cfg["session_heartbeat_max_age_s"],
@@ -294,11 +303,32 @@ class Bot:
             self.send(chat_id, sleep_text())
             return "sonno"
 
-        if update_morning_metrics(text):
+        if self._text_into_album(chat_id, text):
+            return "didascalia"
+        return self._queue(chat_id, text, username, reply_to_text, message_id)
+
+    def _text_into_album(self, chat_id: int, text: str) -> bool:
+        """Un testo che arriva con un album ancora aperto della stessa chat è la sua didascalia
+        («questa è la cena, olio a crudo»): l'album parte subito, con il testo, e non dopo."""
+        for group, a in list(self._albums.items()):
+            if a["chat_id"] == chat_id:
+                a["caption"] = f"{a['caption']}\n{text}".strip() if a["caption"] else text
+                a["last"] = float("-inf")
+                self.album_tick()
+                return True
+        return False
+
+    def _queue(self, chat_id: int, text: str, username: str, reply_to_text: str | None = None,
+               message_id: int | None = None, photos: list[str] | None = None,
+               photo_error: str | None = None) -> str:
+        """Un messaggio (o una foto) della persona in coda per la sessione."""
+        if text and update_morning_metrics(text):
             append_log_note(f"Metriche: {text[:120]}")
         self.maybe_wake_from_message()
-        msg_id = tq.enqueue(chat_id, text, username, reply_to_text=reply_to_text, tg_message_id=message_id)
-        append_log_note(f"[coda {msg_id[:8]}] {text[:200]}")
+        msg_id = tq.enqueue(chat_id, text, username, reply_to_text=reply_to_text, tg_message_id=message_id,
+                            photos=photos, photo_error=photo_error)
+        tag = "" if photos is None and not photo_error else f"[foto ×{len(photos or [])}] "
+        append_log_note(f"[coda {msg_id[:8]}] {tag}{text[:200]}")
         if self.session_active():
             try:
                 self.call(self.token, "sendChatAction", chat_id=chat_id, action="typing")
@@ -307,6 +337,62 @@ class Bot:
             return "coda"
         self.notify_inactive(chat_id)
         return "coda-inattivo"
+
+    # foto
+    def handle_photo(self, msg: dict, chat_id: int, username: str, reply_to_text: str | None = None) -> str:
+        """Foto della persona: la didascalia passa dalle red flag, la foto si scarica e va in coda.
+        Le foto di un album aspettano le compagne (`album_tick`) e diventano una riga sola."""
+        caption = (msg.get("caption") or "").strip()
+        group = msg.get("media_group_id")
+        now = time.monotonic()
+        self._flagged = {g: t for g, t in self._flagged.items() if now - t < 60}
+        if group and group in self._flagged:
+            return "red_flag"
+        if caption and check_red_flags(caption):
+            if group:
+                self._flagged[group] = now
+                self._albums.pop(group, None)
+            return self.handle_message(chat_id, caption, username, reply_to_text=reply_to_text,
+                                       message_id=msg.get("message_id"))
+        rel, err = self._download_photo(msg)
+        if not group:
+            return self._queue(chat_id, caption, username, reply_to_text, msg.get("message_id"),
+                               photos=[rel] if rel else [], photo_error=err)
+        album = self._albums.setdefault(group, {"chat_id": chat_id, "username": username, "caption": "",
+                                                "reply_to_text": reply_to_text,
+                                                "message_id": msg.get("message_id"), "photos": [], "errors": []})
+        if caption and not album["caption"]:
+            album["caption"] = caption
+        if rel:
+            album["photos"].append(rel)
+        if err:
+            album["errors"].append(err)
+        album["last"] = time.monotonic()      # dopo il download: uno lento non spezza l'album
+        return "album"
+
+    def _download_photo(self, msg: dict) -> tuple[str | None, str | None]:
+        """La dimensione più grande in data/telegram/photos/<giorno>/<message_id>.jpg: (path relativo, errore)."""
+        try:
+            best = max(msg.get("photo") or [], key=lambda p: (p.get("width", 0) * p.get("height", 0),
+                                                               p.get("file_size") or 0))
+            if (best.get("file_size") or 0) > tt.MAX_DOWNLOAD:
+                return None, "foto oltre 20 MB: il bot non può scaricarla"
+            rel = Path("data") / "telegram" / "photos" / today_str() / f"{msg.get('message_id') or best['file_id']}.jpg"
+            tt.download_file(self.token, best["file_id"], cc.data_root() / rel, call=self.call, fetch=self.fetch)
+            return str(rel), None
+        except Exception as e:  # noqa: BLE001 — la foto persa non deve perdere il messaggio
+            print(f"foto, download: {e}", file=sys.stderr)
+            return None, str(e)[:300]
+
+    def album_tick(self, now: float | None = None, force: bool = False) -> list[str]:
+        """Album fermi da ALBUM_WAIT_S: una riga in coda con tutte le foto."""
+        now = time.monotonic() if now is None else now
+        out = []
+        for group in [g for g, a in self._albums.items() if force or now - a["last"] >= ALBUM_WAIT_S]:
+            a = self._albums.pop(group)
+            out.append(self._queue(a["chat_id"], a["caption"], a["username"], a["reply_to_text"], a["message_id"],
+                                   photos=a["photos"], photo_error="; ".join(a["errors"]) or None))
+        return out
 
     def notify_inactive(self, chat_id: int) -> None:
         """Una riga sola per assenza: non a ogni messaggio."""
@@ -757,6 +843,17 @@ class Bot:
         text = msg.get("text") or ""
         user = (msg.get("from") or {}).get("username", "?")
         reply_to = (msg.get("reply_to_message") or {}).get("text")
+        doc = msg.get("document") or {}
+        if not msg.get("photo") and str(doc.get("mime_type", "")).startswith("image/"):
+            # foto mandata «come file» (anche HEIC): stessa strada di una foto
+            msg = {**msg, "photo": [{"file_id": doc.get("file_id"), "file_size": doc.get("file_size"),
+                                     "width": 1, "height": 1}]}
+        elif not msg.get("photo") and (msg.get("video") or doc) and not text:
+            self.send(chat_id, "Questo non riesco a guardarlo: mandamelo come foto.")
+            return "non-foto"
+        if msg.get("photo"):
+            print(f"[{now_local().strftime('%H:%M')}] @{user}: [foto] {(msg.get('caption') or '')[:80]}")
+            return self.handle_photo(msg, chat_id, user, reply_to_text=reply_to)
         print(f"[{now_local().strftime('%H:%M')}] @{user}: {text[:80]}")
         return self.handle_message(chat_id, text, user, reply_to_text=reply_to, message_id=msg.get("message_id"))
 
@@ -818,6 +915,7 @@ def main() -> int:
                 last_version_check = time.monotonic()
                 newer = bot.outdated()
                 if newer:
+                    bot.album_tick(force=True)          # un album a metà non si perde col riavvio
                     print(f"[{now_local().strftime('%H:%M')}] installata la versione {newer}: riparto")
                     return 0
             try:
@@ -837,12 +935,15 @@ def main() -> int:
             except Exception as e:  # noqa: BLE001
                 print(f"pratiche: {e}", file=sys.stderr)
             # long polling 25 s: il cancello gira almeno ogni 25 s
-            resp = tt.call(token, "getUpdates", _timeout=60, timeout=25, offset=offset,
+            # con un album aperto il giro si accorcia: le sue foto vanno in coda appena arrivata l'ultima
+            resp = tt.call(token, "getUpdates", _timeout=60, timeout=1 if bot._albums else 25, offset=offset,
                            allowed_updates=["message", "callback_query"])
             bot.on_poll_ok()
             for upd in resp.get("result") or []:
                 offset = max(offset, upd["update_id"] + 1)
                 bot.process_update(upd, allowed)
+            for what in bot.album_tick():
+                print(f"[{now_local().strftime('%H:%M')}] album in coda: {what}")
         except KeyboardInterrupt:
             print("\nBot fermato.")
             return 0

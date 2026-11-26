@@ -1,0 +1,17 @@
+{
+  "n_min_trend": 7,
+  "n_min_pattern": 21,
+  "rho_min": 0.3,
+  "session_metric": "rpe",
+  "session_run_types": [
+    "debrief"
+  ],
+  "pre_session_window_h": 4,
+  "head_hunger": {
+    "recent_days": 7,
+    "base_days": 21,
+    "min_count": 3,
+    "base_min_answers": 10
+  },
+  "_note": "Soglie di prudenza scelte nel piano del Cuoco (2026-11-26), non valori clinici. rho_min 0.3 = effetto 'medio' per r secondo Cohen (Statistical Power Analysis for the Behavioral Sciences, 1988). session_metric: campo numerico delle righe di data/coach-longevita/session_log.jsonl (run_type in session_run_types) con l'ora d'inizio in start o started_at; se manca, l'incrocio con la seduta resta fuori con la sua ragione. pattern: anche l'IC95 di rho non deve contenere lo zero. head_hunger: fame di testa «in salita» se negli ultimi recent_days le risposte «testa» sono almeno min_count e la loro quota sul totale delle risposte è più alta che nei base_days prima, dove servono almeno base_min_answers risposte (senza base vera, nessun segnale); è un segnale per Hṛdaya, non un incrocio."
+}

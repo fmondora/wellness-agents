@@ -32,6 +32,7 @@ class FakeCall:
     def __init__(self, fail: dict | None = None):
         self.calls: list[tuple[str, dict]] = []
         self.fail = fail or {}
+        self.fetched: list[str] = []
 
     def __call__(self, token, method, **params):
         self.calls.append((method, params))
@@ -41,7 +42,17 @@ class FakeCall:
             return {"ok": True, "result": {"username": "hridaya_bot", "first_name": "Hridaya"}}
         if method == "getWebhookInfo":
             return {"ok": True, "result": {"url": ""}}
+        if method == "getFile":
+            fid = params.get("file_id")
+            return {"ok": True, "result": {"file_id": fid, "file_size": 1000, "file_path": f"photos/{fid}.jpg"}}
         return {"ok": True, "result": {"message_id": len(self.calls)}}
+
+    def fetch(self, url, timeout=60):
+        """Download finto dei file di Telegram (getFile → file_path)."""
+        self.fetched.append(url)
+        if "fetch" in self.fail:
+            raise self.fail["fetch"]
+        return b"\xff\xd8jpeg"
 
     def texts(self, method="sendMessage"):
         return [p.get("text") for m, p in self.calls if m == method]
