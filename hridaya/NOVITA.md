@@ -5,6 +5,9 @@ Una riga per novità, in prosa semplice, al massimo cinque per versione. Una rig
 «[canzoni]», «[vocali]», «[sauna]» o «[cuoco]» esce solo a chi ha quella funzione accesa. Le versioni X.Y.0 hanno sempre
 le loro note (un test lo controlla); le patch solo se cambia qualcosa che la persona vede.
 
+## 0.15.1
+- [cuoco] /cuoco chiama il Cuoco: «cosa cucino adesso», e anche /cuoco spesa, /cuoco settimana, /cuoco frigo. Per il diario del cibo basta la foto del piatto.
+
 ## 0.15.0
 - Puoi mandarmi foto: le guardo e ti rispondo. Più foto insieme arrivano come un messaggio solo.
 - [cuoco] In cucina c'è il Cuoco: manda la foto del piatto e la registra lui, con le quantità stimate. Una foto del frigo, di un menù o di un'etichetta: ti dice cosa cucinare, cosa scegliere, cosa c'è dentro.

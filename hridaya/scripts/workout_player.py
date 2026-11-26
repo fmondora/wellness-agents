@@ -295,6 +295,7 @@ def latest_player(daily: Path = DAILY, today: str | None = None) -> Path | None:
 BOT_COMMANDS = [
     {"command": "allenamento", "description": "Riapri l'ultimo allenamento"},
     {"command": "sauna", "description": "Riapri il rito di oggi del Maestro di sauna"},
+    {"command": "cuoco", "description": "Il Cuoco: cosa cucino adesso, la spesa, la settimana (o mandagli la foto)"},
     {"command": "chiudi", "description": "Chiudi allenamento o rito: toglie il bottone dalla barra"},
     {"command": "diario", "description": "Il diario di oggi: com'è andata, cosa manca, aggiornalo"},
     {"command": "nota", "description": "Annota nel diario: /nota testo"},
@@ -309,6 +310,8 @@ def bot_commands() -> list[dict]:
     """Il menu, senza i comandi degli specialisti che non sono installati."""
     from _plugins import plugin_scripts
     skip = set() if plugin_scripts("maestro-sauna") else {"sauna"}
+    if not plugin_scripts("nutritionist"):
+        skip.add("cuoco")
     return [c for c in BOT_COMMANDS if c["command"] not in skip]
 
 

@@ -229,3 +229,23 @@ def test_chiudi_toglie_la_barra(data, fake_call):
     assert len(sent) == 2 and all(p["reply_markup"] == {"remove_keyboard": True} for p in sent)
     import telegram_queue as tq
     assert not tq.list_pending()                     # non va in coda alla sessione
+
+
+def test_menu_cuoco_solo_col_plugin(monkeypatch):
+    import _plugins
+    import workout_player as wp
+    monkeypatch.setattr(_plugins, "plugin_scripts", lambda p: p == "nutritionist")
+    cmds = [c["command"] for c in wp.bot_commands()]
+    assert "cuoco" in cmds and "sauna" not in cmds
+    monkeypatch.setattr(_plugins, "plugin_scripts", lambda p: False)
+    assert "cuoco" not in [c["command"] for c in wp.bot_commands()]
+
+
+def test_cuoco_va_in_coda_per_la_sessione(data, fake_call):
+    import telegram_bot as tb
+    import telegram_queue as tq
+    bot = tb.Bot("123:T", call=fake_call, session_active=lambda: True)
+    upd = {"update_id": 1, "message": {"chat": {"id": 42, "type": "private"}, "from": {"username": "x"},
+                                       "message_id": 5, "text": "/cuoco spesa"}}
+    assert bot.process_update(upd, {42}) == "coda"
+    assert tq.list_pending(include_system=False)[0]["text"] == "/cuoco spesa"

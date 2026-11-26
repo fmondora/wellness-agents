@@ -183,6 +183,7 @@ Comandi:
 /allenamento — riapre l'ultimo allenamento (timer)
 /chiudi — chiude l'allenamento (o il rito) e toglie il bottone dalla barra
 /sauna — riapre il rito di oggi del Maestro di sauna
+/cuoco — il Cuoco: cosa cucino adesso (anche /cuoco spesa, /cuoco settimana, /cuoco frigo); per il diario del cibo basta la foto del piatto
 /diario — il diario di oggi in ordine, con i bottoni per aggiornarlo (anche /journal)
 /nota testo — annota nel diario
 /sonno — com'è andata la notte

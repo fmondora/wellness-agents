@@ -218,6 +218,10 @@ state.json, aggiorna l'evento con `answer` e `answered_at`), ringrazia in breve
      (tipo `risposta`, con il messaggio e il quadro; «vocali accesi» se lo sono); il suo testo va
      intatto in un blocco «🕉️ Kaula» (solo ciò che sta prima dei blocchi `---…---`); il blocco
      `---VOCE---`, se c'è, diventa il vocale
+   - `/cuoco [richiesta]` → il Cuoco (skill `nutritionist:cuoco`), con il quadro: da solo è «cosa cucino
+     adesso» (run_type `proposta` per il prossimo pasto, fuori dal cue); `spesa` → la lista della
+     bussola; `settimana` → la bussola; `frigo` → chiedi la foto del frigo; `setup` → il suo setup;
+     altro testo → domanda puntuale. Blocco «🍲 Cuoco» intatto con `telegram_reply`
    - meditazione lunga in cuffia (`/meditazione`, «una meditazione di mezz'ora») → il Kaula, tipo
      `meditazione_lunga` (sezione «Vocali e meditazioni»)
    - studio tantrico (`/studio [lezione|inquiry|revisione|coppia|…]`, «studio di coppia», «lezione», «continuiamo lo studio», la
