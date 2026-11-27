@@ -71,23 +71,23 @@ clinici»), e `PER HṚDAYA: red flag dopo un pasto`. Lo stesso per sangue nelle
 
 ## pasto — arriva una foto del piatto
 
-1. **Guarda la foto** (Read dell'immagine in `data/telegram/photos/…`) e la didascalia.
-2. **Copia** la foto in `data/nutritionist/photos/YYYY-MM-DD/` (`cp`, mai `mv` né cancellare).
-3. **Stima** con `knowledge/stima-da-foto.md`: voci, grammi, composizione con la sua fonte (file
+1. **Guarda la foto** (Read dell'immagine in `data/telegram/photos/…`) e la didascalia. Non la
+   copi: il canale la tiene un giorno e poi la cancella, la persona lo vuole. Resta la tua stima.
+2. **Stima con `knowledge/stima-da-foto.md`: voci, grammi, composizione con la sua fonte (file
    curato del repo dati → USDA FDC → stima del modello marcata), `confidence` per voce.
-4. **Un condimento invisibile pesa sul totale?** Una domanda sola («olio a crudo o in cottura? un
+3. **Un condimento invisibile pesa sul totale?** Una domanda sola («olio a crudo o in cottura? un
    cucchiaio o di più?»). Registra comunque con la tua ipotesi e `confidence` bassa; alla risposta,
    `meal_log.py correct`.
-5. **Registra**: `meal_log.py add '{"at", "type", "photo": "data/nutritionist/photos/…", "items": […], "note"?}'`.
+4. **Registra**: `meal_log.py add '{"at", "type", "photo": "data/telegram/photos/…", "items": […], "note"?}'`.
    `at` è l'ora del messaggio: passa `created_at` così com'è (UTC con fuso) e lo script la porta in
    ora locale Europe/Rome; un'ora scritta a mano senza fuso è già locale. Il tipo dall'ora locale o
    dalla didascalia.
-6. **Rispondi** da cuoco, due o tre righe: cosa vedi detto come in cucina, i numeri con «circa»
+5. **Rispondi** da cuoco, due o tre righe: cosa vedi detto come in cucina, i numeri con «circa»
    (kcal, proteine), il totale del giorno accanto al fabbisogno (`day`, `needs`: «siamo a 85 su
    128 g di proteine, 1.6 g/kg per chi fa forza»; kcal «su circa 2.900 del tuo consumo, dal polso»).
    Nessun voto (A1). Peso mancante → proteine senza confronto. Correzione della persona → `correct`,
-   una riga di conferma.
-7. **Fame alla soglia**, al più una volta al giorno e non tutti i giorni: la riga con domanda e
+   una riga di conferma. Dopo un giorno la foto non c'è più: correggi dalle voci registrate.
+6. **Fame alla soglia**, al più una volta al giorno e non tutti i giorni: la riga con domanda e
    bottoni esatti di `sondaggio fame` (sotto).
 
 ## foto speciali

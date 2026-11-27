@@ -505,3 +505,22 @@ def test_foto_come_file_e_video(data, fake_call):
 def test_red_flag_mi_si_chiude_la_gola(data, fake_call):
     assert tb.check_red_flags("dopo cena mi si chiude la gola")
     assert tb.check_red_flags("mi è venuta l'orticaria")
+
+
+def test_foto_oltre_un_giorno_cancellate(data):
+    """Le foto del canale restano un giorno; quelle di un messaggio ancora in coda aspettano la sessione."""
+    import os
+    base = data / "data" / "telegram" / "photos"
+    now = 1_800_000_000.0
+    for rel, age_h in (("2026-11-25/1.jpg", 30), ("2026-11-26/2.jpg", 25), ("2026-11-26/3.jpg", 23),
+                       ("2026-11-26/4.jpg", 40)):
+        f = base / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(b"x")
+        os.utime(f, (now - age_h * 3600, now - age_h * 3600))
+    tq.enqueue(42, "", photos=["data/telegram/photos/2026-11-26/4.jpg"])
+    gone = tb.purge_photos(now=now)
+    assert gone == ["data/telegram/photos/2026-11-25/1.jpg", "data/telegram/photos/2026-11-26/2.jpg"]
+    assert not (base / "2026-11-25").exists()
+    assert sorted(p.name for p in (base / "2026-11-26").iterdir()) == ["3.jpg", "4.jpg"]
+    assert tb.purge_photos(now=now) == []

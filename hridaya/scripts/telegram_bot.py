@@ -7,7 +7,8 @@ Fa solo trasporto e cose deterministiche:
   3. red flag clinici → escalation immediata, sempre
   4. messaggi della persona → coda data/telegram/inbox.jsonl (li legge la sessione accesa)
      foto → data/telegram/photos/<giorno>/<message_id>.jpg e path nella riga (campo `photos`);
-     la didascalia vale come testo; un album (stesso media_group_id) diventa una riga sola
+     la didascalia vale come testo; un album (stesso media_group_id) diventa una riga sola;
+     dopo un giorno le foto si cancellano (purge_photos, una volta l'ora)
      sessione spenta → una riga sola «Hṛdaya non è attivo adesso…» (una volta per assenza)
   5. bottoni di risposta (callback_query, choices.py) → la scelta va in coda come un suo messaggio;
      bottoni del registro (log_plan.py) e del diario (journal.py) → li gestisce il bot da solo
@@ -68,6 +69,29 @@ CONFLICT_ALERT = (
 )
 CONFLICT_THRESHOLD = 3          # 409 consecutivi prima dell'avviso
 CONFLICT_RESET_OK_POLLS = 20    # giri buoni dopo i quali un nuovo conflitto riavvisa
+PHOTO_KEEP_S = 24 * 3600        # le foto del canale restano un giorno, poi si cancellano
+PHOTO_PURGE_EVERY_S = 3600
+
+
+def purge_photos(now: float | None = None, keep_s: int = PHOTO_KEEP_S) -> list[str]:
+    """Cancella le foto di data/telegram/photos/ scaricate da più di keep_s (e i giorni rimasti vuoti).
+    Una foto di un messaggio ancora in coda resta finché la sessione non l'ha guardata."""
+    now = time.time() if now is None else now
+    root = cc.data_root()
+    base = root / "data" / "telegram" / "photos"
+    if not base.is_dir():
+        return []
+    pending = {p for r in tq.list_pending(include_system=False) for p in (r.get("photos") or [])}
+    removed = []
+    for f in sorted(base.glob("*/*")):
+        rel = str(f.relative_to(root))
+        if f.is_file() and rel not in pending and now - f.stat().st_mtime > keep_s:
+            f.unlink()
+            removed.append(rel)
+    for d in base.iterdir():
+        if d.is_dir() and not any(d.iterdir()):
+            d.rmdir()
+    return removed
 
 
 def now_local() -> datetime:
@@ -902,8 +926,17 @@ def main() -> int:
                      name="typing").start()
     offset = 0
     last_version_check = time.monotonic()
+    last_purge = None
     while True:
         try:
+            if last_purge is None or time.monotonic() - last_purge >= PHOTO_PURGE_EVERY_S:
+                last_purge = time.monotonic()
+                try:
+                    gone = purge_photos()
+                    if gone:
+                        print(f"[{now_local().strftime('%H:%M')}] foto oltre un giorno cancellate: {len(gone)}")
+                except Exception as e:  # noqa: BLE001 — la pulizia non deve fermare il bot
+                    print(f"foto, pulizia: {e}", file=sys.stderr)
             bot.flush_outbox()
             for action in bot.gate_tick():
                 print(f"[{now_local().strftime('%H:%M')}] cancello: {action}")

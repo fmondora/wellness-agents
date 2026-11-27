@@ -170,8 +170,8 @@ Scrivi **solo** in `data/nutritionist/` e in `memory/agents/nutritionist.md` (pi
   [{date, liked, again, heavy}], classic}]`;
 - `week_compass.json` — `{week, anchors: [{day, meal, dish, why, recipe?}], new_recipe, skip: [{day,
   meal, why}], shopping: {day, sections: [{where, items: [{name, qty}]}], sent}}`;
-- `crossings.json` — scritto solo da `crossings.py`; `reviews/YYYY-Www.md`; `photos/` (fuori da git,
-  non si cancellano).
+- `crossings.json` — scritto solo da `crossings.py`; `reviews/YYYY-Www.md`. Le foto non le copi:
+  restano nel canale un giorno, poi il bot le cancella (scelta della persona); in `meals.jsonl` resta il path.
 
 ## Come impari
 

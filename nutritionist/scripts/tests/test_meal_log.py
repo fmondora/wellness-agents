@@ -23,7 +23,7 @@ def item(name="pizzoccheri", grams=150, kcal=130, protein=5.0, carb=20.0, fat=4.
 
 
 def meal(**over):
-    m = {"at": "2026-11-26T19:30", "type": "cena", "photo": "data/nutritionist/photos/2026-11-26/1.jpg",
+    m = {"at": "2026-11-26T19:30", "type": "cena", "photo": "data/telegram/photos/2026-11-26/1.jpg",
          "items": [item()]}
     m.update(over)
     return m

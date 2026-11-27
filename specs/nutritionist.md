@@ -105,9 +105,9 @@ canale in `data/exports/cuoco/`, la cartella degli export che il canale accetta)
 Non tiene copie di DNA ed esami: li legge dove stanno. Peso e altezza, se mancano nel profilo,
 stanno in `setup.json` (il profilo non è suo spazio).
 
-*Scelta mia:* le foto dei pasti vivono in `data/nutritionist/photos/`, fuori da git
-(`.gitignore`), e non si cancellano (convenzione del repo): servono a ristimare quando la
-persona corregge; in `meals.jsonl` resta il path.
+Le foto dei pasti restano dove le scarica il bot (`data/telegram/photos/`, fuori da git) **un
+giorno**, poi il bot le cancella: lo ha chiesto la persona (27/11/2026). Il Cuoco non le copia; in
+`meals.jsonl` restano il path e la stima. Una correzione dopo un giorno si fa sulle voci registrate.
 
 ## Knowledge del plugin (nulla di personale)
 

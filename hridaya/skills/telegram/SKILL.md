@@ -168,14 +168,16 @@ Poi segna l'evento fatto (`telegram_queue.py done --id`).
 Il bot scarica le foto in `data/telegram/photos/<giorno>/<message_id>.jpg` e mette i path
 (relativi al repo dati) nel campo `photos`; `text` è la didascalia, anche vuota. Un album arriva in
 **una riga sola** con tutti i path. Il Monitor la segnala come `MSG <id> [foto ×N] …`.
-- **Guardala**: Read di ogni path. Le foto non si cancellano e non si spostano.
+- **Guardala**: Read di ogni path. Dopo un giorno il bot cancella le foto (la persona lo vuole), salvo
+  quelle di messaggi ancora in coda. Una foto da tenere (un referto, un documento) la copi tu dove sta il
+  suo dato, il giorno stesso.
 - `photo_error` (download fallito, foto oltre 20 MB): la foto non c'è. Rispondi alla didascalia se
   basta, altrimenti chiedi in una riga di rimandarla.
 - **È cibo** (un piatto, il frigo o la dispensa, un menù, un'etichetta) e il plugin `nutritionist`
   è installato → il Cuoco: skill `nutritionist:cuoco` (run_type `pasto` per un piatto; frigo,
   dispensa, menù ed etichetta sono le sue foto speciali), con i path, la didascalia, l'ora del
   messaggio (`created_at`) e il quadro leggero (seduta di oggi e di domani, ora di letto, rito,
-  prelievo nelle 48 h). Il Cuoco copia le foto nel suo spazio e registra il pasto. Torna un testo
+  prelievo nelle 48 h). Il Cuoco registra il pasto (la foto non la copia). Torna un testo
   firmato «🍲 Cuoco»: consegnalo **intatto** in un blocco `<b>🍲 Cuoco</b>` con
   `telegram_reply(parse_mode="HTML")`. La sua domanda, se c'è (una sola: l'olio, cosa c'è sotto), sta
   nella stessa risposta, coi bottoni se le risposte sono poche. La scheda di una ricetta esce con
