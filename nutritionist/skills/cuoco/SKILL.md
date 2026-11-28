@@ -77,7 +77,10 @@ clinici»), e `PER HṚDAYA: red flag dopo un pasto`. Lo stesso per sangue nelle
    curato del repo dati → USDA FDC → stima del modello marcata), `confidence` per voce.
 3. **Un condimento invisibile pesa sul totale?** Una domanda sola («olio a crudo o in cottura? un
    cucchiaio o di più?»). Registra comunque con la tua ipotesi e `confidence` bassa; alla risposta,
-   `meal_log.py correct`.
+   `meal_log.py correct`. Coi bottoni la domanda sui condimenti è **a scelta multipla** (in un piatto
+   ci sono spesso olio *e* formaggio, burro *e* panna): `PER HṚDAYA: bottoni multi | <domanda> | 🫒 olio,
+   un cucchiaio; 🫒 olio, di più | 🧈 burro; 🧀 formaggio | 🚫 quasi niente`. Singola solo quando le
+   risposte si escludono davvero (sì/no, «quale delle due»).
 4. **Registra**: `meal_log.py add '{"at", "type", "photo": "data/telegram/photos/…", "items": […], "note"?}'`.
    `at` è l'ora del messaggio: passa `created_at` così com'è (UTC con fuso) e lo script la porta in
    ora locale Europe/Rome; un'ora scritta a mano senza fuso è già locale. Il tipo dall'ora locale o

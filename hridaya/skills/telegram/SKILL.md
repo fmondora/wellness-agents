@@ -185,7 +185,8 @@ Il bot scarica le foto in `data/telegram/photos/<giorno>/<message_id>.jpg` e met
   taratura: registra senza commenti), basta la reazione ✍ con `done=true`.
 - **Cosa torna dal Cuoco:** il testo firmato, poi eventuali righe `PER HṚDAYA: …` (sono per te,
   non si consegnano: `PER HṚDAYA: bottoni | <domanda> | <etichette di una fila; …> | <altra fila>` →
-  mandi quella domanda con quei bottoni, testi identici, coi tool delle scelte; una scheda, la fame di testa in
+  mandi quella domanda con quei bottoni, testi identici, coi tool delle scelte (`bottoni multi` →
+  `multi: true`; i condimenti di un piatto lo sono sempre); una scheda, la fame di testa in
   salita, una red flag dopo un pasto → la gestisci tu), oppure `SKIP: <perché>` (niente da mandare:
   reazione ✍ e `done=true`).
 - Senza il plugin `nutritionist`: una riga tua, niente stime né numeri.

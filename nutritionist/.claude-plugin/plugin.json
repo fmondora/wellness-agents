@@ -1,7 +1,7 @@
 {
   "name": "nutritionist",
   "description": "Il Cuoco — proprietario del cibo, scuola mediterraneo-alpina: diario dei pasti dalle foto (grammi, kcal, macro con fonte e confidence, accanto al fabbisogno da dispositivo o teorico), proposte dalla giornata (seduta del Coach, ora di letto, rito di sauna, prelievo), ricette in scheda, bussola della settimana e spesa, sondaggi della fame, incroci cibo↔sonno, seduta, fame con n e incertezza. Numeri sì, voti no; mai dosi né digiuni.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "Francesco Mondora"
   }

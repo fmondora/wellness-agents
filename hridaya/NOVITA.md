@@ -5,6 +5,9 @@ Una riga per novità, in prosa semplice, al massimo cinque per versione. Una rig
 «[canzoni]», «[vocali]», «[sauna]» o «[cuoco]» esce solo a chi ha quella funzione accesa. Le versioni X.Y.0 hanno sempre
 le loro note (un test lo controlla); le patch solo se cambia qualcosa che la persona vede.
 
+## 0.15.3
+[cuoco] Quando il Cuoco ti chiede dei condimenti puoi toccare più bottoni: olio e formaggio insieme, per dire.
+
 ## 0.15.2
 - Le foto che mi mandi le tengo un giorno, poi le cancello. Nel diario del cibo resta quello che il Cuoco ha visto.
 
