@@ -1,0 +1,4646 @@
+{
+ "_note": "Catalogo di mobilità e movimento funzionale del Coach Longevità. Ricavato dalle copie personali di due libri (Gray Cook et al., «Movement», 2010; Kelly Starrett, Glen Cordoza, «Becoming a Supple Leopard», 2a ed. 2015): da lì solo nomi, struttura e fatti; tutte le descrizioni sono riscritte. 'how' è in italiano per le voci Starrett, in inglese per le voci Cook. Le cautele sull'asma sono inferenze nostre, non dei libri: le decide il medico.",
+ "_sources": {
+  "cook": "Gray Cook, Lee Burton, Kyle Kiesel et al., Movement: Functional Movement Systems (On Target Publications, 2010)",
+  "starrett": "Kelly Starrett, Glen Cordoza, Becoming a Supple Leopard, 2nd ed. (Victory Belt, 2015)"
+ },
+ "screen": {
+  "scoring": "0 = dolore (al medico, quel pattern non si allena); 1 = non riesce o compensa molto; 2 = riesce con compenso o con un aiuto (es. talloni rialzati); 3 = pulito. Cinque test si fanno per lato e vale il lato peggiore; nel dubbio si dà il punteggio più basso. Obiettivo: nessun 1, nessuna asimmetria, tutto almeno 2 — non i 3 ovunque.",
+  "tests": [
+   {
+    "slug": "deep-squat",
+    "name": "Deep Squat",
+    "looks_at": "mobilità simmetrica di caviglie, ginocchia, anche, spalle e dorso con controllo del bacino",
+    "self_check": "piedi alla larghezza delle spalle e dritti, bastone sopra la testa a braccia tese, scendere il più in basso possibile coi talloni giù; se non riesce, ripetere coi talloni su un rialzo basso",
+    "lowers_score": "busto non parallelo agli stinchi, coscia sopra l'orizzontale, ginocchia dentro, bastone avanti, lombare che si arrotonda; serve il rialzo = 2; fallisce anche col rialzo = 1",
+    "per_side": false
+   },
+   {
+    "slug": "hurdle-step",
+    "name": "Hurdle Step",
+    "looks_at": "passo: stabilità su una gamba e mobilità d'anca dell'altra, controllo del bacino",
+    "self_check": "bastone sulle spalle, elastico all'altezza della tuberosità tibiale, scavalcare col tallone, toccare e tornare piano",
+    "lowers_score": "perdita dell'allineamento anca-ginocchio-caviglia, lombare che si muove, bastone che si inclina = 2; tocca l'elastico o perde l'equilibrio = 1",
+    "per_side": true
+   },
+   {
+    "slug": "inline-lunge",
+    "name": "Inline Lunge",
+    "looks_at": "affondo su base strettissima: anca, ginocchio, caviglia, dorsale e retto femorale, braccia in posizione reciproca",
+    "self_check": "bastone lungo la schiena (testa, dorso, sacro), piedi sulla stessa linea a distanza di una tibia, portare il ginocchio dietro a toccare dietro il tallone davanti e risalire",
+    "lowers_score": "il bastone si stacca o si inclina, i piedi escono dalla linea = 2; perde l'equilibrio = 1",
+    "per_side": true
+   },
+   {
+    "slug": "shoulder-mobility",
+    "name": "Shoulder Mobility",
+    "looks_at": "raggiungimento reciproco delle spalle; dipende dall'estensione toracica e dal controllo della scapola più che dalla spalla",
+    "self_check": "pugni coi pollici dentro, uno sale dietro il collo e l'altro dietro la schiena in un solo movimento; misurare la distanza fra i pugni in lunghezze della propria mano (≤1 = 3; ≤1,5 = 2; oltre = 1)",
+    "lowers_score": "distanza grande, busto che si accorcia, testa avanti",
+    "per_side": true,
+    "clearing": "palmo sulla spalla opposta, alzare il gomito il più possibile: dolore = 0"
+   },
+   {
+    "slug": "aslr",
+    "name": "Active Straight-Leg Raise",
+    "looks_at": "separare le gambe: lunghezza attiva della posteriore che sale, estensione d'anca dell'altra, controllo del bacino",
+    "self_check": "supino, segnare il punto medio fra cresta iliaca e ginocchio, alzare una gamba tesa a piede flesso con l'altra ferma a terra; dove arriva il malleolo: oltre metà coscia = 3, fra metà coscia e ginocchio = 2, sotto il ginocchio = 1",
+    "lowers_score": "la gamba a terra si muove o ruota",
+    "per_side": true
+   },
+   {
+    "slug": "trunk-stability-pushup",
+    "name": "Trunk Stability Push-up",
+    "looks_at": "stabilità riflessa del tronco quando si spinge, non forza delle braccia",
+    "self_check": "prono, alzarsi in un solo blocco in un push-up: uomini coi pollici alla fronte = 3, al mento = 2",
+    "lowers_score": "i fianchi restano indietro, la lombare cede, il corpo ruota; non riesce nemmeno dalla posizione facile = 1",
+    "per_side": false,
+    "clearing": "press-up a fianchi giù (estensione): dolore = 0"
+   },
+   {
+    "slug": "rotary-stability",
+    "name": "Rotary Stability",
+    "looks_at": "stabilità riflessa in quadrupedia, coordinazione braccio-gamba (lo schema del gattonare)",
+    "self_check": "in quadrupedia, braccio e gamba dello stesso lato avanti/indietro poi gomito al ginocchio = 3; se no, in diagonale (braccio e gamba opposti) = 2; neanche quella = 1",
+    "lowers_score": "perdita di equilibrio, arti fuori linea, schiena che si arrotonda o ruota",
+    "per_side": true,
+    "clearing": "da quadrupedia sedersi sui talloni col petto sulle cosce: dolore = 0"
+   }
+  ],
+  "priority": [
+   "dolore (0) → medico, niente lavoro correttivo su quel pattern",
+   "Shoulder Mobility e ASLR, se c'è un 1 o un'asimmetria",
+   "Rotary Stability",
+   "Trunk Stability Push-up",
+   "Inline Lunge",
+   "Hurdle Step",
+   "Deep Squat per ultimo"
+  ],
+  "priority_rules": "Prima il punteggio più basso, poi il pattern più primitivo, poi l'asimmetria. Si passa al test successivo solo quando il precedente è almeno 2 e simmetrico. Dopo il lavoro correttivo si ritesta il pattern; migliorare anche gli altri è normale.",
+  "stop_loading": "Finché un pattern è 1 o asimmetrico non lo si carica: niente overhead pesante con Shoulder Mobility scarsa, niente squat caricati con Deep Squat a 1, niente lavoro su una gamba o corsa con Hurdle Step che fallisce, niente carichi pesanti con ASLR scarso."
+ },
+ "joint_by_joint": {
+  "ankle": "mobilità",
+  "knee": "stabilità",
+  "hip": "mobilità (in tutti i piani, ma anche forza)",
+  "lumbar": "stabilità",
+  "thoracic": "mobilità",
+  "scapula": "stabilità",
+  "glenohumeral": "mobilità (quindi va stabilizzata)",
+  "_note": "Se un'articolazione che dovrebbe muoversi è rigida, paga quella sopra o sotto: caviglia rigida → ginocchio; anca rigida → lombare; dorso rigido → collo, spalle, lombare. La rotazione lombare non si cerca: si guadagna ad anca e dorso. È un modello di ragionamento, non una legge fisiologica."
+ },
+ "archetypes": [
+  {
+   "slug": "overhead",
+   "joint": "spalla",
+   "what": "flessione completa + rotazione esterna, gomiti tesi",
+   "crossfit": [
+    "Strict Press",
+    "Push Press",
+    "Push Jerk",
+    "Snatch",
+    "Overhead Squat",
+    "Handstand Push-up",
+    "Pull-up",
+    "Turkish Get-up"
+   ],
+   "test": "braccia in alto, schiena neutra, gomiti tesi, pollici indietro e ascelle avanti, orecchie visibili di lato; senza range le costole escono e il bacino va avanti"
+  },
+  {
+   "slug": "press",
+   "joint": "spalla",
+   "what": "estensione + rotazione interna, gomito piegato",
+   "crossfit": [
+    "Push-up",
+    "Bench Press",
+    "Dip",
+    "Burpee",
+    "Row"
+   ],
+   "test": "in piedi portare i gomiti dietro il corpo con avambracci paralleli al suolo e spalle ferme; se le spalle rotolano avanti manca estensione"
+  },
+  {
+   "slug": "hang",
+   "joint": "spalla",
+   "what": "braccia lungo i fianchi, rotazione interna",
+   "crossfit": [
+    "Deadlift",
+    "Clean",
+    "Snatch (setup)"
+   ],
+   "test": "braccia giù, spalle ruotate fuori, alzare i gomiti a livello del petto portando i polsi dietro il busto senza alzare le spalle"
+  },
+  {
+   "slug": "front-rack",
+   "joint": "spalla",
+   "what": "due forme: braccia tese avanti (inizio Push-up/Bench) e piegate (Front Squat, Strict Press, arrivo del Clean)",
+   "crossfit": [
+    "Front Squat",
+    "Clean",
+    "Strict Press",
+    "Push Press",
+    "Thruster"
+   ],
+   "test": "braccia tese all'altezza delle spalle ruotate finché i palmi guardano il soffitto; poi piegare i gomiti e alzarli senza che i polsi crollino o i gomiti si aprano"
+  },
+  {
+   "slug": "squat",
+   "joint": "anca",
+   "what": "flessione + rotazione esterna d'anca, anche sotto il ginocchio",
+   "crossfit": [
+    "Air Squat",
+    "Back Squat",
+    "Front Squat",
+    "Wall Ball",
+    "Box Jump (atterraggio)",
+    "Burpee"
+   ],
+   "test": "piedi quasi dritti poco più larghi delle spalle, sedersi indietro con ginocchia fuori e stinchi verticali; segni: bacino che si arrotonda in fondo, ginocchia dentro, arco del piede che crolla"
+  },
+  {
+   "slug": "hinge",
+   "joint": "anca",
+   "what": "la posizione del Deadlift: catena posteriore e ischiocrurali",
+   "crossfit": [
+    "Deadlift",
+    "Kettlebell Swing",
+    "Clean (setup)"
+   ],
+   "test": "hinge a schiena piatta fino al busto parallelo al suolo, ginocchia appena piegate; se la schiena si arrotonda mancano posteriori"
+  },
+  {
+   "slug": "pistol",
+   "joint": "anca/caviglia",
+   "what": "flessione completa d'anca + dorsiflessione completa di caviglia",
+   "crossfit": [
+    "Pistol",
+    "Air Squat profondo",
+    "alzarsi da terra"
+   ],
+   "test": "da accosciato distendere una gamba avanti col tallone dell'altra a terra e schiena il più piatta possibile; se cadi indietro o il tallone si stacca manca caviglia o anca"
+  },
+  {
+   "slug": "lunge",
+   "joint": "anca",
+   "what": "estensione + rotazione interna dell'anca dietro, dorsiflessione delle dita",
+   "crossfit": [
+    "Lunge",
+    "Split Jerk",
+    "corsa",
+    "salire le scale"
+   ],
+   "test": "passo lungo e ginocchio dietro a terra, ginocchio dietro l'anca, stinco davanti verticale; segni: piede dietro che crolla e ruota fuori, lombare che si inarca"
+  }
+ ],
+ "method": {
+  "principles": "Prima posizione e tecnica, poi mobilità. Si mobilizza in una forma simile alla posizione da migliorare, si testa prima e si ritesta dopo; se non cambia, il problema era altrove. Il range guadagnato si usa subito nell'allenamento.",
+  "dose": "10–15 minuti al giorno, anche spezzati; almeno 2 minuti per posizione e per lato, finché c'è cambiamento; 3–4 tecniche per seduta, mai 10. Esercizi correttivi: pochi (1–2 per seduta), 8–15 ripetizioni buone; si progredisce per postura e base d'appoggio, non per carico.",
+  "when": {
+   "before_training": "capsula articolare e lavoro con la banda (banded-joint), controllo motorio",
+   "after_training": "tessuti molli, fine range, contract-relax (tessuti caldi)",
+   "evening": "pressione lenta su palla o rullo, tecniche che scaricano",
+   "rest_days": "la rigidità si accumula il giorno dopo: si lavora comunque"
+  },
+  "postures_ladder": [
+   "supino/prono",
+   "prono sui gomiti",
+   "quadrupedia",
+   "seduto",
+   "in ginocchio / mezzo in ginocchio",
+   "in piedi simmetrico",
+   "in piedi asimmetrico",
+   "su una gamba"
+  ],
+  "safety": [
+   "fastidio anche intenso sì, dolore che brucia, strappa o pizzica no",
+   "mai mobilizzare dentro un impingement",
+   "sempre in buona posizione: niente schiena arrotondata, lombare inarcata, ginocchia o caviglie che crollano",
+   "nervi (collo, prima costola, ascella, cavo del ginocchio): se formicola, meno pressione",
+   "fascia compressiva (VooDoo): via subito se formicolio, pelle bianca o colore che non torna; di norma 2 minuti",
+   "respiro: lo stress respiratorio o l'apnea dicono che è troppo difficile; espirazione lenta e più lunga dell'inspirazione (inferenza nostra per l'asma: niente apnee, niente peso sul torace, i gut smash solo con ok del medico)"
+  ]
+ },
+ "types": {
+  "active-end-range": "movimento attivo e controllo a fine corsa",
+  "contract-relax": "contrai ≥5 s, rilascia, prendi il nuovo range",
+  "banded-joint": "banda che distrae l'articolazione o fascia compressiva, muovendosi dentro e fuori dal fine range",
+  "soft-tissue-smash": "palla, rullo, sbarra o partner su un punto duro, lenti o muovendo l'arto",
+  "static-stretch": "allungamento mantenuto",
+  "positional": "posizione mantenuta o decompressione",
+  "mobility-passive": "allungamento o automobilizzazione passiva",
+  "mobility-active": "range ottenuto col proprio movimento (anche assistito, PNF)",
+  "stability-static": "tenere una postura mentre la base si stringe o arriva una spinta",
+  "stability-dynamic": "stabilizzare un segmento mentre un altro si muove",
+  "rolling": "rotolamenti: controllo motorio di base",
+  "patterning": "rifare lo schema intero, anche al contrario (dalla fine)"
+ },
+ "exercises": [
+  {
+   "slug": "jaw-mob",
+   "name": "Jaw Mob",
+   "source": "starrett",
+   "zone": "jaw-head-neck",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Palla premuta all'angolo della mandibola; ruotare la mano per agganciare i tessuti e muovere la mandibola in ogni direzione.",
+   "dose": "1–2'/lato",
+   "cautions": "pressione moderata",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "head-mob",
+   "name": "Head Mob",
+   "source": "starrett",
+   "zone": "jaw-head-neck",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Palla sulla tempia (temporale); farla girare e muovere il viso (occhi, sopracciglia, bocca).",
+   "dose": "1–2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "anterior-neck-mob",
+   "name": "Anterior Neck Mob",
+   "source": "starrett",
+   "zone": "jaw-head-neck",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Testa inclinata, palla sul lato del collo sopra la clavicola; ruotarla per \"avvolgere\" il tessuto, poi guardare lontano e muovere la testa.",
+   "dose": "2'",
+   "cautions": "zona nervi; (mia nota) vicino a vie aeree e vasi, pressione leggera",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-neck-mob",
+   "name": "Posterior Neck Mob (opz.1–2)",
+   "source": "starrett",
+   "zone": "jaw-head-neck",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Supino, palla alla base del cranio, ruotare la testa lentamente; opz.2 con polso sulla fronte per più pressione e piccoli scrub lungo il bordo del cranio.",
+   "dose": "2'",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-neck-mob-cervicale",
+   "name": "Posterior Neck Mob cervicale (doppia palla/asciugamano)",
+   "source": "starrett",
+   "zone": "jaw-head-neck",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "doppia palla lacrosse, Gemini o asciugamano arrotolato",
+   "how": "Strumento tra le vertebre cervicali, fermarsi su ogni segmento e muovere la testa; con asciugamano muovere la testa laterale e avanti/indietro.",
+   "dose": "2'",
+   "cautions": "evitare pressione diretta sulla colonna",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-roller-smash-1-extension-smash",
+   "name": "T-Spine Roller Smash 1: Extension Smash",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "positional",
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo (Battlestar)",
+   "how": "Braccia incrociate a \"abbraccio\", rullo sotto la base delle costole, inarcarsi in estensione sul rullo; risalire lungo la colonna e sollevare i glutei per più pressione.",
+   "dose": "2' (4' se tutte le opzioni)",
+   "cautions": "non iperestendere la lombare",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-roller-smash-2-side-to-side-smash",
+   "name": "T-Spine Roller Smash 2: Side-to-Side Smash",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Stessa posizione, dondolare da lato a lato per lavorare i tessuti accanto alla colonna e la rotazione.",
+   "dose": "2'",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-roller-smash-3-side-roll",
+   "name": "T-Spine Roller Smash 3: Side Roll",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Girarsi sul lato più rigido del dorso e rotolare su e giù.",
+   "dose": "2'",
+   "cautions": "lavorare il lato più rigido",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-ball-smash-1-smash-extension",
+   "name": "T-Spine Ball Smash 1: Smash Extension",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "doppia palla lacrosse o Gemini",
+   "how": "Abbraccio, palle tra le vertebre a un segmento alla volta, inarcarsi, sedersi su, alzare i glutei per più pressione.",
+   "dose": "2–4'",
+   "cautions": "core attivo per non iperestendere la lombare",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-ball-smash-2-plate-smash",
+   "name": "T-Spine Ball Smash 2: Plate Smash",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "doppia palla + disco da 20 kg",
+   "how": "Disco appoggiato sul petto e abbracciato, inarcarsi sulle palle e rotolare lentamente di lato.",
+   "dose": "2–4'",
+   "cautions": "(mia nota) peso sul torace: sconsigliato con asma",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-ball-smash-3-med-ball-smash",
+   "name": "T-Spine Ball Smash 3: Med Ball Smash",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "doppia palla + palla medica",
+   "how": "Palla medica sul petto (anche alta per il tratto toracico alto), respirare nell'area, contract-relax sui segmenti duri.",
+   "dose": "2–4'",
+   "cautions": "(mia nota) peso sul torace: sconsigliato con asma",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-overhead-extension-1-overhead-extension",
+   "name": "T-Spine Overhead Extension 1: Overhead Extension",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "positional",
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Rullo alla base delle costole, braccia tese sopra la testa, gomiti bloccati, ascelle in avanti, inarcarsi.",
+   "dose": "2'",
+   "cautions": "midline attivo; non piegare i gomiti, non cerniera lombare",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-overhead-extension-2-overhead-anchor",
+   "name": "T-Spine Overhead Extension 2: Overhead Anchor",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "positional"
+   ],
+   "equipment": "rullo + sbarra/divano",
+   "how": "Mani ancorate alla sbarra, gomiti stesi, abbassare i fianchi per aumentare l'estensione.",
+   "dose": "2'",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-overhead-extension-3-double-lacrosse-ball",
+   "name": "T-Spine Overhead Extension 3: Double Lacrosse Ball",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "doppia palla",
+   "how": "Doppia palla su un segmento, braccia alte, inarcarsi, rotolare o sollevare i fianchi.",
+   "dose": "2'",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-overhead-extension-4-double-lacrosse-ball-overhead-anchor",
+   "name": "T-Spine Overhead Extension 4: Double Lacrosse Ball Overhead Anchor",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "positional"
+   ],
+   "equipment": "doppia palla + sbarra",
+   "how": "Palle alla base del collo, mani ancorate, abbassare lentamente i fianchi.",
+   "dose": "2'",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-global-extension-overhead-extension",
+   "name": "T-Spine Global Extension: Overhead Extension (keg)",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "positional"
+   ],
+   "equipment": "barile/palla grande",
+   "how": "Schiena su una superficie ampia e tonda, braccia alte e vicine, inarcarsi con i fianchi sollevati.",
+   "dose": "2'",
+   "cautions": "non \"pendere sulla carne\": restare attivi",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-global-extension-kettlebell-barbell-anchor",
+   "name": "T-Spine Global Extension: Kettlebell/Barbell Anchor",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "positional"
+   ],
+   "equipment": "barile + kettlebell/sbarra",
+   "how": "Come sopra ma ancorando le mani a un peso e abbassando i fianchi.",
+   "dose": "2'",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "t-spine-global-extension-overhead-banded-distraction",
+   "name": "T-Spine Global Extension: Overhead Banded Distraction",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "barile + banda",
+   "how": "Come l'estensione globale ma con una distrazione di spalla; setup complesso.",
+   "dose": "2'",
+   "cautions": "avanzata",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "overhead-rib-mobilization",
+   "name": "Overhead Rib Mobilization",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla tra scapola e colonna, sollevare i glutei, braccio disteso sopra la testa e poi attraverso il corpo verso l'anca opposta; scendere lungo le costole. Costole alte per overhead, basse per estensione/rotazione interna.",
+   "dose": "≥30 s per costola + 15–20 swing; 2'/lato",
+   "cautions": "gomito sempre esteso; (mia nota) zona costale: pressione graduale",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "lower-rib-smash-internal-rotation",
+   "name": "Lower Rib Smash: Internal Rotation",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla sulle costole basse tra scapola e colonna, braccio bloccato dietro la schiena, ruotare e cercare i punti duri.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "trap-scrub",
+   "name": "Trap Scrub",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla (anche due)",
+   "how": "Palla nel trapezio, braccia alte, \"volante da autobus\": strisciare lateralmente in modo lento; contract-relax sui punti duri.",
+   "dose": "2'/lato",
+   "cautions": "molto intensa dopo tirate pesanti",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "barbell-trap-mob",
+   "name": "Barbell Trap Mob",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra (in rack)",
+   "how": "Sbarra sul trapezio alto; alzare il braccio e ruotarlo interno/esterno, oscillare la sbarra.",
+   "dose": "2'/lato",
+   "cautions": "evitare di battere la clavicola",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "first-rib-1-basic-first-rib-smash-and-floss",
+   "name": "First Rib 1: Basic First Rib Smash and Floss",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla (muro/rack)",
+   "how": "Palla tra clavicola e base del trapezio; spingersi nella palla, braccio sopra la testa, dietro la schiena, testa lontana; respirare nell'area.",
+   "dose": "2'/lato",
+   "cautions": "nervi del collo: ridurre pressione se formicola",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "first-rib-2-barbell-bubo-first-rib",
+   "name": "First Rib 2: Barbell Bubo First Rib",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "sbarra + palla fissata",
+   "how": "Palla attaccata alla sbarra, spingere verso l'alto o in piedi, contract-relax sollevando la spalla.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "first-rib-3-banded-first-rib",
+   "name": "First Rib 3: Banded First Rib",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda + palla",
+   "how": "Palla bloccata da una banda (sotto il piede), braccio sopra la testa in rotazione esterna, sollevare/abbassare la spalla, cerchi col braccio.",
+   "dose": "1–2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "first-rib-4-classic-first-rib",
+   "name": "First Rib 4: Classic First Rib",
+   "source": "starrett",
+   "zone": "upper-back",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "dowel/spigolo",
+   "how": "Dowel infilato in un angolo sulla prima costola, scivolare verso il muro e muovere il braccio.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "shoulder-capsule-mobilization",
+   "name": "Shoulder Capsule Mobilization",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "positional"
+   ],
+   "equipment": "kettlebell pesante",
+   "how": "Supino, spingere un kettlebell sopra la spalla portandola sul lettino indietro nella cavità, poi ruotare braccio dentro/fuori. Se serve, aggiungere distrazione laterale.",
+   "dose": "2'/braccio",
+   "cautions": "spalla posteriore, non su spalla rotolata avanti",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "shoulder-rotator-smash-and-floss",
+   "name": "Shoulder Rotator Smash and Floss",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla sopra l'inserzione del dorsale dietro la spalla, ruotare la mano verso il suolo e in rotazione interna; avanti e indietro.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "overhead-tissue-smash-1-lacrosse-ball-smash",
+   "name": "Overhead Tissue Smash 1: Lacrosse Ball Smash",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Palla in ascella verso il dorsale, rotolare sul fianco, oscillare.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "overhead-tissue-smash-2-wall-smash",
+   "name": "Overhead Tissue Smash 2: Wall Smash",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla + muro",
+   "how": "In piedi, braccio disteso, palla al muro sul dorsale, pressure wave e smash and floss piegando il braccio.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "overhead-tissue-smash-3-superfriend",
+   "name": "Overhead Tissue Smash 3: Superfriend",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Il partner blocca il braccio sopra la testa con un piede e preme su dorsale/ascella con tallone e bordo esterno.",
+   "dose": "2'/lato",
+   "cautions": "serve partner; parola d'ordine",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "barbell-bubo-armpit-smash",
+   "name": "Barbell Bubo Armpit Smash",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra + palla fissata",
+   "how": "Braccio sopra la sbarra con la palla in ascella, alzare il braccio ruotandolo fuori, curvare e rilassare; esplorare diversi vettori.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "serratus-smash",
+   "name": "Serratus Smash",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla morbida",
+   "how": "Palla tra dorsale e pettorale sotto l'ascella, strisciare sul dentato e sulle intercostali verso il braccio disteso. Test: ampi swing di braccia come per un golf.",
+   "dose": "2'/lato",
+   "cautions": "area sensibile: palla morbida; (mia nota) zona costale",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-overhead-distraction",
+   "name": "Banded Overhead Distraction",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Polso nella banda, palmo su in rotazione esterna, sedersi indietro e abbassare il busto verso il suolo, cercare i punti duri anche portando la gamba dietro.",
+   "dose": "2'/braccio",
+   "cautions": "tenere la rotazione esterna; midline attivo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "overhead-distraction-with-external-rotation-bias",
+   "name": "Overhead Distraction with External Rotation Bias",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Banda attorno al gomito, tenere l'esterno, costole basse, tirare il gomito verso la testa abbassando il corpo.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "bilateral-shoulder-flexion",
+   "name": "Bilateral Shoulder Flexion (e versione con banda)",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "dowel + panca/box (+ banda)",
+   "how": "In ginocchio davanti a un box, dowel con palmi verso di sé e gomiti vicini, aprire le mani in rotazione esterna, spingere indietro il corpo. Banda per tenere i gomiti uniti.",
+   "dose": "2'",
+   "cautions": "gomiti vicini, non farli aprire",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "super-front-rack",
+   "name": "Super Front Rack",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Polso in banda, palmo su, scivolarvi sotto come per un judo, spalla ruotata fuori, mano opposta sul gomito, spostare il peso avanti.",
+   "dose": "2'/lato",
+   "cautions": "glutei e addome attivi",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "classic-triceps-and-lat-stretch",
+   "name": "Classic Triceps and Lat Stretch",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "static-stretch"
+   ],
+   "equipment": "muro",
+   "how": "Gomito/tricipite distale al muro, spingere il peso verso il muro, mano opposta sul polso a portare in flessione.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "reverse-sleeper-stretch",
+   "name": "Reverse Sleeper Stretch",
+   "source": "starrett",
+   "zone": "posterior-shoulder-lat",
+   "archetypes": [
+    "hang"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "Mano dietro la schiena, afferrare il gomito con l'altra e tirarlo verso la linea mediana per la rotazione interna senza far rotolare la spalla.",
+   "dose": "2'/lato",
+   "cautions": "spalla indietro",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "anterior-compartment-1-blue-angel",
+   "name": "Anterior Compartment 1: Blue Angel",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "overhead",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Supino, palla sotto la clavicola tra petto e spalla; girare la palla per prendere il tessuto, poi braccio come in un angelo di neve (rotazione esterna verso la testa, poi interna verso la schiena, polso tirato su dietro).",
+   "dose": "2'/lato",
+   "cautions": "palla non troppo dura",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "anterior-compartment-2-blue-angel-wall-smash",
+   "name": "Anterior Compartment 2: Blue Angel Wall Smash",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla + muro/porta",
+   "how": "Stesso lavoro in piedi contro muro o stipite.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "anterior-compartment-3-gemini-pec-smash",
+   "name": "Anterior Compartment 3: Gemini Pec Smash",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "Gemini",
+   "how": "Punta dello strumento sotto la clavicola o al bordo di deltoide/pettorale.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "bubo-barbell-pec-smash",
+   "name": "Bubo Barbell Pec Smash",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra + palla fissata",
+   "how": "Palla sul deltoide anteriore, piede sulla sbarra per bloccare, ruotare spalla interna/esterna.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "barbell-shoulder-shear",
+   "name": "Barbell Shoulder Shear",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "front-rack",
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra o partner",
+   "how": "Supino con l'incavo della sbarra sul deltoide anteriore, gamba sopra la sbarra per bloccarla, ruotare la mano in dentro spingendo giù; non girarsi sul fianco.",
+   "dose": "2'/lato",
+   "cautions": "evitare posizione tipo sleeper",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "shoulder-voodoo-superfriend-internal-rotation-smash",
+   "name": "Shoulder VooDoo: Superfriend Internal Rotation Smash",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "fascia + partner",
+   "how": "Spalla avvolta, braccio a 90°, il partner blocca la spalla col piede e l'atleta ruota in dentro.",
+   "dose": "1–2' per ciclo",
+   "cautions": "regole VooDoo; partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "bilateral-internal-rotation-mobilization",
+   "name": "Bilateral Internal Rotation Mobilization",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "static-stretch"
+   ],
+   "equipment": "nessuno (o partner)",
+   "how": "Ponte con spalle indietro, mani sotto la schiena, abbassare i fianchi per tensione; meglio con partner che tiene le spalle giù.",
+   "dose": "2'",
+   "cautions": "difficile tenere le spalle indietro",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "banded-bully",
+   "name": "Banded Bully",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Braccio nella banda sul deltoide anteriore, mano dietro la schiena; inclinarsi in avanti per tirare la spalla indietro e portare il braccio in alto e attraverso.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "triple-bully",
+   "name": "Triple Bully",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "rack/palo",
+   "how": "Mano al rack, tirare la spalla indietro, estendere con un passo, ruotare via dal braccio e abbassarsi.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "bully-extension-bias",
+   "name": "Bully Extension Bias",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Mano nella banda, giro del corpo di 180° per estendere la spalla, poi ruotarsi via aggiungendo rotazione interna.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "sink-mobilization",
+   "name": "Sink Mobilization",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "hang",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "sbarra",
+   "how": "Presa a sbarra con mani vicine, spalle indietro, braccia tese, abbassarsi finché le mani sono al livello delle spalle.",
+   "dose": "2'",
+   "cautions": "utile per correre",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-lateral-opener",
+   "name": "Banded Lateral Opener",
+   "source": "starrett",
+   "zone": "anterior-shoulder-chest",
+   "archetypes": [
+    "front-rack",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Mano nella banda in rotazione esterna, spalla indietro, ruotare il busto via dalla banda.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "triceps-extension-smash",
+   "name": "Triceps Extension Smash",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra in rack (o rullo/Gemini)",
+   "how": "Testa del tricipite sopra la sbarra, girare per prendere la pelle, poi piegare/stendere il braccio e portarlo verso il lato opposto.",
+   "dose": "2'/braccio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "superfriend-triceps-smash",
+   "name": "Superfriend Triceps Smash",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner + pad",
+   "how": "Prono, braccio a lato, partner preme piano con il piede sui capi del tricipite.",
+   "dose": "breve",
+   "cautions": "poca pressione basta; pad sul gomito",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "elbow-voodoo",
+   "name": "Elbow VooDoo",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "fascia",
+   "how": "Avvolgere sopra e sotto il gomito, piegare e stendere, ruotare supinato e pronato.",
+   "dose": "1–2' compressione, 2–3 cicli; 15–20 flessioni",
+   "cautions": "regole VooDoo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-elbow-extension",
+   "name": "Banded Elbow Extension",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "overhead"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Banda attorno al gomito, palmo a terra fissato con l'altra mano, oscillare in e fuori dall'estensione completa; ripetere a palmo aperto e a pugno.",
+   "dose": "2'/braccio",
+   "cautions": "meglio con gomito VooDoo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-elbow-distraction",
+   "name": "Banded Elbow Distraction",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda + rack",
+   "how": "Banda attorno all'avambraccio presso il gomito, tirare la mano verso il viso (flessione) con due prese diverse; 30–60 ripetizioni stile \"graffetta\".",
+   "dose": "2'/braccio",
+   "cautions": "non entrare nella \"pain cave\"",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "forearm-smash-1-tack-and-twist",
+   "name": "Forearm Smash 1: Tack and Twist",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Palla sull'estensore dell'avambraccio vicino al gomito, girarla e muovere polso/gomito.",
+   "dose": "2'/braccio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "forearm-smash-2-extensor-smash",
+   "name": "Forearm Smash 2: Extensor Smash",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "due palle morbide",
+   "how": "Bordo esterno dell'avambraccio tra due palle, caricare e aprire/chiudere il pugno.",
+   "dose": "2'/braccio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "forearm-smash-3-stack-and-smash",
+   "name": "Forearm Smash 3: Stack and Smash",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "due palle lacrosse",
+   "how": "Una palla sotto, una sopra, avambraccio in mezzo, flettere/ruotare il polso.",
+   "dose": "2'/braccio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "forearm-smash-4-superfriend",
+   "name": "Forearm Smash 4: Superfriend",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack",
+    "press"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Il partner usa l'arco del piede su avambraccio anteriore o posteriore.",
+   "dose": "breve",
+   "cautions": "partner; poca pressione",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "wrist-tack-and-spin",
+   "name": "Wrist Tack and Spin",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Palla all'angolo interno e poi esterno del polso/base del pollice, girare e flettere/estendere.",
+   "dose": "2'/polso",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-wrist-distraction-with-voodoo-wrist-sequence",
+   "name": "Banded Wrist Distraction with VooDoo Wrist Sequence",
+   "source": "starrett",
+   "zone": "arm-elbow-wrist",
+   "archetypes": [
+    "front-rack"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda + fascia",
+   "how": "Banda attorno al polso, bloccare la base della mano a terra, gomito esteso, estendere il braccio sopra la mano; opzionale VooDoo.",
+   "dose": "1–2'/polso (+2–3 cicli VooDoo)",
+   "cautions": "regole VooDoo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "low-back-smash-1",
+   "name": "Low Back Smash 1 (palla singola)",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse + box",
+   "how": "Palla sulla lombare sopra il bacino, piedi su box, spostare i fianchi da lato a lato.",
+   "dose": "2'/lato",
+   "cautions": "tenere core attivo, evitare iperestensione",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "low-back-smash-2",
+   "name": "Low Back Smash 2 (doppia palla)",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "doppia palla",
+   "how": "Doppia palla tra i segmenti lombari, ruotare i fianchi lasciando cadere le ginocchia ai lati, spalle a terra.",
+   "dose": "2'",
+   "cautions": "non ruotare troppo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "low-back-smash-3",
+   "name": "Low Back Smash 3 (Little Battlestar)",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo piccolo",
+   "how": "Rullo sopra la cresta iliaca, ruotare i fianchi mantenendo spalle a terra.",
+   "dose": "2'",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "pelvic-reset",
+   "name": "Pelvic Reset (Back Tweak)",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "positional"
+   ],
+   "equipment": "palla medica (opz.)",
+   "how": "Supino, spingere/tirare alternando le ginocchia con le mani contro la resistenza della gamba (5 s), poi palla medica tra le ginocchia e stringere 5 s.",
+   "dose": "1–2'",
+   "cautions": "per episodi di tweak, non per lesioni",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "erector-side-smash",
+   "name": "Erector Side Smash",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "Gemini/doppia palla",
+   "how": "Strumento accanto alla colonna lombare, scorrere i fianchi lateralmente, aggiungere rotazione.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "ql-side-smash",
+   "name": "QL Side Smash",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla grande (o lacrosse + blocco)",
+   "how": "Palla sul fianco tra costole e cresta iliaca; contract-relax con il respiro.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "oblique-side-smash",
+   "name": "Oblique Side Smash (rullo / palla)",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo o palla",
+   "how": "Sul fianco tra costole e anca, ruotare il busto sopra lo strumento; anche a muro con palla piccola.",
+   "dose": "2'/lato",
+   "cautions": "zona dolorosa lungo l'osso iliaco",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "classic-spinal-twist",
+   "name": "Classic Spinal Twist",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "nessuno (banda opz.)",
+   "how": "Supino, ginocchia a terra da un lato, spalla opposta a terra, mano sul ginocchio, testa dal lato opposto. Con banda sull'anca è più efficace.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "lateral-hip-opener",
+   "name": "Lateral Hip Opener",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "Gambe incrociate, piede sopra il ginocchio opposto, braccio sopra la testa e cadere di lato restando sullo stesso piano.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "lateral-side-opener",
+   "name": "Lateral Side Opener",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "barile/palla (o palla medica su dischi)",
+   "how": "Fianco sopra una superficie rotonda, braccio sopra la testa, piegarsi lateralmente senza ruotare.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-1-lacrosse-ball-smash-and-floss",
+   "name": "Targeted Gut Smash 1: Lacrosse Ball Smash and Floss",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla due dita fuori dall'ombelico, premere con le mani, portare il ginocchio su e muovere la gamba.",
+   "dose": "2'/lato",
+   "cautions": "respirazione calma; (mia nota) non trattenere il fiato",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-2-kettlebell-lacrosse-ball-1",
+   "name": "Targeted Gut Smash 2: Kettlebell + Lacrosse Ball 1",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "kettlebell + palla",
+   "how": "Base del kettlebell sopra la palla, flossing con la gamba.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-3-kettlebell-lacrosse-ball-2",
+   "name": "Targeted Gut Smash 3: Kettlebell + Lacrosse Ball 2",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "kettlebell + palla + box",
+   "how": "Gambe sul box (meno tensione al psoas), palla all'interno dell'anca, flettere/stendere il piede per il flossing neurale.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-4-kettlebell-lacrosse-ball-3",
+   "name": "Targeted Gut Smash 4: Kettlebell + Lacrosse Ball 3",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "kettlebell + palla + tavolo",
+   "how": "Estendere l'anca lasciando la gamba pendere dal bordo.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-5-bubo-barbell-psoas-iliacus",
+   "name": "Targeted Gut Smash 5: Bubo Barbell Psoas & Iliacus",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra + palla fissata",
+   "how": "Palla incastrata dentro l'anca, piede sulla sbarra e spingere, oscillare.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-6-supernova",
+   "name": "Targeted Gut Smash 6: Supernova (Alpha Ball)",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla grande",
+   "how": "Palla tra ombelico e osso iliaco, respiro profondo e rilassamento, pressure wave ruotando di lato.",
+   "dose": "2'/lato",
+   "cautions": "il libro indica di trattenere il respiro: (mia nota) sostituire con espirazione lenta",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "targeted-gut-smash-7-kettlebell-handle",
+   "name": "Targeted Gut Smash 7: Kettlebell Handle",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "kettlebell",
+   "how": "Maniglia del kettlebell a 45° tra ombelico e osso iliaco (colpisce l'iliaco), flossing con tallone al gluteo.",
+   "dose": "2'/lato",
+   "cautions": "controllare la pressione con 4 punti d'appoggio",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "diaphragm-gut-smash-elevated",
+   "name": "Diaphragm Gut Smash: Elevated",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla grande + box/tavolo",
+   "how": "Palla sul bordo costale (evitare plesso solare), appoggiarsi su una superficie, usare respiro e peso, poi ruotare.",
+   "dose": "4' (insieme alla T-spine)",
+   "cautions": "(mia nota) asma severo: non fare senza ok del medico; niente apnee",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "diaphragm-gut-smash-grounded",
+   "name": "Diaphragm Gut Smash: Grounded",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla grande",
+   "how": "Come sopra da terra, meno efficace.",
+   "dose": "4'",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "global-gut-smash",
+   "name": "Global Gut Smash (\"The Jilly\")",
+   "source": "starrett",
+   "zone": "trunk",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla morbida tipo mini physio/da calcio",
+   "how": "Prono sopra la palla tra anche e costole, affondare con respiro/espirazione e pressure wave.",
+   "dose": "4'",
+   "cautions": "non prima di sollevamenti pesanti; (mia nota) respiro, asma",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "glute-smash-and-floss",
+   "name": "Glute Smash and Floss",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla sul lato dell'anca, ruotare la gamba in fuori lasciando cadere il ginocchio e portarlo al centro, poi rotolare da lato a lato.",
+   "dose": "fino a ~5' per lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "high-glute-smash-and-floss",
+   "name": "High Glute Smash and Floss",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "hinge",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla + box",
+   "how": "Piedi su un box, palla sul gluteo alto accanto al sacro, curvare il tallone nel box e rotolare.",
+   "dose": "2'/lato",
+   "cautions": "evitare iperestensione",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "side-hip-smash",
+   "name": "Side Hip Smash",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla o softball",
+   "how": "Palla sul lato esterno del gluteo alto sotto l'osso iliaco, rotolare sul ventre e di lato attraversando la fibra.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "single-leg-flexion-with-er",
+   "name": "Single-Leg Flexion with ER (opz.1, a terra)",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge",
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "contract-relax"
+   ],
+   "equipment": "nessuno (banda opz.)",
+   "how": "Quadrupedia, piede a terra accanto alla mano con stinco verticale, spingere il ginocchio in fuori, ruotare il busto e sedersi indietro.",
+   "dose": "2'/lato",
+   "cautions": "tenere piede dritto; banda a distrazione consigliata",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "single-leg-flexion-with-er-2",
+   "name": "Single-Leg Flexion with ER (opz.2, su box)",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge",
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "contract-relax"
+   ],
+   "equipment": "box (banda opz.)",
+   "how": "Piede sul box fissato con la mano, altra gamba dietro, ginocchio in fuori e ruotare.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-er-with-flexion-1",
+   "name": "Hip ER with Flexion 1",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "contract-relax"
+   ],
+   "equipment": "nessuno",
+   "how": "Seduto, stinco davanti perpendicolare al corpo, gamba opposta dietro, scendere col petto sul ginocchio.",
+   "dose": "2'/lato",
+   "cautions": "se fastidio al ginocchio, stop: passare alle varianti",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-er-with-flexion-2",
+   "name": "Hip ER with Flexion 2",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range"
+   ],
+   "equipment": "nessuno",
+   "how": "Come single-leg flexion ma con ginocchio a terra sul bordo del piede.",
+   "dose": "2'/lato",
+   "cautions": "prima scelta per dolore laterale di ginocchio",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-er-with-flexion-3",
+   "name": "Hip ER with Flexion 3",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range"
+   ],
+   "equipment": "box",
+   "how": "Piede sul lato del box, gamba dietro, \"graffetta\" dentro e fuori dal range.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-er-with-flexion-4",
+   "name": "Hip ER with Flexion 4",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "box",
+   "how": "Mezzo seduti su un box con un piede fuori, piegarsi in avanti.",
+   "dose": "2'/lato",
+   "cautions": "scarico per ginocchio",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-er-with-flexion-5",
+   "name": "Hip ER with Flexion 5",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "box",
+   "how": "Ginocchio abbracciato al petto, piegarsi in avanti verso il box.",
+   "dose": "2'/lato",
+   "cautions": "protezione del ginocchio",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "olympic-wall-squat-with-er",
+   "name": "Olympic Wall Squat with ER",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "box (banda opz.)",
+   "how": "Piedi poco oltre le spalle, stinchi verticali, gamba incrociata sul ginocchio, spingere il piede verso l'anca.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "executive-hip-mobilization",
+   "name": "Executive Hip Mobilization",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "sedia",
+   "how": "Seduto con caviglia sopra il ginocchio, piegarsi in avanti con schiena piatta, ruotare.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "executive-hip-workaround",
+   "name": "Executive Hip Workaround",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "sedia",
+   "how": "Variante se il ginocchio fa male.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "gentle-hip-distraction",
+   "name": "Gentle Hip Distraction",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda + rullo",
+   "how": "Banda su collo del piede e tallone, piede su un rullo, gamba libera piegata.",
+   "dose": "2'/lato",
+   "cautions": "usata anche per artrosi/anche infiammate",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-capsule-mobilization",
+   "name": "Hip Capsule Mobilization",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "In ginocchio, peso su un ginocchio, far scivolare l'anca di lato (femore in dietro nella cavità), strisciare in avanti per il davanti della capsula.",
+   "dose": "2–3' o più",
+   "cautions": "banda a distrazione se impingement frontale",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-capsule-external-rotation",
+   "name": "Hip Capsule External Rotation",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Come sopra con gamba incrociata davanti al corpo e bloccata dall'altro ginocchio.",
+   "dose": "2'",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "hip-capsule-internal-rotation",
+   "name": "Hip Capsule Internal Rotation",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "kettlebell + banda",
+   "how": "Stessa base con piede agganciato a un kettlebell.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "cueing-internal-rotation-with-distraction",
+   "name": "Cueing Internal Rotation with Distraction",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Banda su collo del piede e tallone, prono, rotazione interna attiva del piede.",
+   "dose": "2'",
+   "cautions": "per impingement/dolore d'anca",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "olympic-wall-squat-with-ir",
+   "name": "Olympic Wall Squat with IR",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "box (banda opz.)",
+   "how": "Ginocchio che cade verso l'interno e piede opposto agganciato sopra per spingere.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "global-internal-rotation",
+   "name": "Global Internal Rotation",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "Supino con ginocchia piegate, gamba incrociata sul ginocchio, lasciar cadere il ginocchio; braccio fuori per bilanciare.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "internal-rotation-workaround",
+   "name": "Internal Rotation Workaround",
+   "source": "starrett",
+   "zone": "glutes-hip-capsule",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "sedia",
+   "how": "Seduto, ruotare internamente una gamba e spingerla con l'altra.",
+   "dose": "2'/lato",
+   "cautions": "\"ripiego\"",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quad-smash-1-roller",
+   "name": "Quad Smash 1: Roller",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge",
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Su un fianco sopra il rullo, rotolare sul ventre attraverso la fibra; flossing portando il tallone al gluteo.",
+   "dose": "2'/lato",
+   "cautions": "andare lenti",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quad-smash-2-barbell",
+   "name": "Quad Smash 2: Barbell",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge",
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra/mattarello/Battlestar",
+   "how": "Spingere la sbarra sul quadricipite con busto piatto, scorrere lungo il muscolo.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quad-smash-3-superfriend",
+   "name": "Quad Smash 3: Superfriend",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge",
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Il partner affonda l'arco del piede sul quadricipite con ampi movimenti.",
+   "dose": "2'/lato",
+   "cautions": "partner; non iperestendere",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "suprapatellar-smash-and-floss",
+   "name": "Suprapatellar Smash and Floss",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla sopra la rotula, girare internamente il ginocchio per attraversare il tessuto, portare il tallone al gluteo.",
+   "dose": "2'/ginocchio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "knee-voodoo",
+   "name": "Knee VooDoo",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "fascia",
+   "how": "Avvolgere sopra e sotto il ginocchio, accosciata con ginocchia fuori, sedersi sui talloni.",
+   "dose": "1–2' compressione, 2–3 cicli",
+   "cautions": "regole VooDoo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-hip-extension",
+   "name": "Banded Hip Extension",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Banda in cresta del gluteo, ginocchio a terra, spingere il peso in avanti con gluteo attivo e piede interno ruotato.",
+   "dose": "2'/lato",
+   "cautions": "evitare iperestensione lombare",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-hip-extension-lunge",
+   "name": "Banded Hip Extension Lunge",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Banda sull'anca, abbassare il ginocchio posteriore e risalire con le due ginocchia.",
+   "dose": "2'/lato",
+   "cautions": "usabile come preparazione",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "couch-stretch",
+   "name": "Couch Stretch",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge",
+    "pistol",
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "static-stretch"
+   ],
+   "equipment": "box/divano/muro",
+   "how": "Ginocchio nell'angolo con piede contro il muro, glutei contratti, spingere i fianchi giù; poi raddrizzare il busto.",
+   "dose": "2'/lato",
+   "cautions": "riconosciuta posizione molto intensa; muoversi per gradi",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "super-couch",
+   "name": "Super Couch",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda + box",
+   "how": "Couch con distrazione anteriore di banda.",
+   "dose": "2'/lato",
+   "cautions": "solo se il Couch normale è già confortevole",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "trailing-leg-hip-extension",
+   "name": "Trailing Leg Hip Extension",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Gamba dietro con banda alla piega del gluteo, glutei contratti.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "trailing-leg-hip-extension-with-ir-bias",
+   "name": "Trailing Leg Hip Extension with IR Bias",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda + box",
+   "how": "Piede anteriore sul box, gamba dietro sulla punta, ginocchio verso l'interno.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "reverse-ballerina",
+   "name": "Reverse Ballerina",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "box",
+   "how": "Piede appoggiato sul bordo del box, ginocchio abbassato e ruotare via; tocca anche gli adduttori.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-hurdler",
+   "name": "Banded Hurdler",
+   "source": "starrett",
+   "zone": "hip-flexors-quads",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda",
+   "how": "Banda su anca, setup come banded extension, ruotare il busto via dalla gamba.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "adductor-smash-1-roller",
+   "name": "Adductor Smash 1: Roller",
+   "source": "starrett",
+   "zone": "adductors",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Parte interna della coscia sul rullo, spingere l'anca a terra, estendere la gamba e ruotare il ginocchio; flossing.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "adductor-smash-2-barbell",
+   "name": "Adductor Smash 2: Barbell",
+   "source": "starrett",
+   "zone": "adductors",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra/Battlestar",
+   "how": "Sbarra sull'adduttore spingendo con busto piatto.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "adductor-smash-3-superfriend",
+   "name": "Adductor Smash 3: Superfriend",
+   "source": "starrett",
+   "zone": "adductors",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Supino o su un fianco, il partner schiaccia l'adduttore.",
+   "dose": "2'/lato",
+   "cautions": "partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "banded-super-frog",
+   "name": "Banded Super Frog",
+   "source": "starrett",
+   "zone": "adductors",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "contract-relax"
+   ],
+   "equipment": "banda su sbarra + disco da 20 kg",
+   "how": "Gamba in banda alla piega inguinale, disco sulla gamba piegata, glutei contratti, distendersi e abbassare l'altro ginocchio.",
+   "dose": "2'/lato",
+   "cautions": "molto intensa; dopo l'allenamento",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "super-frog",
+   "name": "Super Frog",
+   "source": "starrett",
+   "zone": "adductors",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "sbarra o disco",
+   "how": "Sbarra sulla coscia, sdraiarsi sul fianco e allargare il ginocchio opposto.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "olympic-wall-squat",
+   "name": "Olympic Wall Squat (adduttori)",
+   "source": "starrett",
+   "zone": "adductors",
+   "archetypes": [
+    "squat"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax"
+   ],
+   "equipment": "box + banda",
+   "how": "Banda attorno alle ginocchia, glutei vicino al box, gomiti dentro le ginocchia per spingerle fuori.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-smash-1a-hamstring-ball-smash",
+   "name": "Posterior Chain Smash 1a: Hamstring Ball Smash",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse + box",
+   "how": "Palla sotto l'ischiocrurale, tutto il peso sopra, piegare/stendere il ginocchio.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-smash-1b-hamstring-ball-smash",
+   "name": "Posterior Chain Smash 1b: Hamstring Ball Smash (softball/Supernova)",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla grande + box",
+   "how": "Palla grande, ruotare il corpo sopra la gamba; può lavorare la fascia ileo-tibiale.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-smash-2-monkey-bar-of-death",
+   "name": "Posterior Chain Smash 2: Monkey Bar of Death",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra su rack",
+   "how": "Gamba sopra una sbarra a metà coscia, sbarra vicino all'attacco ischiatico, piegare/stendere.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-smash-3-little-battlestar",
+   "name": "Posterior Chain Smash 3: Little Battlestar",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo su box",
+   "how": "Sedersi sul rullo, spostare il peso.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-smash-4-superfriend",
+   "name": "Posterior Chain Smash 4: Superfriend",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Il partner scorre con l'arco del piede lungo l'ischiocrurale.",
+   "dose": "2'/gamba",
+   "cautions": "partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "voodoo-groin-and-hamstring-wrap",
+   "name": "VooDoo Groin and Hamstring Wrap",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "fascia",
+   "how": "Fascia sull'inguine/alto ischiocrurale, poi swing lenti di gamba.",
+   "dose": "1–2' compressione, 2–3 cicli",
+   "cautions": "regole VooDoo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-floss-1",
+   "name": "Posterior Chain Floss 1",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Banda sull'anca, piegarsi in avanti con schiena piatta, gamba piegata/stesa.",
+   "dose": "20–50 flessioni di ginocchio",
+   "cautions": "schiena piatta",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-floss-2",
+   "name": "Posterior Chain Floss 2",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Gamba tesa, hinge avanti fino al fine range e ritorno ripetutamente.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "posterior-chain-floss-3",
+   "name": "Posterior Chain Floss 3",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda + box",
+   "how": "Piede sul box, banda sull'anca, flessione/estensione del ginocchio.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-classic-posterior-chain-mob",
+   "name": "Banded Classic Posterior Chain Mob",
+   "source": "starrett",
+   "zone": "hamstrings",
+   "archetypes": [
+    "hinge"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "static-stretch"
+   ],
+   "equipment": "banda",
+   "how": "Supino con banda sull'anca e sul piede, gamba tesa verso l'alto, flossing/contract-relax; banda al centro del piede.",
+   "dose": "2'/lato",
+   "cautions": "non flettere il piede",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "terminal-knee-extension",
+   "name": "Terminal Knee Extension (Knee Tweak Fix) (+ variante VooDoo)",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "banded-joint",
+    "positional"
+   ],
+   "equipment": "banda + rullo (+ fascia)",
+   "how": "Banda su collo del piede e tallone, piede su un rullo, pressione dolce sopra il ginocchio per estensione completa; variante con fascia e rotazione interna di tibia.",
+   "dose": "1–2' compressione (VooDoo)",
+   "cautions": "non spingere troppo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "gap-and-smash-1-lacrosse-ball",
+   "name": "Gap and Smash 1: Lacrosse Ball (linea interna)",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Palla dietro il ginocchio sul lato interno, tallone al gluteo, tirare lo stinco con le mani, muovere il piede.",
+   "dose": "2'/ginocchio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "gap-and-smash-2-lacrosse-ball",
+   "name": "Gap and Smash 2: Lacrosse Ball (linea esterna)",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Come sopra sul lato esterno.",
+   "dose": "2'/ginocchio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "gap-and-smash-3-gemini-doppia-palla",
+   "name": "Gap and Smash 3: Gemini/Doppia Palla",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "Gemini",
+   "how": "Entrambe le linee insieme.",
+   "dose": "2'/ginocchio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "gap-and-smash-4-spin-and-smash",
+   "name": "Gap and Smash 4: Spin and Smash",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "Gemini/doppia palla",
+   "how": "Mezzo strumento nella piega del ginocchio, ruotarlo per prendere la pelle.",
+   "dose": "2'/ginocchio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "knee-stack-and-smash",
+   "name": "Knee Stack and Smash",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "Gemini + palla grande",
+   "how": "Sul fianco, strumento sopra il ginocchio e palla tra le gambe.",
+   "dose": "2'/ginocchio",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "flexion-gapping",
+   "name": "Flexion Gapping",
+   "source": "starrett",
+   "zone": "knee",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "positional"
+   ],
+   "equipment": "asciugamano o banda",
+   "how": "Asciugamano arrotolato dietro il ginocchio, tirare il tallone al gluteo e sedersi verso il piede.",
+   "dose": "–",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-shin-smash-1-lacrosse-ball",
+   "name": "Medial Shin Smash 1: Lacrosse Ball",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Seduti a gambe incrociate, palla sul lato interno dello stinco, spin e movimento del piede.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-shin-smash-2-gemini-shin-smash-and-spin",
+   "name": "Medial Shin Smash 2: Gemini Shin Smash and Spin",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "Gemini",
+   "how": "Punta sul lato interno dello stinco, girare.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-shin-smash-3-executive",
+   "name": "Medial Shin Smash 3: Executive",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla",
+   "how": "Gamba incrociata sul ginocchio, palla tra tibia e polpaccio.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-shin-smash-4-shin-stack-and-smash",
+   "name": "Medial Shin Smash 4: Shin Stack and Smash",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "due palle",
+   "how": "Palla su ogni lato della gamba.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-shin-smash-5-superfriend",
+   "name": "Medial Shin Smash 5: Superfriend",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Su un fianco, il partner lavora con tallone e bordo esterno.",
+   "dose": "2'/gamba",
+   "cautions": "partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "lateral-and-anterior-compartment-shin-mobilization",
+   "name": "Lateral and Anterior Compartment Shin Mobilization",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla (o rullo)",
+   "how": "In ginocchio, palla sul lato esterno dello stinco, pressione da fuori a dentro; muovere il piede sui punti duri.",
+   "dose": "2'/gamba",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "double-leg-plantarflexion",
+   "name": "Double-Leg Plantarflexion",
+   "source": "starrett",
+   "zone": "shin",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "Seduti sui talloni con dorso dei piedi a terra, inclinarsi indietro sollevando le ginocchia.",
+   "dose": "2'",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "calf-smash-1-roller",
+   "name": "Calf Smash 1: Roller",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Polpaccio e tendine d'Achille sul rullo, altra gamba incrociata sopra, rotolare lateralmente.",
+   "dose": "2'/lato",
+   "cautions": "polpacci molto sensibili",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "calf-smash-2-superfriend-roller",
+   "name": "Calf Smash 2: Superfriend Roller",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo + partner",
+   "how": "Il partner spinge e muove la gamba sul rullo.",
+   "dose": "2'/lato",
+   "cautions": "partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "calf-smash-3-barbell",
+   "name": "Calf Smash 3: Barbell",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "sbarra",
+   "how": "Tendine d'Achille sulla sbarra, rotolare e muovere il piede.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "calf-smash-4-bone-saw",
+   "name": "Calf Smash 4: Bone Saw",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo/cuscino",
+   "how": "Collo del piede sul rullo, stinco dell'altra gamba che \"sega\" avanti e indietro sul polpaccio.",
+   "dose": "2'/lato",
+   "cautions": "controllare la pressione col peso",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "calf-smash-5-superfriend",
+   "name": "Calf Smash 5: Superfriend",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner + cuscino",
+   "how": "Il partner preme con l'arco del piede.",
+   "dose": "2'/lato",
+   "cautions": "partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "voodoo-calf-mobilization",
+   "name": "VooDoo Calf Mobilization",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "fascia",
+   "how": "Avvolgere l'area, muovere il piede in flessione/estensione.",
+   "dose": "1–2' compressione, 2–3 cicli",
+   "cautions": "regole VooDoo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "classic-calf-mobilization",
+   "name": "Classic Calf Mobilization",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "contract-relax",
+    "static-stretch"
+   ],
+   "equipment": "muro",
+   "how": "Piede alto sul muro, gamba tesa e poi piegata, ruotare in dentro/fuori. Con banda posteriore più efficace.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-heel-cord-anterior-bias",
+   "name": "Banded Heel Cord: Anterior Bias",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Banda sull'avampiede e fronte caviglia, ginocchio in avanti e fuori con piede a terra, oscillare nel fine range.",
+   "dose": "2'/lato",
+   "cautions": "per impingement frontale di caviglia",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "banded-heel-cord-posterior-bias",
+   "name": "Banded Heel Cord: Posterior Bias",
+   "source": "starrett",
+   "zone": "calf",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "banda",
+   "how": "Banda attorno al tallone con trazione posteriore, spingere il ginocchio in avanti.",
+   "dose": "2'/lato",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "ball-whack",
+   "name": "Ball Whack",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla morbida + partner",
+   "how": "Palla bloccata su malleolo/tendine/tessuti duri, partner la colpisce con un movimento \"whack\".",
+   "dose": "2'/lato",
+   "cautions": "usare palla morbida",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "lateral-malleolus-heel-smash-1-single-ball",
+   "name": "Lateral Malleolus/Heel Smash 1: Single Ball",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla morbida",
+   "how": "Palla davanti al malleolo esterno, premere per spingerlo indietro, flettere/stendere il piede.",
+   "dose": "2'/lato",
+   "cautions": "non usare palla lacrosse dura",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "lateral-malleolus-heel-smash-2-double-ball",
+   "name": "Lateral Malleolus/Heel Smash 2: Double Ball",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "due palle morbide",
+   "how": "Un pallino per lato del malleolo.",
+   "dose": "2'/lato",
+   "cautions": "idem",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-heel-bone-smash-1-kettlebell-smash",
+   "name": "Medial Heel Bone Smash 1: Kettlebell Smash",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "kettlebell + pad",
+   "how": "Base del kettlebell sul tallone interno, ruotare con la maniglia.",
+   "dose": "2'/lato",
+   "cautions": "pad sotto il piede",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "medial-heel-bone-smash-2-superfriend-foot-smash",
+   "name": "Medial Heel Bone Smash 2: Superfriend Foot Smash",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "partner",
+   "how": "Il partner preme con tallone/arco sul lato interno.",
+   "dose": "2'/lato",
+   "cautions": "partner",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "ankle-voodoo",
+   "name": "Ankle VooDoo",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "pistol"
+   ],
+   "fms": [],
+   "type": [
+    "banded-joint"
+   ],
+   "equipment": "fascia",
+   "how": "Avvolgere dall'avampiede in su, mantenendo sovrapposizione a metà banda, muovere la caviglia a tutto range; per gonfiore avvolgere verso il cuore.",
+   "dose": "1–2' compressione, 2–3 cicli",
+   "cautions": "regole VooDoo; gonfiore: non ignorarlo",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "plantar-surface-smash",
+   "name": "Plantar Surface Smash (+ variante rullo)",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse o rullo",
+   "how": "Appoggiare il piede sulla palla e caricare, contract-relax; variante: strisciare il piede come per spegnere una sigaretta.",
+   "dose": "2'/piede",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "forefoot-mobilization",
+   "name": "Forefoot Mobilization",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "palla lacrosse",
+   "how": "Interno dell'avampiede sulla palla, tallone fermo, far collassare il piede sulla palla.",
+   "dose": "2'/piede",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "roller-forefoot-strumming",
+   "name": "Roller Forefoot Strumming",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "soft-tissue-smash"
+   ],
+   "equipment": "rullo",
+   "how": "Arco interno sul bordo del rullo, pressione lenta.",
+   "dose": "2'/piede",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "toe-re-animator-1-finger-splice",
+   "name": "Toe Re-animator 1: Finger Splice",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "positional"
+   ],
+   "equipment": "nessuno",
+   "how": "Intrecciare le dita della mano con quelle del piede.",
+   "dose": "2–4'/piede (tutte le opzioni)",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "toe-re-animator-2-spread-and-pull",
+   "name": "Toe Re-animator 2: Spread and Pull",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "Allargare e tirare le dita in direzioni diverse.",
+   "dose": "idem",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "toe-re-animator-3-toe-dorsiflexion",
+   "name": "Toe Re-animator 3: Toe Dorsiflexion",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "active-end-range",
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "In ginocchio sulla punta del piede in estensione delle dita, sedersi sul tallone.",
+   "dose": "2'/piede",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "toe-re-animator-4-toe-plantarflexion",
+   "name": "Toe Re-animator 4: Toe Plantarflexion",
+   "source": "starrett",
+   "zone": "ankle-foot-toes",
+   "archetypes": [
+    "lunge"
+   ],
+   "fms": [],
+   "type": [
+    "static-stretch"
+   ],
+   "equipment": "nessuno",
+   "how": "Seduti con una gamba piegata dietro, inclinarsi indietro sollevando il ginocchio.",
+   "dose": "2'/piede",
+   "cautions": "",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "toe-touch-to-deep-squat",
+   "name": "Toe-touch to Deep Squat (reverse patterning squat)",
+   "source": "cook",
+   "zone": "Hips, knees, ankles, pelvis; trunk",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "none (optional small heel lift)",
+   "how": "Bend forward and touch the toes with rounded back, keep fingertips on toes, then bend knees/hips/ankles to drop into a deep squat with heels flat, then raise arms and stand. Starts from the bottom of the squat so the old top-down habit is bypassed.",
+   "dose": "",
+   "cautions": "Only if toe-touch is possible; if not, fix ASLR first (book). Avoid breath-holding while folded; keep exhale slow.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "squat-with-knee-press",
+   "name": "Squat with knee-press (RNT, hand pressure)",
+   "source": "cook",
+   "zone": "Knees, hip abductors/external rotators",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "partner's hands",
+   "how": "Partner presses lightly inward on both knees in standing; the person keeps the pressure out while squatting as deep as possible. Then wrap tubing around knees and gradually reduce the resistance.",
+   "dose": "",
+   "cautions": "Light force only, not a strength drill. Practised with trained partner.",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "squat-with-band-around-shoulder-blades",
+   "name": "Squat with band around shoulder blades (RNT)",
+   "source": "cook",
+   "zone": "Upper back / scapulae",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "elastic tubing",
+   "how": "Tubing around the shoulder blades, partner pulls forward gently in standing; establish stability, then squat.",
+   "dose": "",
+   "cautions": "Establish standing stability before squatting; avoid strong pull.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "overhead-arm-band-oscillation-then-squat",
+   "name": "Overhead-arm band oscillation then squat (RNT, anti-jackknife)",
+   "source": "cook",
+   "zone": "Trunk, posterior chain, shoulders",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "light elastic band",
+   "how": "Stand feet slightly wider than shoulders, arms overhead with band looped behind each hand; partner oscillates the band downward/forward while you resist \"being pulled forward\" without folding at the middle. When posture holds, squat as deep as possible over the feet, band tension lighter each round.",
+   "dose": "",
+   "cautions": "Fatiguing: rest before fatigue; spotter/wall behind for backward lean; severe asthma: keep nasal/steady breathing, no breath-holding.",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "heel-lift-squat",
+   "name": "Heel-lift squat (modified squat scoring/drill)",
+   "source": "cook",
+   "zone": "Ankles, posterior chain",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "small board/lift",
+   "how": "Squat with heels elevated on a board; used both as the score-2 version and as a regression; with a goblet squat, lift is gradually halved (1 in -> 1/2 -> 1/4) as success grows.",
+   "dose": "",
+   "cautions": "Lift is a tool, not a fix; check ankle/hip mobility too.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "lat-length-check",
+   "name": "Lat length check (supine arms overhead, knees to chest)",
+   "source": "cook",
+   "zone": "Latissimus/lumbar fascia, shoulder flexion",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "mobility-active"
+   ],
+   "equipment": "mat",
+   "how": "Lie on back, arms overhead touching floor; pull knees to chest keeping lumbar flat and see if arms still reach the floor. If they do, lat tightness is not the cause.",
+   "dose": "",
+   "cautions": "Assessment more than exercise; stop if shoulder pain.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "closed-chain-dorsiflexion-check",
+   "name": "Closed-chain dorsiflexion check (foot on stool, lean forward)",
+   "source": "cook",
+   "zone": "Ankle",
+   "archetypes": [],
+   "fms": [
+    "deep-squat",
+    "hurdle-step",
+    "inline-lunge"
+   ],
+   "type": [
+    "mobility-active"
+   ],
+   "equipment": "small stool",
+   "how": "One foot on a small stool, shift weight to the rear foot and lean the shin forward over the stool foot to see available ankle dorsiflexion.",
+   "dose": "",
+   "cautions": "Book uses it to show ankle range is often better than seen in the squat.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "active-straight-leg-raise-reverse-patterning-drill",
+   "name": "Active Straight-Leg Raise reverse-patterning drill (leg lowering)",
+   "source": "cook",
+   "zone": "Hips, pelvis/core",
+   "archetypes": [],
+   "fms": [
+    "aslr"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "mat (thick pad optional), partner",
+   "how": "Supine, both legs assisted up to a comfortable height; partner releases one leg and the person slowly lowers that heel toward the floor and brings it back up, while the other leg is held in the raised position and the support is gradually removed. Retest ASLR afterwards.",
+   "dose": "",
+   "cautions": "Slow, controlled; if lowering hits the floor, use a pad to stop a few cm above. Avoid back arching; no pain.",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "band-pull-standoff-then-leg-raise",
+   "name": "Band-pull standoff then leg raise (conscious loading)",
+   "source": "cook",
+   "zone": "Core + hip flexors",
+   "archetypes": [],
+   "fms": [
+    "aslr",
+    "toe-touch"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "elastic band fixed to wall",
+   "how": "Hold the band with straight arms, pull down to about 6 in from the waist, keep tension while lifting one leg as high as possible, return the leg, then release; alternate sides. Version without band: hands held at eye level while partner resists.",
+   "dose": "",
+   "cautions": "Do not lift the leg before the band tension is set; control breathing; not in lumbar pain.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "pillow-press",
+   "name": "Pillow press (supine reciprocal arm pressing, conscious loading)",
+   "source": "cook",
+   "zone": "Shoulder girdle, thoracic extension",
+   "archetypes": [],
+   "fms": [
+    "shoulder-mobility"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "pillows/towels under arms",
+   "how": "Lie on back, one arm overhead (flexed), the other beside the body (extended); press both arms into the pillows, first the extended arm then the flexed arm. Remove pillows over sessions.",
+   "dose": "",
+   "cautions": "Do not force the overhead range; keep neck relaxed; asthma: keep breathing quiet during the pressing.",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "standing-reciprocal-band-press",
+   "name": "Standing reciprocal band press (arm up / arm down, staggered stance)",
+   "source": "cook",
+   "zone": "Shoulder girdle, trunk",
+   "archetypes": [],
+   "fms": [
+    "shoulder-mobility",
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "two resistance bands/cables",
+   "how": "Progression of the pillow press: arms in opposite positions with the foot opposite to the overhead arm forward; half-kneeling if too hard.",
+   "dose": "",
+   "cautions": "Light resistance; stop at shoulder pain.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "goblet-squat-ride-down-with-release",
+   "name": "Goblet Squat ride-down with release (conscious loading)",
+   "source": "cook",
+   "zone": "Hips, trunk, knees",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "kettlebell or vertically held dumbbell",
+   "how": "Clean/curl the weight to the chest, push hips forward, pull yourself down with upright spine and knees outside the feet, explore weight shifts at the bottom, then set the weight down while holding the bottom, stand, pick it up with a deadlift hinge and repeat. Knee valgus is expected to appear first; fix that one.",
+   "dose": "",
+   "cautions": "Needs basic mobility/stability already present; spotter/support if balance is lost backward; light bell; asthma: do not hold breath in the bottom.",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "face-the-wall-squat",
+   "name": "Face-the-wall squat (mention)",
+   "source": "cook",
+   "zone": "Hips, trunk",
+   "archetypes": [],
+   "fms": [
+    "deep-squat"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "wall",
+   "how": "Named only as a similar drill by another author; no description in the read ranges.",
+   "dose": "",
+   "cautions": "Do not catalogue as a described exercise.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": false
+  },
+  {
+   "slug": "fms-cross-body-roll",
+   "name": "FMS cross-body roll (rotary correction)",
+   "source": "cook",
+   "zone": "Whole-body sequencing: neck, shoulder girdle, pelvis",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "rolling"
+   ],
+   "equipment": "mat (optional wedge/half foam roll/blanket)",
+   "how": "Lying with arms overhead, bring one bent elbow to the opposite bent hip/knee, keep contact, and roll toward the side of the straight arm, starting with a head/neck turn.",
+   "dose": "",
+   "cautions": "Needs near-full shoulder and hip mobility. Not if neck problems. Pass/fail check, not a repeated exercise. Breathe; no struggle with breath-holding.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "same-side-roll",
+   "name": "Same-side (unilateral) roll",
+   "source": "cook",
+   "zone": "Whole-body",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "rolling"
+   ],
+   "equipment": "mat",
+   "how": "Bring the same-side elbow and knee together and roll to the opposite side; transitional step before the cross-body roll.",
+   "dose": "",
+   "cautions": "As above.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "chocked-assisted-roll",
+   "name": "Chocked / assisted roll",
+   "source": "cook",
+   "zone": "Whole-body",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "rolling"
+   ],
+   "equipment": "mat/half foam roll/folded blanket",
+   "how": "A lift under shoulder and hip makes rolling \"downhill\" so the pattern can be accessed; remove the lift within the session if possible.",
+   "dose": "",
+   "cautions": "Rolling is a screen not a workout.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "sfma-rolling-patterns",
+   "name": "SFMA rolling patterns (8: prone-to-supine / supine-to-prone, upper-quadrant or lower-quadrant initiated, left/right)",
+   "source": "cook",
+   "zone": "Upper and lower quadrants",
+   "archetypes": [],
+   "fms": [
+    "rolling"
+   ],
+   "type": [
+    "rolling"
+   ],
+   "equipment": "mat",
+   "how": "Roll initiating only with head/neck/arm (upper) or only with leg/pelvis (lower), compare left vs right.",
+   "dose": "",
+   "cautions": "Compare each pattern only with its mirror image.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "half-kneeling-narrow-base",
+   "name": "Half-kneeling, narrow base",
+   "source": "cook",
+   "zone": "Hip/pelvis, trunk",
+   "archetypes": [],
+   "fms": [
+    "inline-lunge",
+    "single-leg-stance"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "pad for knee",
+   "how": "One knee down, front hip at 90 deg, base progressively narrowed until front foot and back knee are on one line; keep pelvis neutral and the down-side hip at zero degrees extension (slightly posterior pelvic tilt cue), tall spine, relaxed neck and shoulders. Don't brace; let balance reflexes work.",
+   "dose": "",
+   "cautions": "Place a pad under the knee; avoid hanging in a hip-flexor stretch; stay in the manageable mistake zone; check both sides starting with the \"good\" side.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "half-kneeling-with-arm-reaches-and-torso-turns",
+   "name": "Half-kneeling with arm reaches and torso turns",
+   "source": "cook",
+   "zone": "Pelvis/hip stability",
+   "archetypes": [],
+   "fms": [
+    "inline-lunge"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "none",
+   "how": "Once the base holds, raise arms overhead, turn the torso, or move a weighted ball without changing hip/pelvic position; restart when balance is lost.",
+   "dose": "",
+   "cautions": "Light ball only.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "half-kneeling-perturbation",
+   "name": "Half-kneeling perturbation (RNT, \"don't let me push you\")",
+   "source": "cook",
+   "zone": "Pelvis/hip, core",
+   "archetypes": [],
+   "fms": [
+    "inline-lunge"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "partner",
+   "how": "Partner pushes lightly along a diagonal from the down knee to opposite shoulder; person tries to keep posture without pushing back.",
+   "dose": "",
+   "cautions": "Perception drill, small forces; with shrugging or breath-holding it is too hard.",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "half-kneeling-chop-lift-and-push-pull",
+   "name": "Half-kneeling chop/lift and push/pull",
+   "source": "cook",
+   "zone": "Trunk, pelvis",
+   "archetypes": [],
+   "fms": [
+    "inline-lunge"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "cable/band",
+   "how": "Single-plane or multi-plane push/pull/chop/lift keeping hip and pelvis steady; oscillatory or rhythmic versions.",
+   "dose": "",
+   "cautions": "Light load; stop when pelvis position is lost.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "half-kneeling-medicine-ball-throw-catch",
+   "name": "Half-kneeling medicine-ball throw/catch",
+   "source": "cook",
+   "zone": "Trunk, hips",
+   "archetypes": [],
+   "fms": [
+    "inline-lunge"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "medicine ball, partner",
+   "how": "Impulse throw and catch from half-kneeling.",
+   "dose": "",
+   "cautions": "Hardest static-posture version; light ball; asthma: avoid when winded.",
+   "asthma_caution": true,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "tall-kneeling",
+   "name": "Tall-kneeling (neutral hips/pelvis)",
+   "source": "cook",
+   "zone": "Hips, pelvis",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "pad",
+   "how": "Both knees down, hips extended, find neutral pelvis; used to reduce squat errors to posture loss and anterior/posterior balance.",
+   "dose": "",
+   "cautions": "Pad under knees.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "supported-single-leg-stance-on-step",
+   "name": "Supported single-leg stance on step (6-10 in)",
+   "source": "cook",
+   "zone": "Hip, knee, foot",
+   "archetypes": [],
+   "fms": [
+    "hurdle-step",
+    "single-leg-stance"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "small step/stool",
+   "how": "Stand with one foot on the step that takes most of its own weight; narrow the base to midline and briefly lift the foot off the step. Add the same assistance/active/RNT progressions as half-kneeling.",
+   "dose": "",
+   "cautions": "Support within reach; progress gradually.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "step-up-step-down-reverse-pattern",
+   "name": "Step-up / step-down reverse pattern (lead foot)",
+   "source": "cook",
+   "zone": "Hip, knee, ankle",
+   "archetypes": [],
+   "fms": [
+    "single-leg-stance"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "step box about half tibia height",
+   "how": "Step up leading with the problem-side foot, step down leading with the same foot, bring the other foot down; very slowly; then alternate lead foot. Raise box height as it gets easy.",
+   "dose": "",
+   "cautions": "Slow, controlled; box low; handrail nearby if balance is poor.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quadruped-diagonal",
+   "name": "Quadruped diagonal (arm flexion + opposite leg extension)",
+   "source": "cook",
+   "zone": "Shoulders, hips, trunk",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "mat",
+   "how": "From all fours, lift one arm forward and the opposite leg back, alternate; watch for jerky transitions from four to two supports. Do not worry about perfectly flat spine, worry about loss of balance and side differences.",
+   "dose": "",
+   "cautions": "Knees padded. Not strength: if you cannot extend the hip here it is a coordination problem (book).",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quadruped-diagonal-assisted",
+   "name": "Quadruped diagonal, assisted (partially deflated stability ball)",
+   "source": "cook",
+   "zone": "Trunk",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "partially deflated stability ball",
+   "how": "Torso lightly contacts the ball for support while alternating diagonals.",
+   "dose": "",
+   "cautions": "Ball only assists; no full support.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quadruped-diagonal-narrowed-base-towel-roll-on-back",
+   "name": "Quadruped diagonal, narrowed base / towel roll on back",
+   "source": "cook",
+   "zone": "Trunk, hips",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "towel roll",
+   "how": "Narrow hands and knees nearer the midline, or place a towel roll along or across the spine to expose lateral shift or lumbar/pelvic motion.",
+   "dose": "",
+   "cautions": "Stop if the roll falls: that is the feedback.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quadruped-slide-board-reach",
+   "name": "Quadruped slide-board reach (hands and knees sliding)",
+   "source": "cook",
+   "zone": "Trunk",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "slide board",
+   "how": "Slide opposing hand and knee apart/together rhythmically.",
+   "dose": "",
+   "cautions": "Smooth tempo.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "quadruped-diagonal-rnt",
+   "name": "Quadruped diagonal RNT",
+   "source": "cook",
+   "zone": "Trunk",
+   "archetypes": [],
+   "fms": [
+    "rotary-stability"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "partner or light band",
+   "how": "Partner pushes hips/shoulders sideways, resists forward crawling progress, or light band across the flexing shoulder and opposite extending hip.",
+   "dose": "",
+   "cautions": "Perception drill; small forces.",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "single-leg-deadlift-assisted",
+   "name": "Single-leg Deadlift (assisted)",
+   "source": "cook",
+   "zone": "Hip, core",
+   "archetypes": [],
+   "fms": [
+    "aslr",
+    "hurdle-step",
+    "single-leg-stance"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "support / band overhead",
+   "how": "Hand(s) on a support or reverse band; hinge with about 20 deg knee flexion, shin near vertical, hips back, arms hanging in front of the shin.",
+   "dose": "",
+   "cautions": "Balance support; stop at back pain.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "single-leg-deadlift-bodyweight",
+   "name": "Single-leg Deadlift (active, bodyweight)",
+   "source": "cook",
+   "zone": "Hip, core",
+   "archetypes": [],
+   "fms": [
+    "single-leg-stance"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "none",
+   "how": "As above without support; compare sides. Complete each rep standing tall.",
+   "dose": "",
+   "cautions": "Check static single-leg stance first.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "single-arm-single-leg-deadlift",
+   "name": "Single-arm single-leg Deadlift (cross-body, RNT)",
+   "source": "cook",
+   "zone": "Hip, core, foot arch",
+   "archetypes": [],
+   "fms": [
+    "single-leg-stance"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "kettlebell/dumbbell",
+   "how": "Hold the weight in the hand opposite the stance leg; hinge until the fist reaches mid-tibia, stand tall; set the weight down between reps.",
+   "dose": "",
+   "cautions": "Light weight; symmetry matters more than range; do not take to failure.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "deadlift-learning-experience",
+   "name": "Deadlift learning experience (isometric start position)",
+   "source": "cook",
+   "zone": "Hips, trunk",
+   "archetypes": [],
+   "fms": [
+    "aslr"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "barbell/kettlebell/sandbag/dumbbell",
+   "how": "Practice many reps of getting into the start position and building tension without lifting; the lift then follows. Pull load toward the centre, from mid-foot.",
+   "dose": "",
+   "cautions": "Spine neutral under load, unlike the toe-touch pattern; needs ASLR/toe-touch ok first.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "deadlift-as-resisted-reinforcement",
+   "name": "Deadlift as resisted reinforcement",
+   "source": "cook",
+   "zone": "Hips",
+   "archetypes": [],
+   "fms": [
+    "aslr",
+    "toe-touch"
+   ],
+   "type": [
+    "patterning"
+   ],
+   "equipment": "any weight",
+   "how": "After mobility improvement, use a load allowing 3-5 clean reps.",
+   "dose": "",
+   "cautions": "Dose critical: overloading returns the person to stiffness.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "prone-on-elbows-reach",
+   "name": "Prone-on-elbows reach",
+   "source": "cook",
+   "zone": "Core, shoulder girdle",
+   "archetypes": [],
+   "fms": [
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "mat",
+   "how": "Reach with one arm from prone-on-elbows, causing weight shifts that need reflex stabilisation.",
+   "dose": "",
+   "cautions": "Keep shoulders away from ears.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "plank-push-up-position-reach",
+   "name": "Plank / push-up position reach",
+   "source": "cook",
+   "zone": "Core, shoulder girdle",
+   "archetypes": [],
+   "fms": [
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "mat",
+   "how": "Reach from plank causing weight shift.",
+   "dose": "",
+   "cautions": "Asthma: keep breathing, stop when breathing gets strained.",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "downward-dog-with-half-push-up",
+   "name": "Downward dog with half push-up",
+   "source": "cook",
+   "zone": "Core, shoulder girdle",
+   "archetypes": [],
+   "fms": [
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "mat",
+   "how": "Alternate downward dog with a half push-up.",
+   "dose": "",
+   "cautions": "Wrist/shoulder load; neutral spine.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "eccentric-push-up",
+   "name": "Eccentric push-up",
+   "source": "cook",
+   "zone": "Core, chest",
+   "archetypes": [],
+   "fms": [
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "mat",
+   "how": "Lower slowly from push-up position.",
+   "dose": "",
+   "cautions": "As push-up.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "tall-kneeling-chop-and-lift",
+   "name": "Tall-kneeling chop and lift",
+   "source": "cook",
+   "zone": "Core",
+   "archetypes": [],
+   "fms": [
+    "shoulder-mobility",
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "cable/band",
+   "how": "Chop and lift patterns in tall-kneeling.",
+   "dose": "",
+   "cautions": "Light load.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "side-plank",
+   "name": "Side plank",
+   "source": "cook",
+   "zone": "Core",
+   "archetypes": [],
+   "fms": [
+    "trunk-stability-pushup"
+   ],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "mat",
+   "how": "Hold side plank on each side and compare.",
+   "dose": "",
+   "cautions": "Book calls it a static-stability example. Avoid breath-holding.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "bridge",
+   "name": "Bridge (named as supplementary)",
+   "source": "cook",
+   "zone": "Glutes",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "stability-static"
+   ],
+   "equipment": "mat",
+   "how": "Named only as one of the supine/prone supplementary partial-pattern exercises (bridging, leg raise, extensions, PNF patterns); the book says it is not what fixes hip-extension control in quadruped.",
+   "dose": "",
+   "cautions": "Listed, not described.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": false
+  },
+  {
+   "slug": "half-get-up",
+   "name": "Half get-up",
+   "source": "cook",
+   "zone": "Shoulder girdle, core",
+   "archetypes": [],
+   "fms": [
+    "shoulder-mobility"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "kettlebell",
+   "how": "Named as resisted reinforcement after correction.",
+   "dose": "",
+   "cautions": "Not described in detail.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": false
+  },
+  {
+   "slug": "full-turkish-get-up",
+   "name": "Full Turkish get-up",
+   "source": "cook",
+   "zone": "Whole body",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "kettlebell",
+   "how": "Named as fundamental movement exercise and self-limiting; not described.",
+   "dose": "",
+   "cautions": "Learn with an instructor, light or empty.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": false
+  },
+  {
+   "slug": "half-kneeling-tall-kneeling-kettlebell-halos",
+   "name": "Half-kneeling / tall-kneeling kettlebell halos",
+   "source": "cook",
+   "zone": "Shoulder girdle, trunk",
+   "archetypes": [],
+   "fms": [
+    "shoulder-mobility"
+   ],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "kettlebell",
+   "how": "Named in resisted-exercise list; no description.",
+   "dose": "",
+   "cautions": "Light bell, kneeling posture.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": false
+  },
+  {
+   "slug": "bottom-up-kettlebell-clean-squat-press",
+   "name": "Bottom-up kettlebell clean/squat/press",
+   "source": "cook",
+   "zone": "Grip, shoulder, core",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "stability-dynamic"
+   ],
+   "equipment": "kettlebell",
+   "how": "Named; no description.",
+   "dose": "",
+   "cautions": "Instruction needed.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": false
+  },
+  {
+   "slug": "static-stretching-self-mobilisation-foam-roll-roller-stick",
+   "name": "Static stretching / self-mobilisation / foam roll / roller stick",
+   "source": "cook",
+   "zone": "Any region",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "mobility-passive"
+   ],
+   "equipment": "mat, foam roller, roller stick",
+   "how": "Generic self-administered lengthening/mobilisation; breathe slowly with a longer exhale.",
+   "dose": "",
+   "cautions": "Breath control (important for asthma); do not stretch into pain; re-test.",
+   "asthma_caution": true,
+   "partner": false,
+   "described": true
+  },
+  {
+   "slug": "pnf-contract-relax-hold-relax",
+   "name": "PNF contract-relax / hold-relax",
+   "source": "cook",
+   "zone": "Any region",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "mobility-active"
+   ],
+   "equipment": "partner/none",
+   "how": "Muscle contraction and then lengthening, combining passive and active work.",
+   "dose": "",
+   "cautions": "Named, not described in detail.",
+   "asthma_caution": false,
+   "partner": true,
+   "described": true
+  },
+  {
+   "slug": "assisted-range-exercise",
+   "name": "Assisted range exercise (reverse band/cable)",
+   "source": "cook",
+   "zone": "Any region",
+   "archetypes": [],
+   "fms": [],
+   "type": [
+    "mobility-active"
+   ],
+   "equipment": "cable/band",
+   "how": "Band or cable positioned so that it takes part of the weight, enabling more reps/range.",
+   "dose": "",
+   "cautions": "Use the least help needed.",
+   "asthma_caution": false,
+   "partner": false,
+   "described": true
+  }
+ ]
+}

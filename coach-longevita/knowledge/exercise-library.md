@@ -74,3 +74,18 @@ e dalla storia.
 `wall-handstand-push-up` (solo hold, non il push-up) → camminata.
 Il wall plank / wall-facing hold non ha slug proprio: usare `wall-walk`
 come riferimento visivo della posizione d'arrivo.
+
+## Mobilità e movimento funzionale — `mobility-catalog.json`
+
+Catalogo a parte, 217 voci, ricavato da *Movement* (Cook) e *Becoming a Supple Leopard* (Starrett): nomi, struttura e fatti dai libri, descrizioni riscritte. Contiene:
+
+- `screen`: i 7 test FMS in autovalutazione con il punteggio 0–3, l'ordine in cui si correggono (`priority`) e cosa non si carica finché un pattern è 1 o asimmetrico (`stop_loading`).
+- `archetypes`: le 8 posizioni di spalla e anca (overhead, press, hang, front-rack, squat, hinge, pistol, lunge) con i movimenti CrossFit che le usano e il test di ognuna.
+- `joint_by_joint`, `method` (dose, quando, scala delle posture, sicurezza), `types`.
+- `exercises`: `slug`, `name`, `source`, `zone`, `archetypes`, `fms`, `type`, `equipment`, `how`, `dose`, `cautions`, `asthma_caution`, `partner`, `described`.
+
+Come si usa:
+1. Si parte da un limite osservato (un test FMS, un archetipo che non si raggiunge in un movimento, il test GOWOD della persona), non dal catalogo.
+2. Si scelgono 3–4 voci per seduta che servono quell'archetipo o quel test: tipo `banded-joint` e `active-end-range` prima dell'allenamento, `soft-tissue-smash` e `contract-relax` dopo o la sera. Test prima e dopo.
+3. Voci con `asthma_caution` o `partner: true` solo se la persona può farle; quelle con `described: false` sono solo nominate nei libri: non si propongono.
+4. Niente figure per ora: niente link 📖 per queste voci.
