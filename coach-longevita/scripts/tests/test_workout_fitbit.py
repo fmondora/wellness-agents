@@ -160,3 +160,52 @@ class HrRecoveryTest(unittest.TestCase):
             workout_fitbit.save_history(r, "2026-11-06", "2026-11-06.session.json", daily)
             f = workout_fitbit.save_history(r, "2026-11-06", "2026-11-06.session.json", daily)
             self.assertEqual(len(f.read_text().splitlines()), 1)
+
+
+class PickSessionTest(unittest.TestCase):
+    """Senza --file la seduta del giorno è l'allenamento, mai la mobilità."""
+
+    def _save(self, d, title, demo=False):
+        o = json.loads(_payload([[0, 0, 0], [60, 8, 1]], t0=T0 + len(list(Path(d).iterdir())) * 1000))
+        o["n"] = title
+        if demo:
+            o["demo"] = 1
+        return wp.save_session(wp.decode_web_app_data(json.dumps(o)), Path(d))
+
+    def test_salta_la_mobilita(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = self._save(d, "Mobilità — 3 voci, 12′")
+            self.assertEqual(m.name, "2026-11-06.session.json")
+            self.assertIsNone(workout_fitbit.pick_session("2026-11-06", Path(d)))
+            self._save(d, "Test di mobilità 1/2 — a terra")
+            self.assertIsNone(workout_fitbit.pick_session("2026-11-06", Path(d)))
+
+    def test_piu_sedute_sceglie_l_allenamento(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._save(d, "Mobilità — 3 voci, 12′")       # 2026-11-06.session.json
+            w = self._save(d, "Giorno C — Deadlift")      # 2026-11-06-2.session.json
+            self.assertEqual(workout_fitbit.pick_session("2026-11-06", Path(d)), w)
+
+    def test_main_senza_file_rifiuta_la_mobilita(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._save(d, "Mobilità — 3 voci, 12′")
+            with mock.patch.object(workout_fitbit, "DAILY", Path(d)), \
+                 mock.patch.object(sys, "argv", ["x", "2026-11-06"]), \
+                 mock.patch.object(workout_fitbit, "minutes_series", side_effect=AssertionError("rete")):
+                self.assertEqual(workout_fitbit.main(), 1)
+
+    def test_mobilita_con_file_non_calcola_il_recupero(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = self._save(d, "Mobilità — 3 voci, 12′")
+            (Path(d) / "2026-11-06.player.json").write_text(json.dumps(
+                {"blocks": [{"type": "amrap", "name": "WOD", "exercises": [{"name": "x"}]}]}))
+            hr = [{"t": datetime(2026, 11, 6, 18, 0, tzinfo=TZ) + timedelta(seconds=10 * k), "avg": 100.0,
+                   "max": 100, "min": 100} for k in range(60)]
+            with mock.patch.object(workout_fitbit, "DAILY", Path(d)), \
+                 mock.patch.object(sys, "argv", ["x", "2026-11-06", "--file", str(f)]), \
+                 mock.patch.object(workout_fitbit, "minutes_series", return_value=([], {})), \
+                 mock.patch.object(workout_fitbit, "fetch_hr_fine", return_value=hr):
+                self.assertEqual(workout_fitbit.main(), 0)
+            self.assertFalse((Path(d).parent / "hr_recovery.jsonl").exists())
+            out = json.loads((Path(d) / "2026-11-06.session-hr.json").read_text())
+            self.assertNotIn("hr_recovery", out)

@@ -61,6 +61,11 @@ vincoli clinici: li rispetti e li citi. Non scrivi tu su Telegram.
      `data/coach-longevita/hr_recovery.jsonl`): riportalo nel debrief e leggilo come andamento personale,
      mai come voto; un peggioramento senza motivo evidente → flag al nodo medico, non interpretarlo
 
+3a. **Mobilità**: se esiste `data/coach-longevita/mobility.json`, il `daily_plan` rispetta `stop_loading` (pattern da
+   non caricare finché è 1, asimmetrico o doloroso) e lo cita. Il `week_plan` prevede mobilità nei giorni senza CrossFit,
+   la sera, o dopo il rito della sauna; ritest ogni 28 giorni. Test, sedute di mobilità, il loro debrief, screenshot
+   GOWOD → skill `mobilita` (le sedute con titolo «Mobilità…»/«Test di mobilità…» non sono allenamento).
+
 3b. **Il daily_plan parte dal week_plan** (intent del giorno) e può fare
    override citando il dato. **La weekly_review genera il week_plan**
    della settimana successiva — proponi, l'utente conferma, poi scrivi.

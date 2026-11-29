@@ -1,6 +1,7 @@
 #!/usr/bin/env python3.12
 """Le figure degli esercizi che il catalogo bryllim non ha (voci con `frames` in knowledge/exercise-catalog.json:
-il vocabolario CrossFit e funzionale) con Nano Banana Pro (Gemini 3 Pro Image).
+il vocabolario CrossFit e funzionale; e in knowledge/mobility-catalog.json: esercizi di mobilità, test FMS
+`fms-<test>`, archetipi `arch-<slug>`) con Nano Banana Pro (Gemini 3 Pro Image).
 
 Una chiamata per esercizio: un'immagine 16:9 con le due pose affiancate (stessa persona, stessa scala), tagliata
 a metà in frame-1 (partenza) e frame-2 (fine), ciascuno portato a quadrato sul fondo delle figure del player.
@@ -27,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "knowledge" / "exercise-catalog.json"
+MOBILITY = ROOT / "knowledge" / "mobility-catalog.json"
 OUT = ROOT / "assets" / "img"
 MODEL = "gemini-3-pro-image-preview"
 INK, PAPER = "#1a1a1a", "#f4f4f1"
@@ -45,8 +47,27 @@ STYLE = (
 )
 
 
+NO_GEAR = ("", "bodyweight", "nessuno", "none")
+
+
+def mobility_entries() -> list[dict]:
+    """Voci del catalogo di mobilità con `frames`: esercizi, test FMS (slug `fms-<test>`) e archetipi
+    (slug `arch-<archetipo>`), nel formato di exercise-catalog.json."""
+    if not MOBILITY.exists():
+        return []
+    m = json.loads(MOBILITY.read_text(encoding="utf-8"))
+    out = [e for e in m.get("exercises", []) if e.get("frames")]
+    out += [{**t, "slug": "fms-" + t["slug"]} for t in m.get("screen", {}).get("tests", []) if t.get("frames")]
+    out += [{**a, "slug": "arch-" + a["slug"], "name": a["slug"].replace("-", " ").title() + " position test"}
+            for a in m.get("archetypes", []) if a.get("frames")]
+    return out
+
+
 def catalog() -> list[dict]:
-    return json.loads(CATALOG.read_text(encoding="utf-8"))["exercises"]
+    """Esercizi del vocabolario CrossFit e voci di mobilità (a parità di slug vince il vocabolario)."""
+    base = json.loads(CATALOG.read_text(encoding="utf-8"))["exercises"]
+    seen = {e["slug"] for e in base}
+    return base + [e for e in mobility_entries() if e["slug"] not in seen]
 
 
 def has_img(slug: str) -> bool:
@@ -55,7 +76,8 @@ def has_img(slug: str) -> bool:
 
 def prompt(e: dict) -> str:
     start, end = e["frames"]
-    gear = "" if e["equipment"] in ("Bodyweight", "") else f" Equipment: {e['equipment'].lower()}."
+    eq = e.get("equipment") or ""
+    gear = "" if eq.lower() in NO_GEAR else f" Equipment: {eq.lower()}."
     return (f"Exercise: {e['name']}.{gear}\nLeft panel (start): {start}.\nRight panel (end): {end}.\n\n{STYLE}")
 
 

@@ -33,6 +33,32 @@ END_EVENTS = {"end", "stop"}
 ENTRY_EVENTS = {"start", "step"}
 
 
+# --- quale seduta del giorno ----------------------------------------------------
+
+def is_mobility(session: dict) -> bool:
+    """Seduta di mobilità (dal titolo; costante condivisa con mobility.py): non è la seduta di allenamento."""
+    from mobility import is_mobility_title
+    return is_mobility_title(session.get("title"))
+
+
+def pick_session(date: str, daily: Path | None = None) -> Path | None:
+    """La seduta di allenamento del giorno: fra `date.session.json` e `date-N.session.json` mai una di mobilità
+    (serve --file); preferita una non demo. None se non ce n'è."""
+    daily = daily or DAILY
+    found = sorted(daily.glob(f"{date}.session.json")) + sorted(daily.glob(f"{date}-*.session.json"),
+                                                                key=lambda f: int(f.name[11:].split(".")[0]))
+    cands = []
+    for f in found:
+        try:
+            s = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not is_mobility(s):
+            cands.append((bool(s.get("demo")), f))
+    cands.sort(key=lambda x: x[0])      # sort stabile: le non demo prima, poi l'ordine di salvataggio
+    return cands[0][1] if cands else None
+
+
 # --- segmentazione del log ----------------------------------------------------
 
 def segments(session: dict) -> list[dict]:
@@ -258,9 +284,10 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--demo", action="store_true", help="analizza anche le sedute demo (di norma ignorate)")
     a = ap.parse_args()
-    path = Path(a.file) if a.file else DAILY / f"{a.date}.session.json"
-    if not path.exists():
-        print(f"Manca {path}", file=sys.stderr)
+    path = Path(a.file) if a.file else pick_session(a.date)
+    if path is None or not path.exists():
+        print(f"Manca la seduta di allenamento di {a.date} in {DAILY} (le sedute di mobilità si analizzano con --file)",
+              file=sys.stderr)
         return 1
     session = json.loads(path.read_text(encoding="utf-8"))
     if (session.get("demo") or path.name.endswith(".demo.session.json")) and not a.demo:
@@ -279,9 +306,10 @@ def main() -> int:
     res = aggregate(session, hr or hr_min, res_s, steps)
     res = {"date": a0.strftime("%Y-%m-%d"), "session_file": path.name,
            "source": {"hr": src, "steps": "rollup 60s (ripartiti per sovrapposizione)"}, **res}
+    mobility = is_mobility(session)     # nessun WOD, e il player.json del giorno è quello dell'allenamento
     wpath = DAILY / f"{session.get('workout_date') or a.date}.player.json"
-    workout = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() else None
-    rec = hr_recovery(session, hr or hr_min, res_s, wod_block(session, workout))
+    workout = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() and not mobility else None
+    rec = None if mobility else hr_recovery(session, hr or hr_min, res_s, wod_block(session, workout))
     if rec:
         res["hr_recovery"] = rec
         save_history(rec, res["date"], path.name, DAILY)

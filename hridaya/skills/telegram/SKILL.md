@@ -149,7 +149,8 @@ didascalia di una foto: la foto non entra in coda, c'è solo l'evento `red_flag`
   Se risponde `duplicate`, il fallback è già partito: non rimandare.
 - `workout_session` — seduta salvata dal player: proponi alla persona il debrief, o
   avvia la skill `coach-longevita` (debrief) se l'ha chiesto; l'esito arriva firmato
-  «🏋️ Coach Longevità».
+  «🏋️ Coach Longevità». Se il titolo comincia per «Mobilità…» o «Test di mobilità…» non è un allenamento:
+  va alla skill `coach-longevita:mobilita` (`mobility.py ingest` + debrief), non al debrief del training.
 - `rito_session` — rito della sauna salvato (anche nel diario, `movement.sauna`): skill
   `maestro-sauna`, run_type `debrief`, con il file della seduta; le sue due righe arrivano firmate
   «♨️ Maestro di sauna», con `telegram_send` (un'iniziativa: passa dal cancello), senza domande: ha

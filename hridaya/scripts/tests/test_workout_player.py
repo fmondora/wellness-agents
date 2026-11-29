@@ -205,6 +205,17 @@ class LatestPlayerTest(unittest.TestCase):
             self._w(d, "2026-11-06", demo=True)
             self.assertEqual(wp.latest_player(Path(d), "2026-11-06").name, "2026-11-06.player.json")
 
+    def test_ignora_i_player_di_mobilita(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._w(d, "2026-11-04", title="allenamento")
+            for name in ("2026-11-06.mobility", "2026-11-06.mobility-test-1", "2026-11-06.mobility-test-2"):
+                (Path(d) / f"{name}.player.json").write_text(json.dumps({"title": "Mobilità", "blocks": []}))
+            self.assertEqual(wp.latest_player(Path(d), "2026-11-06").name, "2026-11-04.player.json")
+            only = Path(d) / "solo"
+            only.mkdir()
+            (only / "2026-11-06.mobility.player.json").write_text("{}")
+            self.assertIsNone(wp.latest_player(only, "2026-11-06"))
+
     def test_menu_comandi(self):
         calls = []
         wp.set_bot_commands("T", call=lambda *a, **k: calls.append((a, k)))

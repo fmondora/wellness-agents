@@ -13,7 +13,11 @@
     "looks_at": "mobilità simmetrica di caviglie, ginocchia, anche, spalle e dorso con controllo del bacino",
     "self_check": "piedi alla larghezza delle spalle e dritti, bastone sopra la testa a braccia tese, scendere il più in basso possibile coi talloni giù; se non riesce, ripetere coi talloni su un rialzo basso",
     "lowers_score": "busto non parallelo agli stinchi, coscia sopra l'orizzontale, ginocchia dentro, bastone avanti, lombare che si arrotonda; serve il rialzo = 2; fallisce anche col rialzo = 1",
-    "per_side": false
+    "per_side": false,
+    "frames": [
+     "standing tall, feet shoulder-width and straight ahead, a dowel held overhead with straight arms",
+     "deepest possible squat, heels down, torso upright, dowel still overhead above the feet"
+    ]
    },
    {
     "slug": "hurdle-step",
@@ -21,7 +25,11 @@
     "looks_at": "passo: stabilità su una gamba e mobilità d'anca dell'altra, controllo del bacino",
     "self_check": "bastone sulle spalle, elastico all'altezza della tuberosità tibiale, scavalcare col tallone, toccare e tornare piano",
     "lowers_score": "perdita dell'allineamento anca-ginocchio-caviglia, lombare che si muove, bastone che si inclina = 2; tocca l'elastico o perde l'equilibrio = 1",
-    "per_side": true
+    "per_side": true,
+    "frames": [
+     "standing tall, feet together, a dowel across the shoulders, a low elastic cord hurdle in front of the toes",
+     "one leg stepped over the cord with the heel touching the floor beyond it, standing leg and torso upright, dowel level"
+    ]
    },
    {
     "slug": "inline-lunge",
@@ -29,7 +37,11 @@
     "looks_at": "affondo su base strettissima: anca, ginocchio, caviglia, dorsale e retto femorale, braccia in posizione reciproca",
     "self_check": "bastone lungo la schiena (testa, dorso, sacro), piedi sulla stessa linea a distanza di una tibia, portare il ginocchio dietro a toccare dietro il tallone davanti e risalire",
     "lowers_score": "il bastone si stacca o si inclina, i piedi escono dalla linea = 2; perde l'equilibrio = 1",
-    "per_side": true
+    "per_side": true,
+    "frames": [
+     "standing with feet on one line one shin-length apart, a dowel held vertically along the spine",
+     "deep inline lunge, back knee touching the floor behind the front heel, torso upright, dowel still touching head, back and sacrum"
+    ]
    },
    {
     "slug": "shoulder-mobility",
@@ -38,7 +50,11 @@
     "self_check": "pugni coi pollici dentro, uno sale dietro il collo e l'altro dietro la schiena in un solo movimento; misurare la distanza fra i pugni in lunghezze della propria mano (≤1 = 3; ≤1,5 = 2; oltre = 1)",
     "lowers_score": "distanza grande, busto che si accorcia, testa avanti",
     "per_side": true,
-    "clearing": "palmo sulla spalla opposta, alzare il gomito il più possibile: dolore = 0"
+    "clearing": "palmo sulla spalla opposta, alzare il gomito il più possibile: dolore = 0",
+    "frames": [
+     "standing tall, both hands in fists at the sides",
+     "one fist reaching up behind the neck and the other reaching up behind the back toward each other, torso upright"
+    ]
    },
    {
     "slug": "aslr",
@@ -46,7 +62,11 @@
     "looks_at": "separare le gambe: lunghezza attiva della posteriore che sale, estensione d'anca dell'altra, controllo del bacino",
     "self_check": "supino, segnare il punto medio fra cresta iliaca e ginocchio, alzare una gamba tesa a piede flesso con l'altra ferma a terra; dove arriva il malleolo: oltre metà coscia = 3, fra metà coscia e ginocchio = 2, sotto il ginocchio = 1",
     "lowers_score": "la gamba a terra si muove o ruota",
-    "per_side": true
+    "per_side": true,
+    "frames": [
+     "lying on the back, legs straight and flat on the floor, arms along the body",
+     "one straight leg raised as high as possible with the foot flexed, the other leg flat on the floor"
+    ]
    },
    {
     "slug": "trunk-stability-pushup",
@@ -55,7 +75,11 @@
     "self_check": "prono, alzarsi in un solo blocco in un push-up: uomini coi pollici alla fronte = 3, al mento = 2",
     "lowers_score": "i fianchi restano indietro, la lombare cede, il corpo ruota; non riesce nemmeno dalla posizione facile = 1",
     "per_side": false,
-    "clearing": "press-up a fianchi giù (estensione): dolore = 0"
+    "clearing": "press-up a fianchi giù (estensione): dolore = 0",
+    "frames": [
+     "lying face down, hands by the forehead, legs straight",
+     "whole body pushed up in one rigid block into a push-up position, hips and chest rising together"
+    ]
    },
    {
     "slug": "rotary-stability",
@@ -64,7 +88,11 @@
     "self_check": "in quadrupedia, braccio e gamba dello stesso lato avanti/indietro poi gomito al ginocchio = 3; se no, in diagonale (braccio e gamba opposti) = 2; neanche quella = 1",
     "lowers_score": "perdita di equilibrio, arti fuori linea, schiena che si arrotonda o ruota",
     "per_side": true,
-    "clearing": "da quadrupedia sedersi sui talloni col petto sulle cosce: dolore = 0"
+    "clearing": "da quadrupedia sedersi sui talloni col petto sulle cosce: dolore = 0",
+    "frames": [
+     "on all fours, hands under shoulders, knees under hips, flat back",
+     "same-side arm and leg extended in one line, then elbow and knee drawn together under the torso"
+    ]
    }
   ],
   "priority": [
@@ -104,7 +132,11 @@
     "Pull-up",
     "Turkish Get-up"
    ],
-   "test": "braccia in alto, schiena neutra, gomiti tesi, pollici indietro e ascelle avanti, orecchie visibili di lato; senza range le costole escono e il bacino va avanti"
+   "test": "braccia in alto, schiena neutra, gomiti tesi, pollici indietro e ascelle avanti, orecchie visibili di lato; senza range le costole escono e il bacino va avanti",
+   "frames": [
+    "standing tall, arms down, ribs stacked over the pelvis",
+    "both arms fully overhead with straight elbows, thumbs back, ears visible, ribs down and back neutral"
+   ]
   },
   {
    "slug": "press",
@@ -141,7 +173,11 @@
     "Push Press",
     "Thruster"
    ],
-   "test": "braccia tese all'altezza delle spalle ruotate finché i palmi guardano il soffitto; poi piegare i gomiti e alzarli senza che i polsi crollino o i gomiti si aprano"
+   "test": "braccia tese all'altezza delle spalle ruotate finché i palmi guardano il soffitto; poi piegare i gomiti e alzarli senza che i polsi crollino o i gomiti si aprano",
+   "frames": [
+    "standing, arms straight out in front at shoulder height with the palms facing up",
+    "elbows bent and lifted high in a front-rack position, wrists straight, upper arms parallel to the floor"
+   ]
   },
   {
    "slug": "squat",
@@ -484,7 +520,11 @@
    "cautions": "midline attivo; non piegare i gomiti, non cerniera lombare",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "lying with a foam roller across the lower ribs, arms straight overhead, knees bent",
+    "upper back extended over the roller, arms still overhead, elbows straight"
+   ]
   },
   {
    "slug": "t-spine-overhead-extension-2-overhead-anchor",
@@ -840,7 +880,11 @@
    "cautions": "",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "lying on one side with a lacrosse ball under the armpit, arm stretched overhead",
+    "body rocked back and forth on the ball, arm still overhead"
+   ]
   },
   {
    "slug": "overhead-tissue-smash-2-wall-smash",
@@ -945,7 +989,11 @@
    "cautions": "tenere la rotazione esterna; midline attivo",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "kneeling, one wrist in a band anchored overhead behind, palm facing up, torso upright",
+    "hips sitting back and chest lowering toward the floor, arm stretched overhead in the band"
+   ]
   },
   {
    "slug": "overhead-distraction-with-external-rotation-bias",
@@ -967,7 +1015,11 @@
    "cautions": "",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "kneeling, a band around the elbow pulling away, forearm held outward, ribs down",
+    "body lowered toward the floor pulling the elbow toward the head against the band"
+   ]
   },
   {
    "slug": "bilateral-shoulder-flexion",
@@ -1009,7 +1061,11 @@
    "cautions": "glutei e addome attivi",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "kneeling next to an anchor, one wrist in a band, palm up, other hand on the elbow",
+    "sliding under the band with the shoulder turned out, weight shifted forward, elbow pointing forward"
+   ]
   },
   {
    "slug": "classic-triceps-and-lat-stretch",
@@ -1311,7 +1367,11 @@
    "cautions": "",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "standing, hand in a band anchored to the side, palm up, shoulder back",
+    "torso turned away from the band, chest open, shoulder rotated out"
+   ]
   },
   {
    "slug": "triceps-extension-smash",
@@ -2049,7 +2109,11 @@
    "cautions": "se fastidio al ginocchio, stop: passare alle varianti",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "sitting on the floor, front shin across the body, other leg bent behind, torso upright",
+    "torso folded forward over the front shin, chest toward the knee"
+   ]
   },
   {
    "slug": "hip-er-with-flexion-2",
@@ -2229,7 +2293,11 @@
    "cautions": "banda a distrazione se impingement frontale",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "kneeling on one knee, band around the top of the thigh pulling backward, torso upright",
+    "hips shifted sideways and forward against the band, front of the hip opened"
+   ]
   },
   {
    "slug": "hip-capsule-external-rotation",
@@ -2479,7 +2547,11 @@
    "cautions": "evitare iperestensione lombare",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "half-kneeling on the floor, band around the hip pulling backward, torso upright",
+    "weight shifted forward over the front foot, back hip extended and glute squeezed"
+   ]
   },
   {
    "slug": "banded-hip-extension-lunge",
@@ -2500,7 +2572,11 @@
    "cautions": "usabile come preparazione",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "in a deep lunge with the back knee near the floor, band around the front of the hip",
+    "rising up with the back knee lifting off the floor, hips pushed forward against the band"
+   ]
   },
   {
    "slug": "couch-stretch",
@@ -2906,7 +2982,11 @@
    "cautions": "idem",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "standing, one heel forward with a straight leg, band around the hips, torso upright",
+    "hinged forward with a flat back over the straight leg, hands reaching toward the foot"
+   ]
   },
   {
    "slug": "posterior-chain-floss-3",
@@ -2947,7 +3027,11 @@
    "cautions": "non flettere il piede",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "lying on the back, one leg straight up, a band around the foot and held in both hands",
+    "the straight leg pulled slightly toward the chest against the band, the other leg flat on the floor"
+   ]
   },
   {
    "slug": "terminal-knee-extension",
@@ -3222,7 +3306,11 @@
    "cautions": "",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "kneeling and sitting on the heels with the tops of the feet on the floor",
+    "leaning back on the hands with the knees lifted off the floor, tops of the feet pressed down"
+   ]
   },
   {
    "slug": "calf-smash-1-roller",
@@ -3383,7 +3471,11 @@
    "cautions": "per impingement frontale di caviglia",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "kneeling in a half squat with the foot flat, band around the front of the ankle pulling backward",
+    "knee driven forward and out over the toes against the band, heel on the floor"
+   ]
   },
   {
    "slug": "banded-heel-cord-posterior-bias",
@@ -3403,7 +3495,11 @@
    "cautions": "",
    "asthma_caution": false,
    "partner": false,
-   "described": true
+   "described": true,
+   "frames": [
+    "standing in a split stance, band around the back of the heel pulling backward",
+    "knee pushed forward over the foot against the band, heel down"
+   ]
   },
   {
    "slug": "ball-whack",
