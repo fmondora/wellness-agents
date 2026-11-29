@@ -209,3 +209,11 @@ class PickSessionTest(unittest.TestCase):
             self.assertFalse((Path(d).parent / "hr_recovery.jsonl").exists())
             out = json.loads((Path(d) / "2026-11-06.session-hr.json").read_text())
             self.assertNotIn("hr_recovery", out)
+
+    def test_titolo_libero_riconosciuto_dal_player_del_giorno(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "2026-11-06.mobility.player.json").write_text(json.dumps({"title": "Anche e caviglie"}))
+            self._save(d, "Anche e caviglie")
+            self.assertIsNone(workout_fitbit.pick_session("2026-11-06", Path(d)))
+            w = self._save(d, "Mobilità e Z2 — domenica")
+            self.assertEqual(workout_fitbit.pick_session("2026-11-06", Path(d)), w)

@@ -562,10 +562,18 @@ class Bot:
         except Exception as e:  # noqa: BLE001
             print(f"rito, promemoria: {e}", file=sys.stderr)
         if path and path.name.endswith(".session.json") and not path.name.endswith(".demo.session.json"):
-            tq.enqueue_system("workout_session", f"Seduta registrata dal player: {path.name}. "
-                                                 "Coach Longevità può fare il debrief (workout_fitbit).",
-                              {"file": str(path.relative_to(cc.data_root())) if path.is_relative_to(cc.data_root())
-                               else str(path)})
+            try:
+                mob = wp.is_mobility_session(json.loads(path.read_text(encoding="utf-8")), path.parent)
+            except (OSError, json.JSONDecodeError):
+                mob = False
+            f = str(path.relative_to(cc.data_root())) if path.is_relative_to(cc.data_root()) else str(path)
+            if mob:     # non è un allenamento: skill coach-longevita:mobilita, non il debrief del training
+                tq.enqueue_system("workout_session", f"Seduta di MOBILITÀ registrata: {path.name}. Non è un allenamento: "
+                                                     "skill coach-longevita:mobilita (mobility.py ingest), non il debrief del training.",
+                                  {"file": f, "mobility": True})
+            else:
+                tq.enqueue_system("workout_session", f"Seduta registrata dal player: {path.name}. "
+                                                     "Coach Longevità può fare il debrief (workout_fitbit).", {"file": f})
         return path
 
     # outbox e cancello

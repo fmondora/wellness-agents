@@ -4,7 +4,8 @@
     mobility.py test 1|2 [--date YYYY-MM-DD]                 test FMS in due parti → daily/<data>.mobility-test-<n>.player.json
     mobility.py session <slug>... [--date] [--title T] [--allow]   seduta breve → daily/<data>.mobility.player.json
     mobility.py ingest <session.json>                        seduta registrata dal bot → data/coach-longevita/mobility.json
-    mobility.py record <id=valore>... [--source gowod] [--date]   risultati a mano (es. screenshot GOWOD)
+    mobility.py record <id=valore>... [--date]               punteggi FMS a mano (stessi id del debrief)
+    mobility.py gowod <zona=valore>... [--date]              risultati GOWOD come li dà l'app (mai convertiti in FMS)
     mobility.py list [--archetype A] [--fms F] [--type T] [--zone Z]   voci proponibili del catalogo
 
 Repo dati: cwd o WELLNESS_DATA. Fonte: knowledge/mobility-catalog.json.
@@ -17,8 +18,11 @@ Regole fisse (spec «Mobilità» in specs/longevity.md):
 - Seduta: un blocco `timed`, `time_s` 120 a esercizio. Una voce è «per lato» se la sua dose dice «/lato», «/braccio»,
   «/gamba», «/piede», «/polso»: allora due esercizi (— left, — right), altrimenti uno. Mai voci `described: false`;
   `asthma_caution` e `partner` solo con --allow.
-- Punteggio finale di un test = lato peggiore; `dolore` = 0; asimmetria = lati diversi.
-- Titoli «Mobilità — …» / «Test di mobilità n/2 — …»: li riconosce workout_fitbit (MOBILITY_TITLES).
+- Punteggio finale di un test = lato peggiore; `dolore` = 0; asimmetria = lati diversi; ogni lato conta col suo
+  risultato più recente. GOWOD sta a parte (`source: gowod`) e non entra in limits/priority/stop_loading.
+- Titoli «Mobilità — …» / «Test di mobilità n/2 — …». Una seduta registrata è di mobilità se il titolo coincide con
+  quello di un `<giorno>.mobility*.player.json` (prefisso riservato solo come ripiego): fonte unica
+  hridaya/scripts/workout_player.py (MOBILITY_TITLES, is_mobility_session).
 """
 from __future__ import annotations
 
@@ -37,14 +41,15 @@ CATALOG = HERE.parent / "knowledge" / "mobility-catalog.json"
 IMG = HERE.parent / "assets" / "img"
 TZ = ZoneInfo(os.environ.get("WELLNESS_TZ", "Europe/Rome"))
 
-# Costante unica: un titolo che comincia così è una seduta di mobilità (non un allenamento).
-MOBILITY_TITLES = ("Mobilità", "Test di mobilità")
+MAX_SESSION_MIN = 15
+LOADED = re.compile(r"weight|barbell|kettlebell|dumbbell|sandbag|disco|deadlift|single-leg|pistol", re.I)
 SESSION_S = 120
 RETEST_DAYS = 28
 FMS_OPTIONS = ["dolore", "1", "2", "3"]
 ARCH_OPTIONS = ["ok", "limitato", "dolore"]
 SIDES = {"L": "sinistra", "R": "destra"}
-PER_SIDE = re.compile(r"/\s*(lato|braccio|gamba|piede|polso)\b|per lato", re.I)
+PER_SIDE = re.compile(r"/\s*(lato|braccio|gamba|piede|polso|ginocchio)\b|per lato", re.I)
+PER_SIDE_HOW = re.compile(r"each (side|leg|arm)|per side|compare sides|both sides", re.I)
 PARTS = {
     1: {"title": "Test di mobilità 1/2 — a terra", "block": "Test a terra", "equipment": ["Tappetino"],
         "tests": ["aslr", "shoulder-mobility", "rotary-stability", "trunk-stability-pushup"]},
@@ -65,8 +70,21 @@ STOP = {
 }
 
 
-def is_mobility_title(title: str | None) -> bool:
-    return str(title or "").strip().startswith(MOBILITY_TITLES)
+def _wp():
+    from _plugins import import_from
+    return import_from("hridaya", "workout_player")
+
+
+def is_mobility_session(session: dict, daily_dir: Path | None = None) -> bool:
+    """Seduta di mobilità (non allenamento): titolo uguale a quello di un player di mobilità del giorno, o prefisso."""
+    return _wp().is_mobility_session(session, daily_dir or daily())
+
+
+def iso_date(v: str) -> str:
+    try:
+        return date.fromisoformat(v).isoformat()
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"data non valida: {v!r} (YYYY-MM-DD)") from None
 
 
 def root() -> Path:
@@ -161,52 +179,7 @@ def build_test(n: int, day: str) -> dict:
             "debrief": debrief}
 
 
-# --- seduta -----------------------------------------------------------------------
-
-def eligible(e: dict, allow: bool = False) -> bool:
-    return bool(e.get("described")) and (allow or not (e.get("asthma_caution") or e.get("partner")))
-
-
-def is_per_side(e: dict) -> bool:
-    return bool(PER_SIDE.search(e.get("dose") or ""))
-
-
-def build_session(slugs: list[str], day: str, title: str | None = None, allow: bool = False) -> dict:
-    by = {e["slug"]: e for e in catalog()["exercises"]}
-    errs = []
-    for s in slugs:
-        e = by.get(s)
-        if e is None:
-            errs.append(f"{s}: non è nel catalogo")
-        elif not e["described"]:
-            errs.append(f"{s}: voce non descritta, non si propone")
-        elif not eligible(e, allow):
-            errs.append(f"{s}: " + ("asthma_caution" if e["asthma_caution"] else "partner") + " (--allow per forzare)")
-    if errs or not slugs:
-        raise SystemExit("Voci rifiutate:\n  " + "\n  ".join(errs or ["nessuna voce"]))
-    exs, gear = [], []
-    for s in slugs:
-        e = by[s]
-        note = e["how"] + (f" Attenzione: {e['cautions']}." if e.get("cautions") else "")
-        sides = [" — left", " — right"] if is_per_side(e) else [""]
-        for sfx in sides:
-            x = {"name": e["name"] + sfx, "time_s": SESSION_S, "note": note}
-            if has_fig(s):
-                x["img"] = s
-            exs.append(x)
-        if e["equipment"].lower() not in ("nessuno", "none", "") and e["equipment"] not in gear:
-            gear.append(e["equipment"])
-    minutes = round(len(exs) * SESSION_S / 60)
-    block = {"type": "timed", "name": "Mobilità", "section": "Mobilità", "exercises": exs}
-    if gear:
-        block["equipment"] = gear
-    return {"v": 1, "date": day, "title": title or f"Mobilità — {len(slugs)} voci, {minutes}′",
-            "blocks": [block],
-            "debrief": [{"id": "sciolto", "q": "Ti senti più sciolto?", "options": ["meno", "uguale", "più"]},
-                        {"id": "dolore", "q": "Hai sentito dolore?", "options": ["no", "sì"]}]}
-
-
-# --- stato ------------------------------------------------------------------------
+# --- stato (serve prima della seduta: le voci bloccate dipendono da limits e stop_loading) --------------
 
 def empty_state() -> dict:
     return {"tests": [], "limits": {"score_1": [], "asymmetric": [], "pain": [], "archetypes_limited": []},
@@ -220,57 +193,167 @@ def load_state() -> dict:
     return {**empty_state(), **json.loads(p.read_text(encoding="utf-8"))}
 
 
+def save_state(state: dict) -> Path:
+    p = state_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return p
+
+
+# --- seduta -----------------------------------------------------------------------
+
+def eligible(e: dict, allow: bool = False) -> bool:
+    return bool(e.get("described")) and (allow or not (e.get("asthma_caution") or e.get("partner")))
+
+
+def is_per_side(e: dict) -> bool:
+    return bool(PER_SIDE.search(e.get("dose") or "") or PER_SIDE_HOW.search(e.get("how") or ""))
+
+
+def blocked(e: dict, state: dict) -> str | None:
+    """Perché una voce non si propone ora (dolore su quel pattern; pattern in stop_loading e voce con carico), o None."""
+    pain = set(state["limits"].get("pain", []))
+    if pain & ({*e["fms"]} | {"arch-" + a for a in e["archetypes"]}):
+        return "dolore su quel pattern (il tuo medico può confermare)"
+    if e["slug"] in (state.get("routine", {}).get("pain_slugs") or []):
+        return "ha dato dolore all'ultima seduta"
+    for st in state.get("stop_loading", []):
+        if (st["test"] in e["fms"] or st["pattern"] in e["archetypes"]) and LOADED.search(e["slug"] + " " + e["equipment"] + " " + e["how"]):
+            return f"carica un pattern in stop_loading ({st['pattern']})"
+    return None
+
+
+def build_session(slugs: list[str], day: str, title: str | None = None, allow: bool = False,
+                  state: dict | None = None) -> dict:
+    state = state or empty_state()
+    by = {e["slug"]: e for e in catalog()["exercises"]}
+    errs = []
+    for s in slugs:
+        e = by.get(s)
+        if e is None:
+            errs.append(f"{s}: non è nel catalogo")
+        elif not e["described"]:
+            errs.append(f"{s}: voce non descritta, non si propone")
+        elif not eligible(e, allow):
+            errs.append(f"{s}: " + ("asthma_caution" if e["asthma_caution"] else "partner") + " (--allow per forzare)")
+        elif not allow and (why := blocked(e, state)):
+            errs.append(f"{s}: {why} (--allow per forzare)")
+    if errs or not slugs:
+        raise SystemExit("Voci rifiutate:\n  " + "\n  ".join(errs or ["nessuna voce"]))
+    exs, gear = [], []
+    for s in slugs:
+        e = by[s]
+        note = e["how"] + (f" Attenzione: {e['cautions']}." if e.get("cautions") else "")
+        sides = [" — left", " — right"] if is_per_side(e) else [""]
+        for sfx in sides:
+            x = {"name": e["name"] + sfx, "time_s": SESSION_S, "note": note}
+            if has_fig(s):
+                x["img"] = s
+            exs.append(x)
+        if not e["equipment"].lower().startswith(("nessuno", "none")) and e["equipment"] not in gear:
+            gear.append(e["equipment"])
+    minutes = round(len(exs) * SESSION_S / 60)
+    if minutes > MAX_SESSION_MIN:
+        print(f"Attenzione: {minutes}′ oltre i {MAX_SESSION_MIN}′ della spec: meno voci.", file=sys.stderr)
+    title = title or f"{len(slugs)} voci, {minutes}′"
+    prefix = _wp().MOBILITY_TITLES[0]
+    if not title.startswith(prefix):
+        title = prefix + title      # il titolo riservato è ciò che distingue la mobilità dall'allenamento
+    block = {"type": "timed", "name": "Mobilità", "section": "Mobilità", "exercises": exs}
+    if gear:
+        block["equipment"] = gear
+    return {"v": 1, "date": day, "title": title, "blocks": [block],
+            "debrief": [{"id": "sciolto", "q": "Ti senti più sciolto?", "options": ["meno", "uguale", "più"]},
+                        {"id": "dolore", "q": "Hai sentito dolore?", "options": ["no", "sì"]}]}
+
+
+# --- risultati ---------------------------------------------------------------------
+
 def parse_score(v: str) -> int:
     v = str(v).strip().lower()
     if v in ("dolore", "0"):
         return 0
     if v in ("1", "2", "3"):
         return int(v)
-    raise ValueError(f"punteggio non valido: {v!r}")
+    raise SystemExit(f"punteggio non valido: {v!r} (dolore, 1, 2 o 3)")
 
 
-def apply_answers(state: dict, day: str, source: str, answers: dict[str, str]) -> list[str]:
-    """Mette le risposte (id → valore) nel test del giorno e fonte (se c'è, le unisce). Torna gli id usati."""
+def _final(sc: dict) -> None:
+    vals = [sc[k] for k in ("L", "R") if k in sc]
+    if vals:
+        sc["final"] = min(vals)
+    if "L" in sc and "R" in sc:
+        sc["asymmetric"] = sc["L"] != sc["R"]
+
+
+def apply_answers(state: dict, day: str, answers: dict[str, str]) -> list[str]:
+    """Mette le risposte FMS (id → valore) nel test del giorno (se c'è, le unisce). Id sconosciuti: errore."""
     c = catalog()
     tests = {t["slug"]: t for t in c["screen"]["tests"]}
     archs = {a["slug"] for a in c["archetypes"]}
-    entry = next((t for t in state["tests"] if t["date"] == day and t["source"] == source), None)
-    if entry is None:
-        entry = {"date": day, "source": source, "scores": {}, "archetypes": {}}
-        state["tests"].append(entry)
-    used = []
+    plan, bad = [], []
     for k, v in answers.items():
+        m = re.fullmatch(r"(.+)-([LR])", k)
         if k.startswith("arch-") and k[5:] in archs:
             val = str(v).strip().lower()
             if val not in ARCH_OPTIONS:
-                raise ValueError(f"{k}: {v!r} non tra {ARCH_OPTIONS}")
-            entry["archetypes"][k[5:]] = val
-            used.append(k)
-            continue
-        m = re.fullmatch(r"(.+)-([LR])", k)
-        if m and m[1] in tests and tests[m[1]]["per_side"]:
-            entry["scores"].setdefault(m[1], {})[m[2]] = parse_score(v)
-            used.append(k)
+                raise SystemExit(f"{k}: {v!r} non tra {ARCH_OPTIONS}")
+            plan.append(("arch", k[5:], None, val))
+        elif m and m[1] in tests and tests[m[1]]["per_side"]:
+            plan.append(("score", m[1], m[2], parse_score(v)))
         elif k in tests and not tests[k]["per_side"]:
-            entry["scores"].setdefault(k, {})["score"] = parse_score(v)
-            used.append(k)
-    for sc in entry["scores"].values():
-        vals = [sc[s] for s in ("L", "R") if s in sc] or [sc.get("score")]
-        sc["final"] = min(v for v in vals if v is not None)
-        if "L" in sc and "R" in sc:
-            sc["asymmetric"] = sc["L"] != sc["R"]
-        sc.pop("score", None)
+            plan.append(("score", k, None, parse_score(v)))
+        else:
+            bad.append(k)
+    if bad:
+        raise SystemExit(f"Id non riconosciuti: {', '.join(bad)}")
+    entry = next((t for t in state["tests"] if t["date"] == day and t["source"] == "fms-self"), None)
+    if entry is None:
+        entry = {"date": day, "source": "fms-self", "scores": {}, "archetypes": {}}
+        state["tests"].append(entry)
+    for kind, slug, side, val in plan:
+        if kind == "arch":
+            entry["archetypes"][slug] = val
+            continue
+        sc = entry["scores"].setdefault(slug, {})
+        if side:
+            sc[side] = val
+            _final(sc)
+        else:
+            sc["final"] = val
     state["tests"].sort(key=lambda t: (t["date"], t["source"]))
-    return used
+    return list(answers)
+
+
+def apply_gowod(state: dict, day: str, values: dict[str, str]) -> None:
+    entry = next((t for t in state["tests"] if t["date"] == day and t["source"] == "gowod"), None)
+    if entry is None:
+        entry = {"date": day, "source": "gowod", "gowod": {}}
+        state["tests"].append(entry)
+    entry["gowod"].update(values)
+    state["tests"].sort(key=lambda t: (t["date"], t["source"]))
 
 
 def derive(state: dict) -> None:
-    """limits, priority, stop_loading, next_retest dall'ultimo risultato di ogni test (il più recente vince)."""
+    """limits, priority, stop_loading, next_retest dai test FMS: ogni lato conta col suo risultato più recente;
+    GOWOD non entra."""
     latest: dict[str, dict] = {}
     arch: dict[str, str] = {}
+    complete: list[str] = []
     for t in state["tests"]:
-        latest.update(t["scores"])
+        if t["source"] != "fms-self":
+            continue
+        for k, sc in t["scores"].items():
+            cur = latest.setdefault(k, {})
+            cur.update({x: sc[x] for x in ("L", "R") if x in sc})
+            if "L" not in sc and "R" not in sc:
+                cur["final"] = sc["final"]
+            _final(cur)
         arch.update(t["archetypes"])
+        per = [sc for k, sc in t["scores"].items() if "L" in sc or "R" in sc]
+        if t["scores"] or t["archetypes"]:
+            if all("L" in sc and "R" in sc for sc in per):
+                complete.append(t["date"])
     pain = [k for k, s in latest.items() if s["final"] == 0] + [f"arch-{k}" for k, v in arch.items() if v == "dolore"]
     one = [k for k, s in latest.items() if s["final"] == 1]
     asym = [k for k, s in latest.items() if s.get("asymmetric") and s["final"] >= 1]
@@ -292,21 +375,21 @@ def derive(state: dict) -> None:
             stop.append({"test": f"arch-{k}", "pattern": k, "rule": "dolore: pattern non allenato, al medico",
                          "why": "dolore"})
     state["stop_loading"] = stop
-    state["next_retest"] = ((date.fromisoformat(max(t["date"] for t in state["tests"]))
-                             + timedelta(days=RETEST_DAYS)).isoformat() if state["tests"] else None)
+    state["next_retest"] = (date.fromisoformat(max(complete)) + timedelta(days=RETEST_DAYS)).isoformat() \
+        if complete else None
 
 
-def save_state(state: dict) -> Path:
-    p = state_path()
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return p
+def pain_note(state: dict) -> str:
+    pain = state["limits"]["pain"]
+    return (f" — DOLORE su {', '.join(pain)}: il tuo medico può confermare, quel pattern non si allena") if pain else ""
 
 
 def ingest(session_path: Path) -> str:
     s = json.loads(session_path.read_text(encoding="utf-8"))
+    if s.get("demo") or session_path.name.endswith(".demo.session.json"):
+        raise SystemExit(f"{session_path.name} è una seduta demo: non si registra")
     title = s.get("title")
-    if not is_mobility_title(title):
+    if not is_mobility_session(s, session_path.parent):
         raise SystemExit(f"{session_path.name}: «{title}» non è una seduta di mobilità")
     answers = (s.get("debrief") or {}).get("answers") or {}
     if not answers:
@@ -314,16 +397,19 @@ def ingest(session_path: Path) -> str:
     day = s.get("workout_date") or str(s["started_at"])[:10]
     state = load_state()
     if str(title).startswith("Test di mobilità"):
-        used = apply_answers(state, day, "fms-self", answers)
-        if not used:
-            raise SystemExit("Nessuna risposta riconosciuta (id del test)")
-        msg = f"Test del {day}: {len(used)} risposte registrate"
+        used = apply_answers(state, day, answers)
+        derive(state)
+        msg = f"Test del {day}: {len(used)} risposte registrate" + pain_note(state)
     else:
-        state["routine"] = {**state.get("routine", {}), "last_debrief": {"date": day, **answers}}
+        rt = state.get("routine", {})
+        rt["last_debrief"] = {"date": day, **answers}
         msg = f"Seduta del {day}: debrief registrato"
         if answers.get("dolore") == "sì":
-            msg += " — DOLORE segnalato: il tuo medico può confermare, niente forzature su quelle voci"
-    derive(state)
+            rt["pain_slugs"] = list(rt.get("slugs") or [])
+            msg += " — DOLORE segnalato: il tuo medico può confermare; quelle voci non si riproporranno"
+        elif answers.get("dolore") == "no":
+            rt["pain_slugs"] = []
+        state["routine"] = rt
     save_state(state)
     return msg
 
@@ -331,8 +417,9 @@ def ingest(session_path: Path) -> str:
 # --- cli --------------------------------------------------------------------------
 
 def cmd_list(a) -> int:
+    state = load_state()
     for e in catalog()["exercises"]:
-        if not eligible(e):
+        if not eligible(e) or blocked(e, state):
             continue
         if a.archetype and a.archetype not in e["archetypes"]:
             continue
@@ -347,23 +434,32 @@ def cmd_list(a) -> int:
     return 0
 
 
+def pairs(items: list[str]) -> dict[str, str]:
+    bad = [x for x in items if "=" not in x]
+    if bad:
+        raise SystemExit(f"Formato id=valore: {', '.join(bad)}")
+    return dict(x.split("=", 1) for x in items)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("test")
     p.add_argument("n", type=int, choices=[1, 2])
-    p.add_argument("--date", default=None)
+    p.add_argument("--date", type=iso_date)
     p = sub.add_parser("session")
     p.add_argument("slugs", nargs="+")
-    p.add_argument("--date", default=None)
+    p.add_argument("--date", type=iso_date)
     p.add_argument("--title")
-    p.add_argument("--allow", action="store_true", help="ammetti voci con asthma_caution o partner")
+    p.add_argument("--allow", action="store_true", help="ammetti voci con asthma_caution, partner o bloccate dallo stato")
     p = sub.add_parser("ingest")
     p.add_argument("session_json")
     p = sub.add_parser("record")
     p.add_argument("pairs", nargs="+", metavar="id=valore")
-    p.add_argument("--source", default="gowod", choices=["gowod", "fms-self"])
-    p.add_argument("--date", default=None)
+    p.add_argument("--date", type=iso_date)
+    p = sub.add_parser("gowod")
+    p.add_argument("pairs", nargs="+", metavar="zona=valore")
+    p.add_argument("--date", type=iso_date)
     p = sub.add_parser("list")
     p.add_argument("--archetype")
     p.add_argument("--fms")
@@ -374,22 +470,25 @@ def main() -> int:
     if a.cmd == "test":
         path = write_player(build_test(a.n, day), f"mobility-test-{a.n}", day)
     elif a.cmd == "session":
-        path = write_player(build_session(a.slugs, day, a.title, a.allow), "mobility", day)
         state = load_state()
+        path = write_player(build_session(a.slugs, day, a.title, a.allow, state), "mobility", day)
         state["routine"] = {**state.get("routine", {}), "date": day, "slugs": a.slugs}
         save_state(state)
     elif a.cmd == "ingest":
         print(ingest(Path(a.session_json)))
         return 0
     elif a.cmd == "record":
-        answers = dict(x.split("=", 1) for x in a.pairs)
         state = load_state()
-        used = apply_answers(state, day, a.source, answers)
-        if not used:
-            raise SystemExit("Nessun id riconosciuto")
+        used = apply_answers(state, day, pairs(a.pairs))
         derive(state)
         save_state(state)
-        print(f"{len(used)} risultati registrati ({a.source}, {day})")
+        print(f"{len(used)} risultati FMS registrati ({day})" + pain_note(state))
+        return 0
+    elif a.cmd == "gowod":
+        state = load_state()
+        apply_gowod(state, day, pairs(a.pairs))
+        save_state(state)
+        print(f"GOWOD del {day} registrato a parte (non entra in priority né stop_loading)")
         return 0
     else:
         return cmd_list(a)

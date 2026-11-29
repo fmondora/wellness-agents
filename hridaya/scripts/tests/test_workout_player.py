@@ -216,6 +216,16 @@ class LatestPlayerTest(unittest.TestCase):
             (only / "2026-11-06.mobility.player.json").write_text("{}")
             self.assertIsNone(wp.latest_player(only, "2026-11-06"))
 
+    def test_titolo_di_mobilita_dal_player_del_giorno(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "2026-11-06.mobility.player.json").write_text(json.dumps({"title": "Anche e caviglie"}))
+            f = lambda t, day="2026-11-06": wp.is_mobility_session({"title": t, "workout_date": day}, Path(d))  # noqa: E731
+            self.assertTrue(f("Anche e caviglie"))                       # titolo del player, senza prefisso
+            self.assertTrue(f("Test di mobilità 1/2 — a terra"))         # ripiego: prefisso riservato
+            self.assertFalse(f("Anche e caviglie", "2026-11-07"))
+            self.assertFalse(f("Mobilità e Z2 — domenica"))
+            self.assertFalse(f("Z2 a naso + mobilità"))
+
     def test_menu_comandi(self):
         calls = []
         wp.set_bot_commands("T", call=lambda *a, **k: calls.append((a, k)))

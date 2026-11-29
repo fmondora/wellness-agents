@@ -183,3 +183,71 @@ obbligatorio). Delta richiesti dalla spec:
 ```
 
 Legenda: `[x]` risolto dalla spec · `[~]` definito qui, da implementare.
+
+---
+
+## Mobilità (skill `coach-longevita:mobilita`, decisa il 29/11/2026)
+
+**Perché.** Nel piano del Coach non c'era mobilità; la persona ha GOWOD premium e fa CrossFit 3×/sett. Scelte sue:
+logica dentro il Coach (non un agente nuovo), un test della sua mobilità, una seduta «come la scheda del training»
+con gli esercizi dentro, la stessa interfaccia (il player), figure che si muovono (due frame), non video.
+
+**Confini.** Il Coach resta proprietario del movimento: la skill `mobilita` è sua, la chiama lui (e Hṛdaya quando
+arriva una seduta di mobilità). Niente player nuovo e **nessuna modifica a `apps/workout-player/`** (né
+`engine.js` né `index.html`): tutto passa dal formato `player.json` esistente. Guardrail clinici invariati: un
+test con dolore → «il tuo medico può confermare», quel pattern non si allena.
+
+**Fonte.** `knowledge/mobility-catalog.json` (screen FMS, archetipi, metodo, 217 esercizi). Le voci con
+`described: false` non si propongono; `asthma_caution` e `partner` filtrano.
+
+**Test (due sedute del player, perché il debrief mostra al massimo 8 domande).**
+- *Parte 1 «a terra»*: ASLR, Shoulder Mobility (+ clearing), Rotary Stability (+ clearing), Trunk Stability Push-up
+  (+ clearing). Domande: `aslr-L`, `aslr-R`, `shoulder-mobility-L`, `shoulder-mobility-R`, `rotary-stability-L`,
+  `rotary-stability-R`, `trunk-stability-pushup` → 7.
+- *Parte 2 «in piedi»*: Deep Squat, Hurdle Step, Inline Lunge, test degli archetipi overhead e front-rack. Domande:
+  `deep-squat`, `hurdle-step-L`, `hurdle-step-R`, `inline-lunge-L`, `inline-lunge-R`, `arch-overhead`,
+  `arch-front-rack` → 7.
+- Opzioni FMS: `dolore`, `1`, `2`, `3` (il clearing con dolore si segna `dolore` sul suo test). Archetipi: `ok`,
+  `limitato`, `dolore`. Ogni parte è **un solo blocco `timed`** (il validatore vuole `time_s`/`duration_s` su un timed con un solo esercizio) con un esercizio per test senza `time_s` («Fatto»), `section: "Test"`,
+  `note` in italiano (come si fa, cosa guardare: dal catalogo), `img` = slug della figura del test.
+- Il risultato GOWOD, se la persona manda lo screenshot, entra nello stato come fonte `gowod` a parte (zone e valori
+  come li dà l'app): **mai convertito in punteggi FMS**, non entra in `limits`/`priority`/`stop_loading` e non
+  sostituisce né cancella l'FMS. Ogni lato conta col suo risultato più recente; `next_retest` parte dall'ultimo test completo.
+
+**Stato.** `data/coach-longevita/mobility.json`: `tests[]` (data, fonte `fms-self` | `gowod`, punteggi per test e
+lato, punteggio finale = lato peggiore, archetipi), `limits` (test a 1, asimmetrie, dolori), `priority` (l'ordine del
+catalogo applicato ai risultati), `stop_loading` (le regole del catalogo applicate: le legge il `daily_plan` del
+Coach), `routine` (le voci scelte), `next_retest` (+28 giorni).
+Lo schema sta nel SKILL.md, una sola volta.
+
+**Seduta di mobilità.** 10–15 minuti, 3–4 voci del catalogo scelte dai `limits` (o dagli archetipi del CrossFit
+della settimana se non c'è ancora un test), tipo per momento (`banded-joint`/`active-end-range` prima
+dell'allenamento; `soft-tissue-smash`/`contract-relax` dopo, la sera, nei giorni fermi; dopo la sauna solo lento,
+niente fine range forzato, alzarsi piano). Un blocco `timed`, un esercizio per lato con `time_s: 120`,
+`section: "Mobilità"`, `img` se la figura c'è. Debrief: `sciolto` (`meno`, `uguale`, `più`), `dolore` (`no`, `sì`).
+Consegna come il training: scheda con figure + bottone del player (resta «Avvia allenamento»).
+
+**File e convivenza col training.**
+- `daily/YYYY-MM-DD.mobility.player.json` e `daily/YYYY-MM-DD.mobility-test-1.player.json` / `-2`: il glob
+  `????-??-??.player.json` di `/allenamento` non li vede, quindi riapre sempre l'allenamento (un test lo fissa).
+- Titoli: «Mobilità — …» (prefisso riservato: il comando lo aggiunge a ogni `--title`) e «Test di mobilità 1/2 — a terra», «2/2 — in piedi». Il bot salva la seduta come le altre
+  (`YYYY-MM-DD[-n].session.json`); il Coach la riconosce così: una seduta è di mobilità se il suo titolo coincide col `title` di un
+  `<data>.mobility*.player.json` dello stesso giorno (il prefisso riservato è solo il ripiego). Fonte unica
+  `hridaya/scripts/workout_player.py` (`MOBILITY_TITLES`, `is_mobility_session`). `workout_fitbit.py` senza `--file` non deve
+  mai scegliere una seduta di mobilità come seduta del giorno, e `hr_recovery`/`session_log` non la contano come
+  allenamento (test).
+- Hṛdaya: il bot marca l'evento `workout_session` con `mobility: true`; servizio, P10 e skill telegram lo mandano alla skill
+  `mobilita` (debrief), non al debrief del training; il diario la conta come «mobilità», non come allenamento. Il debrief
+  del training legge il file indicato dall'evento, non assume `<data>.session.json` (la prima del giorno può essere la mobilità).
+- Consegna: i file della scheda di mobilità sono suoi (`<data>.mobility.md`, `.mobility.telegram.json`, `mobility-test-<n>`):
+  non toccano la scheda del training dello stesso giorno. `scheda_img.py` accetta gli slug della mobilità.
+- `list` e `session` escludono le voci con carico sui pattern in `stop_loading` o in dolore e quelle che hanno dato
+  dolore all'ultima seduta (`--allow` per forzare).
+
+**Figure.** Due frame (`frame-1` partenza, `frame-2` fine) con `scripts/esercizio_img.py`, che legge anche le voci di
+`mobility-catalog.json` con `frames`. Si scrivono `frames` per i test (FMS e archetipi, slug `fms-<test>`,
+`arch-<archetipo>`) e per le voci che finiscono in una seduta; non per tutto il catalogo. La generazione si lancia a
+parte (chiave Google).
+
+**Settimana.** Il Coach mette la mobilità nel `week_plan`: giorni senza CrossFit e sera; con la sauna, dopo il rito.
+Ritest ogni 28 giorni.

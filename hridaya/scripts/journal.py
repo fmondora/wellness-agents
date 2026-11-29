@@ -92,8 +92,21 @@ def _movement(day: str, log: dict) -> list[str]:
     cal = _d(fit.get("calories"))
     if _num(cal.get("total")):
         out.append(f"{int(cal['total']):,} kcal bruciate".replace(",", "."))
-    if (root / "coach-longevita" / "daily" / f"{day}.session.json").exists():
+    daily = root / "coach-longevita" / "daily"
+    kinds = set()
+    for f in daily.glob(f"{day}*.session.json"):
+        if f.name.endswith(".demo.session.json"):
+            continue
+        try:
+            import workout_player as wp
+            kinds.add("mobilità" if wp.is_mobility_session(json.loads(f.read_text(encoding="utf-8")), daily)
+                      else "seduta")
+        except Exception:  # noqa: BLE001
+            kinds.add("seduta")
+    if "seduta" in kinds:
         out.append("seduta registrata col player")
+    if "mobilità" in kinds:
+        out.append("mobilità registrata col player")
     rows = [" · ".join(out)] if out else []
     sauna = _d(_d(log.get("movement")).get("sauna"))
     if sauna.get("done") and sauna.get("rounds"):

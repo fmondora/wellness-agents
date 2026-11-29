@@ -35,10 +35,11 @@ ENTRY_EVENTS = {"start", "step"}
 
 # --- quale seduta del giorno ----------------------------------------------------
 
-def is_mobility(session: dict) -> bool:
-    """Seduta di mobilità (dal titolo; costante condivisa con mobility.py): non è la seduta di allenamento."""
-    from mobility import is_mobility_title
-    return is_mobility_title(session.get("title"))
+def is_mobility(session: dict, daily: Path | None = None) -> bool:
+    """Seduta di mobilità (titolo uguale a quello di un player di mobilità del giorno, o prefisso riservato:
+    fonte unica in hridaya workout_player): non è la seduta di allenamento."""
+    from mobility import is_mobility_session
+    return is_mobility_session(session, daily or DAILY)
 
 
 def pick_session(date: str, daily: Path | None = None) -> Path | None:
@@ -53,7 +54,7 @@ def pick_session(date: str, daily: Path | None = None) -> Path | None:
             s = json.loads(f.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if not is_mobility(s):
+        if not is_mobility(s, daily):
             cands.append((bool(s.get("demo")), f))
     cands.sort(key=lambda x: x[0])      # sort stabile: le non demo prima, poi l'ordine di salvataggio
     return cands[0][1] if cands else None
@@ -257,7 +258,7 @@ def _fmt(r: dict) -> str:
 
 def summary(res: dict) -> str:
     s = res["session"]
-    lines = [f"Seduta {s['start'][:10]} · {round(s['duration_s'] / 60)}′ · {_fmt(s)}",
+    lines = [f"File: {res.get('session_file')}", f"Seduta {s['start'][:10]} · {round(s['duration_s'] / 60)}′ · {_fmt(s)}",
              f"FC: {res['source']['hr']} · passi: {res['source']['steps']}", "", "Blocchi:"]
     for b in res["blocks"]:
         lines.append(f"  {b['block_name']}: saltato" if b.get("skipped") else f"  {b['block_name']}: {_fmt(b)}")
@@ -306,7 +307,7 @@ def main() -> int:
     res = aggregate(session, hr or hr_min, res_s, steps)
     res = {"date": a0.strftime("%Y-%m-%d"), "session_file": path.name,
            "source": {"hr": src, "steps": "rollup 60s (ripartiti per sovrapposizione)"}, **res}
-    mobility = is_mobility(session)     # nessun WOD, e il player.json del giorno è quello dell'allenamento
+    mobility = is_mobility(session, path.parent)     # nessun WOD, e il player.json del giorno è quello dell'allenamento
     wpath = DAILY / f"{session.get('workout_date') or a.date}.player.json"
     workout = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() and not mobility else None
     rec = None if mobility else hr_recovery(session, hr or hr_min, res_s, wod_block(session, workout))

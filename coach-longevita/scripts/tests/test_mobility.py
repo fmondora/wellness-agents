@@ -120,13 +120,131 @@ def test_seconda_parte_si_unisce_alla_prima(repo):
     assert {s["pattern"] for s in st["stop_loading"]} >= {"squat", "single-leg", "front-rack"}
 
 
-def test_record_gowod_e_ritest_piu_recente_vince(repo):
+def test_record_ritest_piu_recente_vince(repo):
     run("ingest", _session(repo, "Test di mobilità 1/2 — a terra", {"aslr-L": "1", "aslr-R": "1"}, day="2026-10-01"))
-    run("record", "aslr-L=3", "aslr-R=3", "--source", "gowod", "--date", "2026-11-30")
+    run("record", "aslr-L=3", "aslr-R=3", "--date", "2026-11-30")
     st = json.loads((repo / "data/coach-longevita/mobility.json").read_text())
-    assert [t["source"] for t in st["tests"]] == ["fms-self", "gowod"]
     assert st["limits"]["score_1"] == [] and st["priority"] == [] and st["stop_loading"] == []
     assert st["next_retest"] == "2026-12-28"
+
+
+# --- correzioni della revisione --------------------------------------------------
+
+PART1 = {"aslr-L": "3", "aslr-R": "2", "shoulder-mobility-L": "3", "shoulder-mobility-R": "3",
+         "rotary-stability-L": "2", "rotary-stability-R": "2", "trunk-stability-pushup": "2"}
+PART2 = {"deep-squat": "2", "hurdle-step-L": "3", "hurdle-step-R": "3", "inline-lunge-L": "3", "inline-lunge-R": "3",
+         "arch-overhead": "ok", "arch-front-rack": "ok"}
+
+
+def _st(repo):
+    return json.loads((repo / "data/coach-longevita/mobility.json").read_text())
+
+
+def test_B1_parte_1_completa_poi_parte_2_stesso_giorno(repo):
+    run("ingest", _session(repo, "Test di mobilità 1/2 — a terra", PART1))
+    run("ingest", _session(repo, "Test di mobilità 2/2 — in piedi", PART2, n=2))
+    run("ingest", _session(repo, "Test di mobilità 1/2 — a terra", PART1, n=3))      # reinvio
+    st = _st(repo)
+    assert len(st["tests"]) == 1 and len(st["tests"][0]["scores"]) == 7
+    assert st["tests"][0]["scores"]["trunk-stability-pushup"] == {"final": 2}
+    assert st["next_retest"] == "2026-12-28"
+
+
+def test_I1_un_solo_lato_non_cancella_l_altro(repo):
+    run("ingest", _session(repo, "Test di mobilità 1/2 — a terra", {"aslr-L": "3", "aslr-R": "1"}, day="2026-10-01"))
+    run("record", "aslr-L=3", "--date", "2026-11-30")
+    st = _st(repo)
+    assert st["limits"]["score_1"] == ["aslr"] and [s["test"] for s in st["stop_loading"]] == ["aslr"]
+    assert st["next_retest"] == "2026-10-29"              # il record parziale non sposta il ritest
+
+
+def test_I4_titolo_libero_e_riconoscimento(repo):
+    run("session", "banded-overhead-distraction", "--title", "Anche e caviglie", "--date", "2026-11-30")
+    w = json.loads((repo / "data/coach-longevita/daily/2026-11-30.mobility.player.json").read_text())
+    assert w["title"] == "Mobilità — Anche e caviglie"
+    d = repo / "data/coach-longevita/daily"
+    s = {"title": "Mobilità — Anche e caviglie", "workout_date": "2026-11-30", "started_at": "2026-11-30T07:00:00+01:00"}
+    assert mobility.is_mobility_session(s, d)
+    # titolo uguale al player di mobilità del giorno, anche se senza prefisso (player scritto a mano)
+    (d / "2026-12-01.mobility.player.json").write_text(json.dumps({"title": "Anche e caviglie", "blocks": []}))
+    assert mobility.is_mobility_session({"title": "Anche e caviglie", "workout_date": "2026-12-01"}, d)
+    # un allenamento che nomina la mobilità NON è mobilità
+    assert not mobility.is_mobility_session({"title": "Mobilità e Z2 — domenica", "workout_date": "2026-11-29"}, d)
+    assert not mobility.is_mobility_session({"title": "Z2 a naso + mobilità", "workout_date": "2026-11-28"}, d)
+
+
+def test_I5_lati_dalla_how_e_ginocchio():
+    cat = {e["slug"]: e for e in mobility.catalog()["exercises"]}
+    assert mobility.is_per_side(cat["side-plank"])
+    assert mobility.is_per_side(cat["suprapatellar-smash-and-floss"])
+    assert not mobility.is_per_side(cat["double-leg-plantarflexion"])
+
+
+def test_I6_voci_con_carico_bloccate_da_stop_e_dolore(repo):
+    run("ingest", _session(repo, "Test di mobilità 1/2 — a terra", {"aslr-L": "1", "aslr-R": "1",
+                                                                     "trunk-stability-pushup": "dolore"}))
+    for s in ("deadlift-as-resisted-reinforcement", "deadlift-learning-experience", "side-plank"):
+        with pytest.raises(SystemExit):
+            run("session", s, "--date", "2026-11-30")
+    assert run("session", "deadlift-as-resisted-reinforcement", "--allow", "--date", "2026-11-30") == 0
+    import io
+    from contextlib import redirect_stdout
+    out = io.StringIO()
+    with redirect_stdout(out):
+        run("list", "--fms", "aslr")
+    assert "deadlift" not in out.getvalue()
+
+
+def test_I7_gowod_a_parte_non_tocca_l_fms(repo):
+    run("ingest", _session(repo, "Test di mobilità 1/2 — a terra", {"aslr-L": "1", "aslr-R": "3"}, day="2026-11-30"))
+    before = _st(repo)
+    run("gowod", "spalle=buono", "anche=limitato", "--date", "2026-11-30")
+    st = _st(repo)
+    assert {t["source"] for t in st["tests"]} == {"fms-self", "gowod"}
+    assert next(t for t in st["tests"] if t["source"] == "gowod")["gowod"] == {"spalle": "buono", "anche": "limitato"}
+    assert (st["limits"], st["priority"], st["stop_loading"]) == (before["limits"], before["priority"], before["stop_loading"])
+
+
+def test_I8_scheda_img_accetta_gli_slug_della_mobilita():
+    import scheda_img
+    cat = json.loads(scheda_img.CATALOG.read_text())
+    ok = scheda_img.known_slugs(cat)
+    assert {"banded-overhead-distraction", "fms-aslr", "arch-overhead"} <= ok
+
+
+def test_M1_M2_input_malformati(repo):
+    for argv in (("record", "aslr-l=1"), ("record", "aslrL"), ("record", "aslr-L=4"), ("gowod", "x")):
+        with pytest.raises(SystemExit):
+            run(*argv)
+    with pytest.raises(SystemExit):
+        run("test", "1", "--date", "30/11")
+    assert not (repo / "data/coach-longevita/mobility.json").exists()
+
+
+def test_M3_demo_rifiutata(repo):
+    f = repo / "x.demo.session.json"
+    f.write_text(json.dumps({"title": "Test di mobilità 1/2 — a terra", "demo": True, "started_at": "2026-11-30T07:00",
+                             "debrief": {"answers": {"aslr-L": "1"}}}))
+    with pytest.raises(SystemExit):
+        run("ingest", str(f))
+
+
+def test_M4_dolore_dopo_seduta_esclude_le_voci(repo):
+    run("session", "banded-overhead-distraction", "--date", "2026-11-30")
+    run("ingest", _session(repo, "Mobilità — x", {"sciolto": "uguale", "dolore": "sì"}))
+    assert _st(repo)["routine"]["pain_slugs"] == ["banded-overhead-distraction"]
+    with pytest.raises(SystemExit):
+        run("session", "banded-overhead-distraction", "--date", "2026-12-01")
+    run("ingest", _session(repo, "Mobilità — x", {"sciolto": "più", "dolore": "no"}, n=2))
+    assert run("session", "banded-overhead-distraction", "--date", "2026-12-01") == 0
+    out = mobility.ingest(__import__("pathlib").Path(_session(repo, "Test di mobilità 1/2 — a terra",
+                                                              {"aslr-L": "dolore"}, n=3)))
+    assert "medico" in out
+
+
+def test_M7_attrezzi_opzionali_non_in_equipment():
+    w = mobility.build_session(["classic-spinal-twist"], "2026-11-30")
+    assert all("nessuno" not in g for g in w["blocks"][0].get("equipment", []))
 
 
 def test_ingest_seduta_e_rifiuti(repo):
@@ -139,9 +257,10 @@ def test_ingest_seduta_e_rifiuti(repo):
         run("ingest", _session(repo, "Giorno C — Deadlift", {"rir": "2"}))
 
 
-def test_titoli_riconosciuti():
-    assert mobility.is_mobility_title("Mobilità — 3 voci") and mobility.is_mobility_title("Test di mobilità 2/2 — in piedi")
-    assert not mobility.is_mobility_title("Giorno A — Mobilità e forza") and not mobility.is_mobility_title(None)
+def test_titoli_riconosciuti(tmp_path):
+    f = mobility.is_mobility_session
+    assert f({"title": "Mobilità — 3 voci"}, tmp_path) and f({"title": "Test di mobilità 2/2 — in piedi"}, tmp_path)
+    assert not f({"title": "Giorno A — Mobilità e forza"}, tmp_path) and not f({"title": None}, tmp_path)
 
 
 def test_esercizio_img_vede_i_frames_di_mobilita():

@@ -596,7 +596,7 @@ con Read / Glob / Edit / Write:
 | contesto clinico | Read `kb/condizioni.md`, `kb/terapie.md`, `kb/esami.md`, `memory/agents/health.md` (fallback legacy: `domains/health/memory.md`), `data/profile.json` (medications) — mai interpretare, solo recepire come vincoli |
 | sonno in dettaglio | Read `data/fitbit/YYYY-MM-DD.json` (fasi, punteggio, orari) + baseline sonno in `data/insights/trends.json` + log recenti |
 | piano del sonno | Read `data/dream-agent/plans/YYYY-Www.json` corrente (legacy `data/coach/plans/`) — àncore serali da rispettare, non modificare |
-| seduta del player | Read `data/coach-longevita/daily/YYYY-MM-DD.session.json` + `python3.12 ${CLAUDE_PLUGIN_ROOT}/scripts/workout_fitbit.py YYYY-MM-DD` (FC e passi per blocco) |
+| seduta del player | Read il file indicato dall'evento di Hṛdaya (`data/coach-longevita/daily/YYYY-MM-DD[-n].session.json`; la prima del giorno può essere la mobilità) + `python3.12 ${CLAUDE_PLUGIN_ROOT}/scripts/workout_fitbit.py YYYY-MM-DD` (FC e passi per blocco) |
 
 Mobilità (test FMS in due parti, sedute brevi nel player, `data/coach-longevita/mobility.json`): sono tue, skill `mobilita`;
 il `daily_plan` rispetta `mobility.json.stop_loading`.

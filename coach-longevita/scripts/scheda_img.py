@@ -45,7 +45,18 @@ def recolor(svg: str) -> str:
 def known_slugs(catalog: dict) -> set[str]:
     bundled = {f.name.split("-frame-")[0].removesuffix(f.suffix) for f in BUNDLE.glob("*.*")
                if f.suffix in (".svg", ".webp")}
-    return {e["slug"] for e in catalog["exercises"]} | bundled
+    return {e["slug"] for e in catalog["exercises"]} | bundled | mobility_slugs()
+
+
+def mobility_slugs() -> set[str]:
+    """Slug del catalogo di mobilità: esercizi, test (`fms-<test>`) e archetipi (`arch-<slug>`). Le figure si
+    generano con esercizio_img.py: finché non ci sono, l'esercizio resta in scheda senza figura."""
+    f = CATALOG.parent / "mobility-catalog.json"
+    if not f.exists():
+        return set()
+    m = json.loads(f.read_text(encoding="utf-8"))
+    return ({e["slug"] for e in m.get("exercises", [])} | {"fms-" + t["slug"] for t in m["screen"]["tests"]}
+            | {"arch-" + a["slug"] for a in m.get("archetypes", [])})
 
 
 def fetch(url: str) -> str:
@@ -135,7 +146,7 @@ def main() -> int:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     url_tpl = catalog["_svg_url"]
     allowed = known_slugs(catalog)
-    generated = {e["slug"] for e in catalog["exercises"] if e.get("frames")}
+    generated = {e["slug"] for e in catalog["exercises"] if e.get("frames")} | mobility_slugs()
     base = dest.parent
 
     missing = 0

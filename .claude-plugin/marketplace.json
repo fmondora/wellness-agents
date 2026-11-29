@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Wellness Council — agenti medici osservazionali, coaching e tradizioni, installabili singolarmente. Ogni persona compone il proprio consiglio (config/council.json nel proprio repo dati).",
-    "version": "0.27.0"
+    "version": "0.28.0"
   },
   "plugins": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "coach-longevita",
       "source": "./coach-longevita",
-      "description": "Coach Longevità — training per benessere e longevità operativa (Bergeron/Orr): daily plan, week plan, debrief (anche dalle sedute del workout player, con FC e passi), lift book, skill ginnici uno alla volta, recovery termico. Non medico, non nutrizionista.",
+      "description": "Coach Longevità — training per benessere e longevità operativa (Bergeron/Orr): daily plan, week plan, debrief (anche dalle sedute del workout player, con FC e passi), mobilità (test FMS e sedute brevi nel player), lift book, skill ginnici uno alla volta, recovery termico. Non medico, non nutrizionista.",
       "category": "coaching"
     },
     {

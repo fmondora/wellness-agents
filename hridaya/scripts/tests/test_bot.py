@@ -524,3 +524,22 @@ def test_foto_oltre_un_giorno_cancellate(data):
     assert not (base / "2026-11-25").exists()
     assert sorted(p.name for p in (base / "2026-11-26").iterdir()) == ["3.jpg", "4.jpg"]
     assert tb.purge_photos(now=now) == []
+
+
+def test_seduta_di_mobilita_va_alla_skill_mobilita(data, fake_call, monkeypatch):
+    monkeypatch.setattr(wp, "DAILY", data / "data" / "coach-longevita" / "daily")
+    o = json.loads((FIX / "2026-11-06.webappdata.txt").read_text())
+    o["n"] = "Test di mobilità 1/2 — a terra"
+    assert make(fake_call).process_update(upd(web=json.dumps(o)), {42}) == "seduta"
+    ev = [r for r in tq.list_pending() if r.get("event") == "workout_session"]
+    assert ev[0]["data"]["mobility"] is True and "coach-longevita:mobilita" in ev[0]["text"]
+
+
+def test_diario_distingue_mobilita_da_allenamento(data, monkeypatch):
+    import journal
+    d = data / "data" / "coach-longevita" / "daily"
+    d.mkdir(parents=True)
+    (d / "2026-11-06.session.json").write_text(json.dumps({"title": "Mobilità — 3 voci", "workout_date": "2026-11-06"}))
+    assert journal._movement("2026-11-06", {}) == ["mobilità registrata col player"]
+    (d / "2026-11-06-2.session.json").write_text(json.dumps({"title": "Forza", "workout_date": "2026-11-06"}))
+    assert journal._movement("2026-11-06", {}) == ["seduta registrata col player · mobilità registrata col player"]

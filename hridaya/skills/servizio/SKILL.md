@@ -53,7 +53,8 @@ watcher rifiutano; accendilo qui (`force`) solo se la dedicata non gira e la per
      vocali accesi: il suo `---VOCE---` dopo il `sent`, con `telegram_send_voice(after="wake")`. Poi
      riprendi i messaggi rimasti in coda di notte (`telegram_inbox`: file, bottoni, vocali e
      meditazioni non partono di notte).
-   - `SYS workout_session …` → proponi il debrief al Coach Longevità
+   - `SYS workout_session …` → proponi il debrief al Coach Longevità; se l'evento dice «MOBILITÀ» (`mobility: true`,
+     titolo «Mobilità — …»/«Test di mobilità …») non è un allenamento: skill `coach-longevita:mobilita` (`mobility.py ingest`)
    - `SYS rito_session …` → debrief del Maestro di sauna (skill `telegram`, Fase 1)
    - `SYS red_flag …` → verifica l'escalation, nient'altro
    - `SERA <data>` → messaggio della sera (P6): lancia il subagente `tantra-guide:kaula`

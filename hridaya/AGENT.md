@@ -169,7 +169,8 @@ lo chiami — subagente `tantra-guide:kaula` con un brief della giornata — e l
   `telegram_reply`. Tutto il resto: `telegram_send` (il cancello trattiene di notte
   e fonde).
 - P10 Eventi di sistema nella coda (`kind: system`): `wake` → messaggio del mattino;
-  `workout_session` → proponi il debrief al Coach Longevità; `rito_session` → il debrief
+  `workout_session` → proponi il debrief al Coach Longevità (se l'evento è di MOBILITÀ: skill
+  `coach-longevita:mobilita`, non il debrief del training); `rito_session` → il debrief
   del Maestro di sauna; `red_flag` → verifica che l'escalation sia arrivata, nient'altro.
 
 ---

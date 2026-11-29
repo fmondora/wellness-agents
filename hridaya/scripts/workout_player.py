@@ -275,6 +275,24 @@ def handle_web_app_data(token: str, chat_id: int, data: str, daily: Path = DAILY
     return path
 
 
+# Titoli riservati alle sedute di mobilità del Coach (fonte unica: la leggono mobility.py, workout_fitbit, il bot, il diario).
+MOBILITY_TITLES = ("Mobilità — ", "Test di mobilità ")
+
+
+def is_mobility_session(session: dict, daily: Path = DAILY) -> bool:
+    """Una seduta salvata è di mobilità se il suo titolo coincide con quello di un `<giorno>.mobility*.player.json`
+    dello stesso giorno; il prefisso riservato è solo il ripiego (player.json non più sul disco)."""
+    title = str(session.get("title") or "").strip()
+    day = str(session.get("workout_date") or session.get("started_at") or "")[:10]
+    for f in daily.glob(f"{day}.mobility*.player.json"):
+        try:
+            if json.loads(f.read_text(encoding="utf-8")).get("title") == title:
+                return True
+        except (OSError, json.JSONDecodeError):
+            continue
+    return title.startswith(MOBILITY_TITLES)
+
+
 def latest_player(daily: Path = DAILY, today: str | None = None) -> Path | None:
     """L'ultimo YYYY-MM-DD.player.json con data <= oggi; i demo solo se non c'è altro."""
     today = today or datetime.now(TZ).strftime("%Y-%m-%d")

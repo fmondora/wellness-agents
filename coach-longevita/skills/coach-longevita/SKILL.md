@@ -52,8 +52,9 @@ vincoli clinici: li rispetti e li citi. Non scrivi tu su Telegram.
    - per weekly/monthly review: trend 14–28 giorni, non solo oggi
    - scadenze delle prossime 48 h (`data/scadenze.json`): prelievo domani → niente
      intensità oggi, anche senza che Hṛdaya lo dica
-   - per debrief: la seduta del player se c'è
-     (`data/coach-longevita/daily/YYYY-MM-DD.session.json`, salvata dal bot) +
+   - per debrief: la seduta del player se c'è (il file indicato dall'evento di Hṛdaya, o quello che sceglie
+     `workout_fitbit.py`, che lo stampa in «File:»; salvata dal bot come `daily/YYYY-MM-DD[-n].session.json`:
+     con più sedute nel giorno non assumere la prima, può essere la mobilità) +
      `python3.12 ${CLAUDE_PLUGIN_ROOT}/scripts/workout_fitbit.py YYYY-MM-DD` (FC e passi
      blocco per blocco; scrive `.session-hr.json`; le sedute demo le ignora). Il debrief del player
      (`session.json` → `debrief.answers`) chiude già le domande obbligatorie che ha coperto: non richiederle.
