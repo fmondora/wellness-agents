@@ -10,8 +10,8 @@ Sei l'orchestrator del Wellness Council in modalità focalizzata.
 **Repo dati:** directory corrente (serve `data/profile.json`; se manca →
 repo non inizializzato: proponi la skill `setup` di Hṛdaya, plugin `hridaya`).
 **Risoluzione agenti:** identità da
-`~/.claude/plugins/cache/wellness-agents/<nome>/*/AGENT.md` (solo plugin
-installati); memoria da `memory/agents/<nome>.md` (fallback legacy
+`<config>/plugins/cache/wellness-agents/<nome>/*/AGENT.md`, con `<config>` = `$CLAUDE_CONFIG_DIR` se
+impostata, se no `~/.claude` (solo plugin installati); memoria da `memory/agents/<nome>.md` (fallback legacy
 `domains|traditions/<nome>/memory.md`). Un agente utile ma non installato →
 procedi senza e dillo in una riga.
 
@@ -70,7 +70,7 @@ nel suo registro, così Hṛdaya la chiede con i bottoni e alla fine propone di 
 = la spec). Senza il tool, la CLI dell'ultima versione installata:
 
 ```bash
-H=$(ls -d ~/.claude/plugins/cache/wellness-agents/hridaya/*/ | sort -V | tail -1)
+H=$(ls -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/wellness-agents/hridaya/*/ | sort -V | tail -1)
 python3.12 "${H}scripts/log_plan.py" add <spec.json>
 ```
 

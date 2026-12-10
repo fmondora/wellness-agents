@@ -89,7 +89,8 @@ claude plugin update <plugin>@wellness-agents
 
 Sviluppo dal checkout locale (com'è durante la migrazione a Hṛdaya):
 `claude plugin marketplace add ~/wip/personal/wellness-agents` sostituisce la sorgente GitHub senza
-disinstallare nulla. Gli shim del repo dati leggono la **cache** (`~/.claude/plugins/cache/wellness-agents/`):
+disinstallare nulla. Gli shim del repo dati leggono la **cache** (`~/.claude/plugins/cache/wellness-agents/`, o sotto
+`$CLAUDE_CONFIG_DIR` se Claude Code usa un'altra configurazione):
 dopo una modifica a uno script si alza la versione in `plugin.json` e si lancia `claude plugin update`,
 altrimenti la cache resta quella vecchia.
 Per hridaya, ogni versione nuova ha la sua sezione in `hridaya/NOVITA.md`, scritta per la persona

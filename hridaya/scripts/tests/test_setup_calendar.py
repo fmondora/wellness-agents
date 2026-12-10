@@ -102,10 +102,19 @@ def test_codice_monouso():
     assert len(a) == 6 and a != b
 
 
-def test_plist_del_bot(data):
+def test_plist_del_bot(data, monkeypatch):
+    monkeypatch.delenv("CLAUDE_CONFIG_DIR", raising=False)
     pl = plistlib.loads(ts.launchd_plist("com.x.bot", data / "scripts/telegram_bot.py", "/py", data))
     assert pl["KeepAlive"] and pl["EnvironmentVariables"]["WELLNESS_DATA"] == str(data)
     assert pl["ProgramArguments"] == ["/py", str(data / "scripts/telegram_bot.py")]
+    assert "CLAUDE_CONFIG_DIR" not in pl["EnvironmentVariables"]
+
+
+def test_plist_del_bot_porta_la_config_di_claude(data, monkeypatch):
+    """Secondo account Claude (CLAUDE_CONFIG_DIR): il job lo eredita, lo shim cerca il plugin nella sua cache."""
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", "/Users/x/.claude-altro")
+    pl = plistlib.loads(ts.launchd_plist("com.x.bot", data / "scripts/telegram_bot.py", "/py", data))
+    assert pl["EnvironmentVariables"]["CLAUDE_CONFIG_DIR"] == "/Users/x/.claude-altro"
 
 
 def test_calendario_review(data):

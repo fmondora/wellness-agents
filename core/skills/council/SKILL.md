@@ -30,8 +30,8 @@ dove si trova il repo dati.
 - Se il file manca: usa come members tutti i plugin-tradizione installati e dillo.
 
 **Risoluzione identità e memoria di ogni agente `<nome>`:**
-- Identità: `~/.claude/plugins/cache/wellness-agents/<nome>/*/AGENT.md`
-  (glob sulla versione). Se il plugin non è installato: nota esplicita
+- Identità: `<config>/plugins/cache/wellness-agents/<nome>/*/AGENT.md`
+  (glob sulla versione; `<config>` = `$CLAUDE_CONFIG_DIR` se impostata, se no `~/.claude`). Se il plugin non è installato: nota esplicita
   nell'output, procedi con gli altri.
 - Memoria: `memory/agents/<nome>.md` nel repo dati; fallback legacy:
   `traditions/<nome>/memory.md`, `domains/<nome>/memory.md`, `guide/tantra/memory.md` (per tantra-guide).
@@ -189,7 +189,7 @@ nel suo registro, così Hṛdaya la chiede con i bottoni e alla fine propone di 
 = la spec). Senza il tool, la CLI dell'ultima versione installata:
 
 ```bash
-H=$(ls -d ~/.claude/plugins/cache/wellness-agents/hridaya/*/ | sort -V | tail -1)
+H=$(ls -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/wellness-agents/hridaya/*/ | sort -V | tail -1)
 python3.12 "${H}scripts/log_plan.py" add <spec.json>
 ```
 

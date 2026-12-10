@@ -32,7 +32,8 @@ faccio diagnosi. Mi servono poche cose — rispondi a quello che vuoi.»
 2. **Cosa vuoi che tenga d'occhio** — condizioni, terapie, sintomi ricorrenti.
    «Niente per ora» va bene. Condizioni serie → il medico resta il medico.
 3. **Chi vuoi al tavolo** — elenca i plugin installati
-   (`~/.claude/plugins/cache/wellness-agents/*/`) con una riga ciascuno e proponi una
+   (`<config>/plugins/cache/wellness-agents/*/`, `<config>` = `$CLAUDE_CONFIG_DIR` se impostata,
+   se no `~/.claude`) con una riga ciascuno e proponi una
    composizione del consiglio (membri, eventuale jyotish, voci extra).
 3b. **Gli intake dei membri scelti** — sezione «Setup» dei loro AGENT.md
    (CONVENTIONS.md del core): elenca cosa manca e chiedi se completarli ora o dopo.

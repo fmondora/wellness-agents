@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import os
 import platform
 import plistlib
 import secrets
@@ -158,7 +159,10 @@ def launchd_plist(label: str, shim: Path, python: str, data_root: Path) -> bytes
         "ProgramArguments": [python, str(shim)],
         "WorkingDirectory": str(data_root),
         "EnvironmentVariables": {"WELLNESS_DATA": str(data_root),
-                                 "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"},
+                                 "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",
+                                 # secondo account Claude: lo shim cerca il plugin nella sua cache
+                                 **({"CLAUDE_CONFIG_DIR": os.environ["CLAUDE_CONFIG_DIR"]}
+                                    if os.environ.get("CLAUDE_CONFIG_DIR") else {})},
         "RunAtLoad": True,
         "KeepAlive": True,
         "ThrottleInterval": 30,
