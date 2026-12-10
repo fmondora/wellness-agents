@@ -2,7 +2,8 @@
 
 Per chi ha un repo dati nato col `generalista` e con script locali (shim + launchd).
 Regola: il repo dati trova i plugin solo in
-`~/.claude/plugins/cache/wellness-agents/<plugin>/*/scripts/` — mai percorsi di questo repo.
+`<config>/plugins/cache/wellness-agents/<plugin>/*/scripts/` — mai percorsi di questo repo.
+`<config>` è `$CLAUDE_CONFIG_DIR` se impostata (es. un secondo account Claude), se no `~/.claude`.
 
 ## Script: vecchio → nuovo
 
@@ -44,8 +45,8 @@ Stesso modello degli shim attuali (CA bundle prima di tutto, `WELLNESS_DATA`, es
 come CLI o import come modulo); cambia solo il glob:
 
 ```python
-_cands = glob.glob(os.path.expanduser(
-    "~/.claude/plugins/cache/wellness-agents/<plugin>/*/scripts/<nome>.py"))
+_cfg = os.path.expanduser(os.environ.get("CLAUDE_CONFIG_DIR") or "~/.claude")
+_cands = glob.glob(f"{_cfg}/plugins/cache/wellness-agents/<plugin>/*/scripts/<nome>.py")
 ```
 
 Gli script del plugin che importano fratelli di altri plugin (es. `workout_fitbit` → `health`,

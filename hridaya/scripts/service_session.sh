@@ -14,14 +14,18 @@
 # Server tmux privato (-L hridaya): non eredita l'ambiente di chi ha avviato il tmux di tutti
 # (una sessione Claude, una shell SSH). La sessione nasce con HRIDAYA_SERVICE=1: l'hook di avvio
 # accende il servizio solo lì; le sessioni di lavoro non ascoltano mentre batte la dedicata.
+# Account: quello di CLAUDE_CONFIG_DIR se impostata (anche nel job launchd che lancia il tick), se no ~/.claude.
 # Repo dati: argomento, o WELLNESS_DATA. Permessi: modalità auto (nessuno davanti allo schermo).
 # Sonno del Mac: claude gira sotto `caffeinate -is` (niente sonno da inattività finché vive la sessione;
 # -s vale in corrente). Col coperchio chiuso macOS dorme comunque: lì serve `pmset disablesleep`.
 set -u
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 export LANG="${LANG:-en_US.UTF-8}" LC_ALL="${LC_ALL:-en_US.UTF-8}"
-# fuori dall'ambiente di un'eventuale sessione Claude genitore (claude si crederebbe annidato)
+# fuori dall'ambiente di un'eventuale sessione Claude genitore (claude si crederebbe annidato),
+# ma CLAUDE_CONFIG_DIR resta: dice con quale account gira la sessione (senza, quello di default in ~/.claude)
+CFG_DIR="${CLAUDE_CONFIG_DIR:-}"
 for v in ${(k)parameters[(I)CLAUDE*]}; do unset "$v"; done
+[[ -n "$CFG_DIR" ]] && export CLAUDE_CONFIG_DIR="$CFG_DIR"
 
 HERE="${0:A:h}"
 NAME="${HRIDAYA_TMUX_SESSION:-hridaya}"
@@ -103,7 +107,7 @@ start() {
   pkill -f "hridaya/.*scripts/service_watch.py" 2>/dev/null && log "watcher orfano fermato"
   WELLNESS_DATA="$DATA" python3.12 "$HERE/session_state.py" off >/dev/null 2>&1
   $T new-session -d -s "$NAME" -c "$DATA" -x 200 -y 50 \
-    "exec env HRIDAYA_SERVICE=1 WELLNESS_DATA=${(q)DATA} caffeinate -is claude --permission-mode auto ${(q)PROMPT}"
+    "exec env HRIDAYA_SERVICE=1 ${CFG_DIR:+CLAUDE_CONFIG_DIR=${(q)CFG_DIR}} WELLNESS_DATA=${(q)DATA} caffeinate -is claude --permission-mode auto ${(q)PROMPT}"
   log "sessione $NAME avviata in $DATA"
 }
 

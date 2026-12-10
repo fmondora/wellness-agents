@@ -148,7 +148,8 @@ Nessun commento alla risposta (A6): al più «grazie, segnato».
    ```bash
    mkdir -p data/exports/cuoco && python3.12 - <<'EOF'
    import glob, os, sys, pathlib
-   found = glob.glob(os.path.expanduser("~/.claude/plugins/cache/wellness-agents/maestro-sauna/*/scripts/rito_img.py"))
+   cfg = os.path.expanduser(os.environ.get("CLAUDE_CONFIG_DIR") or "~/.claude")
+   found = glob.glob(f"{cfg}/plugins/cache/wellness-agents/maestro-sauna/*/scripts/rito_img.py")
    p = max(found, key=lambda q: [int(x) for x in pathlib.Path(q).parts[-3].split(".") if x.isdigit()])
    sys.path.insert(0, str(pathlib.Path(p).parent)); import rito_img as r
    dish = "<il piatto, in inglese: ingredienti visibili, il piatto di casa, luce naturale>"

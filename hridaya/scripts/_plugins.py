@@ -17,6 +17,11 @@ import sys
 from pathlib import Path
 
 
+def claude_config_dir() -> Path:
+    """La configurazione di Claude Code: CLAUDE_CONFIG_DIR se impostata (es. un secondo account), altrimenti ~/.claude."""
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or "~/.claude").expanduser()
+
+
 def plugin_scripts(name: str) -> Path | None:
     env = os.environ.get("WELLNESS_PLUGIN_" + name.upper().replace("-", "_"))
     if env:
@@ -26,7 +31,7 @@ def plugin_scripts(name: str) -> Path | None:
     if sibling.is_dir():
         return sibling
     cands = glob.glob(str(here.parent.parent.parent / name / "*" / "scripts"))
-    cands += glob.glob(os.path.expanduser(f"~/.claude/plugins/cache/wellness-agents/{name}/*/scripts"))
+    cands += glob.glob(str(claude_config_dir() / "plugins/cache/wellness-agents" / name / "*" / "scripts"))
     cands = [c for c in cands if os.path.isdir(c)]
     return Path(max(cands, key=_version_key)) if cands else None
 
